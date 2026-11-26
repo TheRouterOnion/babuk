@@ -8,4 +8,4 @@ Release/
 *.ipch
 *.ilk
 *.tlog
-*.lastbuildstate
+*.lastbuildstate*.bak
