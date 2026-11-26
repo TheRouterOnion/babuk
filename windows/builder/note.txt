@@ -11,7 +11,7 @@ HOW TO RECOVER
 4. Pay, receive the decryptor, receive proof of deletion
 
 CHAT
-http://lockbitsupt7nr3fa6e7xyb73lk6bw6rcneqhoyblniiabj4uwvzapqd.onion
+http://pepeleaks.onion
 
 RULES
 - Do not delete encrypted files
@@ -20,3 +20,8 @@ RULES
 
 GUARANTEE
 Not political. We want money. Pay and you get a working decryptor.
+TERMS
+- Price is fixed by employee band. No offers.
+- Price doubles 72 hours after first contact.
+- Three files decrypted free, within 30 minutes.
+- Decryptor released on confirmed payment.
