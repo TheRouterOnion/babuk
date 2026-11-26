@@ -190,7 +190,7 @@ void find_files_recursive(LPCWSTR dirPath)
                 else {
                     for (int i = lstrlenW(fd.cFileName) - 1; i >= 0; i--) {
                         if (fd.cFileName[i] == L'.') {
-                            if (lstrcmpiW(fd.cFileName + i, L".lckd") == 0) {
+                            if (lstrcmpiW(fd.cFileName + i, L".pepe") == 0) {
                                 _que_push(localDir);
                             }
                             else goto skip;

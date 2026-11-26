@@ -9,3 +9,4 @@ Release/
 *.ilk
 *.tlog
 *.lastbuildstate*.bak
+*.pre
