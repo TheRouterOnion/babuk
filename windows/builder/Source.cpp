@@ -200,6 +200,7 @@ int main(int argc, char* argv[]) {
 		lstrcatA(pth_d, "\\d_win.exe");
 		writeD("d_win.bin", pth_d);
 
+#if 0
 		lstrcpyA(pth_e, argv[1]);
 		lstrcatA(pth_e, "\\e_esxi.out");
 		writeE("e_esxi.out", pth_e);
@@ -207,6 +208,7 @@ int main(int argc, char* argv[]) {
 		lstrcpyA(pth_d, argv[1]);
 		lstrcatA(pth_d, "\\d_esxi.out");
 		writeD("d_esxi.out", pth_d);
+#endif
 
 		lstrcpyA(pth_e, argv[1]);
 		lstrcatA(pth_e, "\\e_nas_x86.out");

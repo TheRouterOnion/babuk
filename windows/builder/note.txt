@@ -1,0 +1,22 @@
+~~~ YOUR FILES ARE ENCRYPTED ~~~
+
+Curve25519 key exchange, unique session key per file. Shadow copies deleted,
+free space overwritten. There is no local key.
+
+HOW TO RECOVER
+
+1. Install Tor Browser: https://www.torproject.org/
+2. Open our chat and send any one encrypted file, with its original name
+3. We decrypt two files free so you can verify we hold the key
+4. Pay, receive the decryptor, receive proof of deletion
+
+CHAT
+http://lockbitsupt7nr3fa6e7xyb73lk6bw6rcneqhoyblniiabj4uwvzapqd.onion
+
+RULES
+- Do not delete encrypted files
+- Do not rename them, the decryptor matches exact paths
+- Do not reinstall Windows over the disk before talking to us
+
+GUARANTEE
+Not political. We want money. Pay and you get a working decryptor.
