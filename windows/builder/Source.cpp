@@ -80,7 +80,7 @@ void writeD(LPCSTR in, LPCSTR out) {
 
 	ReadFile(hStub, mem, dwSize, &dw, 0);
 
-	BYTE* curvOffset = find_needle(mem, dwSize, (BYTE*)"curvpattern", 11);
+	BYTE* curvOffset = find_needle(mem, dwSize, (BYTE*)"curvpattern", 11); if (!curvOffset) { printf("curvpattern missing in %s\n", in); ExitProcess(1); }
 
 	memcpy(curvOffset, k_private, 32);
 
@@ -119,8 +119,8 @@ void writeE(LPCSTR in, LPCSTR out) {
 			BYTE* mem = (BYTE*)malloc(dwSize);
 			ReadFile(hStub, mem, dwSize, &dw, 0);
 
-			BYTE* noteOffset = find_needle(mem, dwSize, (BYTE*)"notepattern", 11);
-			BYTE* curvOffset = find_needle(mem, dwSize, (BYTE*)"curvpattern", 11);
+			BYTE* noteOffset = find_needle(mem, dwSize, (BYTE*)"notepattern", 11); if (!noteOffset) { printf("notepattern missing in %s\n", in); ExitProcess(1); }
+			BYTE* curvOffset = find_needle(mem, dwSize, (BYTE*)"curvpattern", 11); if (!curvOffset) { printf("curvpattern missing in %s\n", in); ExitProcess(1); }
 
 			noteOffset[dwNoteLen] = 0;
 			memcpy(noteOffset, bNoteData, 8192);
