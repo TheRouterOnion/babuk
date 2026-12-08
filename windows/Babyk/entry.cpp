@@ -361,6 +361,7 @@ void find_files_recursive(LPCWSTR dirPath)
         {
             do
             {
+                if (!lstrncmpiW(fd.cFileName, L"ntuser.dat", 10)) goto skip;
                 for (DWORD i = 0; i < _countof(black); ++i) {
                     if (black[i] && !lstrcmpiW(fd.cFileName, black[i])) {
                         goto skip;
@@ -447,7 +448,8 @@ void find_paths_recursive(LPWSTR dirPath)
             {
                 if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
                 {
-                    for (DWORD i = 0; i < _countof(black); ++i) {
+                    if (!lstrncmpiW(fd.cFileName, L"ntuser.dat", 10)) goto skip;
+                for (DWORD i = 0; i < _countof(black); ++i) {
                         if (black[i] && !lstrcmpiW(fd.cFileName, black[i])) {
                             goto skip;
                         }
