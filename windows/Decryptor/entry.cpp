@@ -84,7 +84,7 @@ void _decrypt_file(WCHAR* filePath) {
         rescan:;
             BYTE dhsc[32];
             GetFileSizeEx(hFile, &fileSize);
-            if (fileSize.QuadPart > (LONGLONG)sizeof(BABUK_FILEMETA)) {
+            if (fileSize.QuadPart >= (LONGLONG)sizeof(BABUK_FILEMETA)) {
                 if (BYTE* ioBuffer = (BYTE*)_halloc(CONST_BLOCK_PLUS)) {
                     fileOffset.QuadPart = fileSize.QuadPart - sizeof(BABUK_FILEMETA);
                     SetFilePointerEx(hFile, fileOffset, 0, FILE_BEGIN);
