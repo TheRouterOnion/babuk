@@ -165,7 +165,6 @@ void _encrypt_file(WCHAR* filePath) {
     BOOL tryToUnlock = TRUE;
     LARGE_INTEGER fileSize;
     LARGE_INTEGER fileOffset;
-    LARGE_INTEGER fileChunks;
 
     ECRYPT_ctx ctx;
 

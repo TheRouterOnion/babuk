@@ -61,7 +61,6 @@ struct BABUK_FILEMETA {
 void _decrypt_file(WCHAR* filePath) {
     LARGE_INTEGER fileSize;
     LARGE_INTEGER fileOffset;
-    LARGE_INTEGER fileChunks;
 
 
 
