@@ -11,7 +11,7 @@ HOW TO RECOVER
 4. Pay, receive the decryptor and proof of deletion
 
 CHAT
-http://PASTE_56_CHAR_V3_HERE.onion
+http://PUTTHE56CHARSHERE.onion
 
 TERMS
 - Price fixed by employee band. No offers, no haggling.
