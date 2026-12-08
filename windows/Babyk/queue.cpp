@@ -5,7 +5,7 @@
 
 void _que_initialize(QUEUE* queue, INT size) {
     queue->queue_size = size;
-    queue->buffer = (WCHAR**)_halloc(size * sizeof(WCHAR*));
+    queue->buffer = (WCHAR**)_halloc(size * sizeof(WCHAR*)); if (!queue->buffer) ExitProcess(1);
     queue->space_avail = CreateSemaphoreA(NULL, size, size, NULL);
     queue->data_avail = CreateSemaphoreA(NULL, 0, size, NULL);
     queue->in_pos = 0;

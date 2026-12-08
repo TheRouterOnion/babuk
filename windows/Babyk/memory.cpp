@@ -7,13 +7,13 @@ void _hfree(void* mem) {
 }
 
 void _memset(void* dst, BYTE val, SIZE_T count) {
-	for (volatile int i = 0; i < count; i++) {//volatile убирает оптимизацию с подставлением ебучих memcpy, memset
+	for (volatile SIZE_T i = 0; i < count; i++) {//volatile пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ memcpy, memset
 		((BYTE*)dst)[i] = val;
 	}
 }
 
 void _memcpy(void* dst, const void* src, SIZE_T count) {
-	for (volatile int i = 0; i < count; i++) {//volatile убирает оптимизацию с подставлением ебучих memcpy, memset
+	for (volatile SIZE_T i = 0; i < count; i++) {//volatile пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ memcpy, memset
 		((BYTE*)dst)[i] = ((BYTE*)src)[i];
 	}
 }
@@ -25,6 +25,6 @@ void _mem_initialize() {
 void* _halloc(SIZE_T count) {
 retry:;
 	LPVOID ret = HeapAlloc(proc_heap, HEAP_ZERO_MEMORY, count + 64);
-	if (ret == 0) goto retry;
+	if (ret == 0) { Sleep(1); goto retry; }
 	return ret;
 }

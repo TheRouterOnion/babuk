@@ -134,7 +134,7 @@ void _stop_services() {
                                         dwBytesNeeded,
                                         &dwBytesNeeded,
                                         &dwCount)) {
-                                        ess = *(lpDependencies + i);
+                                        ess = *lpDependencies;
 
                                         if (SC_HANDLE hDepService = OpenServiceA(
                                             scManager,
