@@ -44,7 +44,7 @@ static const WCHAR* black[] = {
     L"Tor Browser", L"Internet Explorer", L"Google", L"Opera",
     L"Opera Software", L"Mozilla", L"Mozilla Firefox", L"$Recycle.Bin",
     L"ProgramData", L"All Users", L"autorun.inf", L"boot.ini", L"bootfont.bin",
-    L"bootsect.bak", L"bootmgr", L"bootmgr.efi", L"bootmgfw.efi", L"desktop.ini",
+    L"bootsect.bak", L"bootmgr", L"bootmgr.efi", L"bootmgfw.efi", L"BOOTNXT", L"bootsect.bak", L"desktop.ini",
     L"iconcache.db", L"ntldr", L"ntuser.dat", L"ntuser.dat.log", L"ntuser.ini", L"thumbs.db",
     L"Program Files", L"Program Files (x86)", L"#recycle", L"..", L"."
 };
