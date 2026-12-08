@@ -237,7 +237,7 @@ void enum_shares(LPCWSTR addr) {
     PSHARE_INFO_1 BufPtr, p;
     NET_API_STATUS res;
     DWORD er = 0, tr = 0, resume = 0, i;
-    WCHAR unc[100];
+    WCHAR unc[300];
 
     do
     {
