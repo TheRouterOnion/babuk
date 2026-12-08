@@ -25,7 +25,7 @@
 #pragma comment(lib, "mpr.lib")
 
 #pragma comment(linker, "/ENTRY:entry")
-#pragma comment(linker, "/MERGE:.rdata=.text")
+/* no section merge - changes layout and hash */
 
 #define NOTE_FILE_NAME L"!!!_KOBOX_READ_ME_!!!.txt"
 static BOOL _prefix_ci(LPCWSTR a, LPCWSTR b, int n) {
