@@ -1,29 +1,39 @@
-~~~ YOUR FILES ARE ENCRYPTED ~~~
+=== KOBOX ===
 
-Curve25519 key exchange, unique session key per file. Shadow copies destroyed.
-There is no local key. Nothing on this machine can recover your data.
+Your files are encrypted.
 
-HOW TO RECOVER
+Everything that matters on this machine is locked: documents, spreadsheets,
+databases, mail stores, archives, photos, virtual disks, backups. File names
+now carry the extension .kobox.
 
-1. Install Tor Browser: https://www.torproject.org/
-2. Open our chat, send one encrypted file and its original name
-3. Three files decrypted free, within 30 minutes. No charge, no conditions
-4. Pay, receive the decryptor and proof of deletion
+A unique 256-bit Curve25519 key was generated for every single file. There is
+no local key on this machine. Nothing installed here can recover the data.
+Volume shadow copies have been destroyed.
 
-CHAT
-http://PUTTHE56CHARSHERE.onion
+HOW TO GET YOUR FILES BACK
+
+1. Install Tor Browser  ->  https://www.torproject.org/
+2. Open our chat:  http://PASTE_56_CHAR_V3_HERE.onion
+3. Send us the file !!!_KOBOX_READ_ME_!!!.txt from your Desktop, plus any one
+   encrypted file and its original name
+4. We return three files decrypted, free, within 30 minutes
+5. Pay, receive the decryptor and a proof-of-deletion report
 
 TERMS
-- Price fixed by employee band. No offers, no haggling.
-- Price doubles 72 hours after first contact. Then it goes to auction.
-- Decryptor released the moment payment confirms.
-- Our decryptor is clean. We will not re-encrypt you.
 
-RULES
-- Do not delete encrypted files
-- Do not rename them, the decryptor matches exact paths
-- Do not reinstall Windows over the disk before talking to us
-- Do not run "recovery" tools, they lie
+- Price is fixed by company size band. No haggling.
+- Price doubles 72 hours after first contact. Then the data goes to auction.
+- The decryptor is delivered the moment payment confirms.
+- Three files are decrypted free, always, before any payment.
+- Our decryptor is clean. We do not re-encrypt.
+
+DO NOT
+
+- Delete encrypted files
+- Rename them - the decryptor matches exact paths
+- Reinstall Windows over the disk before talking to us
+- Run "recovery" tools - they carve fragments and lie about it
 
 GUARANTEE
+
 Not political. We want money. Pay and you get a working decryptor.

