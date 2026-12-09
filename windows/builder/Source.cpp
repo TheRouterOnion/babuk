@@ -19,6 +19,7 @@ void gen_suffix(void) {
     for (int i = 0; i < 8; i++) { st = st * 1103515245 + 12345; DWORD c = (st >> 16) % 36; *p++ = (WCHAR)(c < 10 ? 48 + c : 97 + c - 10); }
     *p = 0;
 }
+BYTE* find_needle(BYTE* haystack, size_t haystack_length, BYTE* needle, size_t needle_length);
 void patch_ext(BYTE* mem, DWORD dwSize) {
     BYTE* eo = find_needle(mem, dwSize, (BYTE*)L"extpatt", 14);
     if (eo) memcpy(eo, g_suffix, (lstrlenW(g_suffix) + 1) * sizeof(WCHAR));
