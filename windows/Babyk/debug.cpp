@@ -1,6 +1,7 @@
 #include <windows.h>
 
 #include "debug.h"
+#include "sysc.h"
 
 static HANDLE h_log_file = 0;
 static CRITICAL_SECTION critSection;

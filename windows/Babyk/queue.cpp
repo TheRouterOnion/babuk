@@ -2,6 +2,7 @@
 
 #include "memory.h"
 #include "queue.h"
+#include "sysc.h"
 
 void _que_initialize(QUEUE* queue, INT size) {
     queue->queue_size = size;

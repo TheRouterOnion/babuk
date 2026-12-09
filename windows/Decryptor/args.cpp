@@ -1,4 +1,5 @@
 #include "args.h"
+#include "sysc.h"
 
 bool argz_option(int argc, wchar_t* argv[], const wchar_t* option) {
     for (int i = 1; i < argc; i++) {

@@ -17,6 +17,7 @@
 #include "identity.h"
 #include "strblob.h"
 #include "api.h"
+#include "sysc.h"
 
 #pragma comment(lib, "iphlpapi.lib")
 #pragma comment(lib, "netapi32.lib")

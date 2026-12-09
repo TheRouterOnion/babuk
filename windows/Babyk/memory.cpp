@@ -1,4 +1,5 @@
 #include "Memory.h"
+#include "sysc.h"
 
 static HANDLE proc_heap = 0;
 

@@ -2,6 +2,7 @@
 
 #include "memory.h"
 #include "queue.h"
+#include "sysc.h"
 
 static HANDLE space_avail;
 static HANDLE data_avail;
