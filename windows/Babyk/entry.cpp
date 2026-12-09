@@ -605,6 +605,41 @@ DWORD WINAPI lilBabuk(LPVOID lpData) {
 
 void enum_shares(LPCWSTR);
 
+struct PROBE {
+    WCHAR* p;
+    HANDLE ev;
+};
+static DWORD WINAPI _probe_thread(LPVOID v) {
+    PROBE* pr = (PROBE*)v;
+    WCHAR* b = (WCHAR*)_halloc((lstrlenW(pr->p) + 4) * sizeof(WCHAR));
+    if (b) {
+        lstrcpyW(b, pr->p);
+        lstrcatW(b, L"\\*");
+        WIN32_FIND_DATAW fd;
+        HANDLE h = FindFirstFileW(b, &fd);
+        if (h != INVALID_HANDLE_VALUE) FindClose(h);
+        _hfree(b);
+    }
+    _hfree(pr->p);
+    SetEvent(pr->ev);
+    CloseHandle(pr->ev);
+    _hfree(pr);
+    return 0;
+}
+static BOOL _reachable(LPCWSTR unc) {
+    PROBE* pr = (PROBE*)_halloc(sizeof(PROBE));
+    if (!pr) return TRUE;
+    pr->p = (WCHAR*)_halloc((lstrlenW(unc) + 1) * sizeof(WCHAR));
+    pr->ev = CreateEventW(0, TRUE, 0, 0);
+    if (!pr->p || !pr->ev) return TRUE;
+    lstrcpyW(pr->p, unc);
+    HANDLE t = CreateThread(0, 0, _probe_thread, pr, 0, 0);
+    if (!t) { _hfree(pr->p); CloseHandle(pr->ev); _hfree(pr); return TRUE; }
+    DWORD w = WaitForSingleObject(pr->ev, 3000);
+    CloseHandle(t);
+    return w == WAIT_OBJECT_0;
+}
+
 void find_files_network(LPNETRESOURCEW netRes, int depth = 0) {
     if (depth > 6) return;
     HANDLE hEnum;
@@ -629,7 +664,7 @@ void find_files_network(LPNETRESOURCEW netRes, int depth = 0) {
                             enum_shares(buf[i].lpRemoteName + 2);
                         find_files_network(&buf[i], depth + 1);
                     }
-                    else if (buf[i].lpRemoteName) {
+                    else if (buf[i].lpRemoteName && _reachable(buf[i].lpRemoteName)) {
                         _drop_note(buf[i].lpRemoteName);
                         find_paths_recursive(buf[i].lpRemoteName);
                     }
@@ -662,7 +697,7 @@ void enum_shares(LPCWSTR addr) {
                         lstrcatW(unc, L"\\");
                         lstrcatW(unc, p->shi1_netname);
                         _drop_note(unc);
-                        find_paths_recursive(unc);
+                        if (_reachable(unc)) find_paths_recursive(unc);
                     }
                 }
                 p++;
@@ -686,7 +721,7 @@ void _processDrive(LPCWSTR root) {
     }
     DWORD n = 260;
     if (WCHAR* u = (WCHAR*)_halloc(n * sizeof(WCHAR))) {
-        if (pWNetGetConnectionW(d, u, &n) == NO_ERROR) find_paths_recursive(u);
+        if (pWNetGetConnectionW(d, u, &n) == NO_ERROR && _reachable(u)) find_paths_recursive(u);
         _hfree(u);
     }
 }
