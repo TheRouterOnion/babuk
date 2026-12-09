@@ -160,10 +160,10 @@ static DWORD _io_size(LPCWSTR path) {
     HANDLE h = CreateFileW(dev, 0, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, 0, 0);
     if (h == INVALID_HANDLE_VALUE) return 0x100000;
     STORAGE_PROPERTY_QUERY q; ZeroMemory(&q, sizeof(q));
-    q.PropertyId = StorageDeviceProperty; q.QueryType = PropertyStandardQuery;
-    BYTE out[1024]; DWORD ret = 0; DWORD r = 0x100000;
-    if (DeviceIoControl(h, IOCTL_STORAGE_QUERY_PROPERTY, &q, sizeof(q), out, sizeof(out), &ret, 0)) {
-        if (((STORAGE_DEVICE_DESCRIPTOR*)out)->IncursSeekPenalty) r = 0x40000;
+    q.PropertyId = StorageDeviceSeekPenaltyProperty; q.QueryType = PropertyStandardQuery;
+    DEVICE_SEEK_PENALTY_DESCRIPTOR sd; ZeroMemory(&sd, sizeof(sd));
+    if (DeviceIoControl(h, IOCTL_STORAGE_QUERY_PROPERTY, &q, sizeof(q), &sd, sizeof(sd), &ret, 0)) {
+        if (sd.IncursSeekPenalty) r = 0x40000;
     }
     CloseHandle(h);
     return r;
