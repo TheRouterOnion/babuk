@@ -456,6 +456,8 @@ void find_files_recursive(LPCWSTR dirPath)
 {
     if (_path_skip(dirPath)) return;
     _drop_note(dirPath);
+    if (WCHAR* localDir = (WCHAR*)_halloc(32768 * sizeof(WCHAR)))
+    {
 
         WIN32_FIND_DATAW fd;
         lstrcpyW(localDir, dirPath);
