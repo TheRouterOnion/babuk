@@ -123,7 +123,7 @@ void writeE(LPCSTR in, LPCSTR out) {
 			BYTE* curvOffset = find_needle(mem, dwSize, (BYTE*)"curvpattern", 11); if (!curvOffset) { printf("curvpattern missing in %s\n", in); ExitProcess(1); }
 
 			noteOffset[dwNoteLen] = 0;
-			memcpy(noteOffset, bNoteData, 8192);
+			memcpy(noteOffset, bNoteData, dwNoteLen);
 			memcpy(curvOffset, k_public, 32);
 
 			WriteFile(hLock, mem, dwSize, &dw, 0);

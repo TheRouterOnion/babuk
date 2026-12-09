@@ -1,39 +1,41 @@
-=== KOBOX ===
+=========================================================
+                    K O B O X
+=========================================================
 
-Your files are encrypted.
+What happened?
 
-Everything that matters on this machine is locked: documents, spreadsheets,
-databases, mail stores, archives, photos, virtual disks, backups. File names
-now carry the extension .kobox.
+Your network has been breached and every important file on
+this machine has been encrypted with a military grade cipher.
+Nothing was stolen. This is business, not vandalism.
 
-A unique 256-bit Curve25519 key was generated for every single file. There is
-no local key on this machine. Nothing installed here can recover the data.
-Volume shadow copies have been destroyed.
+What is encrypted?
 
-HOW TO GET YOUR FILES BACK
+Documents, spreadsheets, databases, backups, archives, source
+code, images and virtual disks. Every affected file now carries
+the extension .kobox
 
-1. Install Tor Browser  ->  https://www.torproject.org/
-2. Open our chat:  http://PASTE_56_CHAR_V3_HERE.onion
-3. Send us the file !!!_KOBOX_READ_ME_!!!.txt from your Desktop, plus any one
-   encrypted file and its original name
-4. We return three files decrypted, free, within 30 minutes
-5. Pay, receive the decryptor and a proof-of-deletion report
+Executables, libraries and drivers were left untouched so that
+Windows still boots and runs normally.
 
-TERMS
+How do you get your data back?
 
-- Price is fixed by company size band. No haggling.
-- Price doubles 72 hours after first contact. Then the data goes to auction.
-- The decryptor is delivered the moment payment confirms.
-- Three files are decrypted free, always, before any payment.
-- Our decryptor is clean. We do not re-encrypt.
+1. Do NOT rename anything and do NOT run recovery tools. They
+   rewrite the very sectors your keys are stored in.
+2. Write to the address below from a mailbox outside your
+   organisation, quoting the ID at the bottom of this note.
+3. You will receive instructions and a free test decryption.
 
-DO NOT
+Contact
 
-- Delete encrypted files
-- Rename them - the decryptor matches exact paths
-- Reinstall Windows over the disk before talking to us
-- Run "recovery" tools - they carve fragments and lie about it
+  mail : recovery@kobox.onion
+  tor  : http://kobox.onion/chat
 
-GUARANTEE
+Warnings
 
-Not political. We want money. Pay and you get a working decryptor.
+  - Shadow copies and the backup catalog were deleted.
+  - The decryptor only works while the private key is held.
+  - A copy of this note sits in every affected folder.
+
+---------------------------------------------------------
+ The ID is the random part of this file name. Quote it.
+---------------------------------------------------------
