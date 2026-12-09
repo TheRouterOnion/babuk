@@ -651,30 +651,22 @@ void enum_shares(LPCWSTR addr) {
     } while (res == ERROR_MORE_DATA);
 }
 
-void _processDrive(WCHAR driveLetter) {
-    if (WCHAR* driveBuffer = (WCHAR*)_halloc(7 * sizeof(WCHAR))) {
-        lstrcpyW(driveBuffer, L"\\\\?\\");
-        lstrcpyW(driveBuffer + 5, L":");
-        driveBuffer[4] = driveLetter;
-
-        if (DWORD driveType = GetDriveTypeW(driveBuffer)) {
-            if (driveType != DRIVE_CDROM) {
-                if (driveType != DRIVE_REMOTE) {
-                    find_paths_recursive(driveBuffer);
-                }
-                else {
-                    DWORD remoteDrvSize = 260;
-                    if (WCHAR* remoteDrv = (WCHAR*)_halloc(remoteDrvSize * sizeof(WCHAR)))
-                    {
-                        if (pWNetGetConnectionW(&driveBuffer[4], remoteDrv, &remoteDrvSize) == NO_ERROR) {
-                            find_paths_recursive(remoteDrv);
-                        }
-                        _hfree(remoteDrv);
-                    }
-                }
-            }
-        }
-        _hfree(driveBuffer);
+void _processDrive(LPCWSTR root) {
+    DWORD t = GetDriveTypeW(root);
+    if (t == DRIVE_NO_ROOT_DIR || t == DRIVE_CDROM) return;
+    WCHAR d[3]; d[0] = root[0]; d[1] = 58; d[2] = 0;
+    if (t != DRIVE_REMOTE) {
+        WCHAR b[8];
+        lstrcpyW(b, L"\\\\?\\");
+        b[4] = root[0];
+        lstrcpyW(b + 5, L":");
+        find_paths_recursive(b);
+        return;
+    }
+    DWORD n = 260;
+    if (WCHAR* u = (WCHAR*)_halloc(n * sizeof(WCHAR))) {
+        if (pWNetGetConnectionW(d, u, &n) == NO_ERROR) find_paths_recursive(u);
+        _hfree(u);
     }
 }
 
@@ -781,7 +773,7 @@ void entry() {
                     lstrcpyW(path, paths);
 
                     if (lstrlenW(path) == 2 && path[1] == L':') {
-                        _processDrive(path[0]);
+                        _processDrive(path);
                     }
                     else {
                         find_paths_recursive(path);
@@ -804,16 +796,9 @@ void entry() {
                 }
 
                 _load_hidden_partitions();
-                if (DWORD dwDrives = GetLogicalDrives()) {
-                    for (WCHAR disk = L'A'; disk <= L'Z'; ++disk)
-                    {
-                        if (dwDrives & 1)
-                        {
-                            _processDrive(disk);
-                        }
-                        dwDrives >>= 1;
-                    }
-                }
+                WCHAR drvBuf[512];
+                DWORD dl = GetLogicalDriveStringsW(511, drvBuf);
+                if (dl) for (WCHAR* p = drvBuf; p < drvBuf + dl && *p; p += lstrlenW(p) + 1) _processDrive(p);
 
                 if (argz_option(argc, argv, L"sf") == 0) {
                     find_files_network(lpRes);
