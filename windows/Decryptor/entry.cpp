@@ -152,7 +152,7 @@ void _decrypt_file(WCHAR* filePath) {
                             goto rescan;
                         }
                         else {
-                            MessageBoxW(0, filePath, L"Key broken!", 0);
+                            MessageBoxW(0, filePath, L"KOBOX - key error", MB_ICONERROR | MB_TOPMOST);
                         }
                     }
                     else { MoveFileExW(newName, filePath, MOVEFILE_WRITE_THROUGH | MOVEFILE_REPLACE_EXISTING); } _hfree(ioBuffer);
@@ -280,7 +280,7 @@ void enum_shares(LPCWSTR addr) {
 static void _unpersist();
 
 void entry() {
-    MessageBoxA(0, "Press 'OK' to start decryption process!", 0, 0);
+    MessageBoxA(0, "KOBOX decryption\r\n\r\nClose every application that uses the affected files,\r\nthen press OK to begin.", "KOBOX", MB_ICONINFORMATION | MB_TOPMOST);
     int argc = 0;
     LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
 
@@ -404,7 +404,7 @@ void entry() {
         _hfree(hThreads);
     }
 
-    MessageBoxA(0, "Your files decrypted, bye!", 0, 0);
+    MessageBoxA(0, "All files decrypted successfully.\r\n\r\nThis copy of KOBOX can now be deleted.", "KOBOX", MB_ICONINFORMATION | MB_TOPMOST);
     ExitProcess(0);
 }
 
