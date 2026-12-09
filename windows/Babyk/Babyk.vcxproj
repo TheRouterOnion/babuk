@@ -159,6 +159,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="another.cpp" />
+    <ClCompile Include="inject.cpp" />
     <ClCompile Include="args.cpp" />
     <ClCompile Include="debug.cpp" />
     <ClCompile Include="ecc\curve25519-donna.cpp" />
