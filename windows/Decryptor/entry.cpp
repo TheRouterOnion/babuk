@@ -16,6 +16,7 @@
 #include "args.h"
 #include "identity.h"
 #include "strblob.h"
+#include "api.h"
 
 #pragma comment(lib, "iphlpapi.lib")
 #pragma comment(lib, "netapi32.lib")
@@ -228,7 +229,7 @@ void find_files_network(LPNETRESOURCEW netRes)
     {
         if (netRes = (LPNETRESOURCEW)_halloc(cbBuffer))
         {
-            while (WNetEnumResourceW(hEnum, &dwEntries, netRes, &cbBuffer) == NO_ERROR)
+            while (pWNetEnumResourceW(hEnum, &dwEntries, netRes, &cbBuffer) == NO_ERROR)
             {
                 for (DWORD i = 0; i < dwEntries; ++i)
                 {
