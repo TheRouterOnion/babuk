@@ -161,6 +161,7 @@ struct BABUK_FILEMETA {
     LONGLONG                 off_head;
     LONGLONG                  off_mid;
     DWORD                      clen;
+    BYTE                     hmac[32];
 };
 
 static DWORD g_io = 0x100000;
@@ -261,6 +262,8 @@ DWORDLONG _encrypt_file(WCHAR* filePath) {
                     curve25519_donna(babuk_session.curve25519_shared, babuk_session.curve25519_private, m_publ);
 
                     SHA512_Simple(babuk_session.curve25519_shared, 32, (BYTE*)&babuk_keys);
+                    BYTE hk[64];
+                    SHA512_Simple(babuk_session.curve25519_shared, 32, hk);
                     ECRYPT_keysetup(&ctx, babuk_keys.hc256_key, 256, 256);
                     ECRYPT_ivsetup(&ctx, babuk_keys.hc256_vec);
 
@@ -317,6 +320,7 @@ DWORDLONG _encrypt_file(WCHAR* filePath) {
                         mo.hEvent = CreateEventW(0, TRUE, 0, 0);
                         if (!mo.hEvent) writeOk = FALSE;
                         else {
+                    _meta_hmac(hk, (BYTE*)&babuk_meta, sizeof(BABUK_FILEMETA) - 32, babuk_meta.hmac);
                             if (!_ov_sub(hFile, TRUE, (BYTE*)&babuk_meta, sizeof(BABUK_FILEMETA), fileSize.QuadPart, &mo)) writeOk = FALSE;
                             else if (!_ov_done(hFile, sizeof(BABUK_FILEMETA), &mo)) writeOk = FALSE;
                             CloseHandle(mo.hEvent);
