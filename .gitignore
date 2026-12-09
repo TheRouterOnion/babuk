@@ -15,3 +15,5 @@ windows/Babyk/identity.h
 windows/Decryptor/identity.h
 windows/Babyk/strblob.h
 windows/Decryptor/strblob.h
+windows/Babyk/app.rc
+windows/Decryptor/app.rc
