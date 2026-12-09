@@ -76,6 +76,22 @@ struct BABUK_FILEMETA {
     BYTE                     hmac[32];
 };
 
+static void _meta_hmac(const BYTE* key64, const BYTE* msg, DWORD len, BYTE* out32) {
+    BYTE ip[128], op[128], ib[512], ob[192], d[64];
+    for (int i = 0; i < 128; i++) { BYTE k = i < 64 ? key64[i] : 0; ip[i] = (BYTE)(k ^ 0x36); op[i] = (BYTE)(k ^ 0x5c); }
+    _memcpy(ib, ip, 128); _memcpy(ib + 128, msg, len);
+    SHA512_Simple(ib, 128 + len, d);
+    _memcpy(ob, op, 128); _memcpy(ob + 128, d, 64);
+    SHA512_Simple(ob, 192, d);
+    _memcpy(out32, d, 32);
+}
+static BOOL _tag_eq(const BYTE* a, const BYTE* b, DWORD n) {
+    BYTE d = 0;
+    for (DWORD i = 0; i < n; i++) d |= (BYTE)(a[i] ^ b[i]);
+    return d == 0;
+}
+
+
 void _decrypt_file(WCHAR* filePath) {
     LARGE_INTEGER fileSize;
     LARGE_INTEGER fileOffset;
