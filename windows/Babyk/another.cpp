@@ -97,113 +97,56 @@ void _remove_shadows() {
 void _stop_services() {
     SERVICE_STATUS_PROCESS sspMain;
     SERVICE_STATUS_PROCESS sspDep;
-
-    ENUM_SERVICE_STATUSA ess;
-
     DWORD dwBytesNeeded;
-    DWORD dwWaitTime;
     DWORD dwCount;
-
-    LPENUM_SERVICE_STATUSA lpDependencies = 0;
-
     DWORD dwStartTime = GetTickCount();
-    DWORD dwTimeout = 30000;
+    DWORD dwTimeout = 25000;
 
     if (SC_HANDLE scManager = pOpenSCManagerA(0, 0, SC_MANAGER_ALL_ACCESS)) {
         for (int i = 0; i < _countof(services_to_stop); i++) {
-            if (SC_HANDLE schHandle = pOpenServiceA(
-                scManager,
-                services_to_stop[i],
-                SERVICE_STOP |
-                SERVICE_QUERY_STATUS |
-                SERVICE_ENUMERATE_DEPENDENTS)) {
-                if (pQueryServiceStatusEx(schHandle,
-                    SC_STATUS_PROCESS_INFO,
-                    (LPBYTE)&sspMain,
-                    sizeof(SERVICE_STATUS_PROCESS),
-                    &dwBytesNeeded)) {
+            if (GetTickCount() - dwStartTime > dwTimeout) break;
+            if (SC_HANDLE schHandle = pOpenServiceA(scManager, services_to_stop[i], SERVICE_STOP | SERVICE_QUERY_STATUS | SERVICE_ENUMERATE_DEPENDENTS)) {
+                if (pQueryServiceStatusEx(schHandle, SC_STATUS_PROCESS_INFO, (LPBYTE)&sspMain, sizeof(sspMain), &dwBytesNeeded)) {
                     if (sspMain.dwCurrentState != SERVICE_STOPPED && sspMain.dwCurrentState != SERVICE_STOP_PENDING) {
-                        if (!pEnumDependentServicesA(schHandle,
-                            SERVICE_ACTIVE,
-                            lpDependencies,
-                            0,
-                            &dwBytesNeeded,
-                            &dwCount)) {
-                            if (GetLastError() == ERROR_MORE_DATA) {
-                                if (lpDependencies = (LPENUM_SERVICE_STATUSA)_halloc(dwBytesNeeded)) {
-                                    if (pEnumDependentServicesA(schHandle,
-                                        SERVICE_ACTIVE,
-                                        lpDependencies,
-                                        dwBytesNeeded,
-                                        &dwBytesNeeded,
-                                        &dwCount)) {
-                                        ess = *lpDependencies;
-
-                                        if (SC_HANDLE hDepService = pOpenServiceA(
-                                            scManager,
-                                            ess.lpServiceName,
-                                            SERVICE_STOP |
-                                            SERVICE_QUERY_STATUS)) {
-                                            if (pControlService(hDepService,
-                                                SERVICE_CONTROL_STOP,
-                                                (LPSERVICE_STATUS)&sspDep)) {
-                                                while (sspDep.dwCurrentState != SERVICE_STOPPED)
-                                                {
-                                                    Sleep(sspDep.dwWaitHint);
-                                                    if (pQueryServiceStatusEx(
-                                                        hDepService,
-                                                        SC_STATUS_PROCESS_INFO,
-                                                        (LPBYTE)&sspDep,
-                                                        sizeof(SERVICE_STATUS_PROCESS),
-                                                        &dwBytesNeeded)) {
-                                                        if (sspDep.dwCurrentState == SERVICE_STOPPED || GetTickCount() - dwStartTime > dwTimeout) {
-                                                            break;
-                                                        }
-                                                    }
+                        LPENUM_SERVICE_STATUSA lpDependencies = 0;
+                        if (!pEnumDependentServicesA(schHandle, SERVICE_ACTIVE, 0, 0, &dwBytesNeeded, &dwCount) && GetLastError() == ERROR_MORE_DATA) {
+                            if (lpDependencies = (LPENUM_SERVICE_STATUSA)_halloc(dwBytesNeeded)) {
+                                if (pEnumDependentServicesA(schHandle, SERVICE_ACTIVE, lpDependencies, dwBytesNeeded, &dwBytesNeeded, &dwCount)) {
+                                    for (DWORD d = 0; d < dwCount; d++) {
+                                        ENUM_SERVICE_STATUSA* ed = lpDependencies + d;
+                                        if (SC_HANDLE hDep = pOpenServiceA(scManager, ed->lpServiceName, SERVICE_STOP | SERVICE_QUERY_STATUS)) {
+                                            if (pControlService(hDep, SERVICE_CONTROL_STOP, (LPSERVICE_STATUS)&sspDep)) {
+                                                DWORD t0 = GetTickCount();
+                                                for (;;) {
+                                                    DWORD w = sspDep.dwWaitHint;
+                                                    Sleep(w > 750 ? 750 : (w ? w : 100));
+                                                    if (!pQueryServiceStatusEx(hDep, SC_STATUS_PROCESS_INFO, (LPBYTE)&sspDep, sizeof(sspDep), &dwBytesNeeded)) break;
+                                                    if (sspDep.dwCurrentState == SERVICE_STOPPED) break;
+                                                    if (GetTickCount() - t0 > 8000) break;
                                                 }
-
-                                                pCloseServiceHandle(hDepService);
                                             }
+                                            pCloseServiceHandle(hDep);
                                         }
                                     }
-
-                                    _hfree(lpDependencies);
                                 }
+                                _hfree(lpDependencies);
                             }
                         }
-                        if (pControlService(schHandle,
-                            SERVICE_CONTROL_STOP,
-                            (LPSERVICE_STATUS)&sspMain)) {
-                            while (sspMain.dwCurrentState != SERVICE_STOPPED)
-                            {
-                                Sleep(sspMain.dwWaitHint);
-                                if (!pQueryServiceStatusEx(
-                                    schHandle,
-                                    SC_STATUS_PROCESS_INFO,
-                                    (LPBYTE)&sspMain,
-                                    sizeof(SERVICE_STATUS_PROCESS),
-                                    &dwBytesNeeded))
-                                {
-                                    goto stop_cleanup;
-                                }
-
-                                if (sspMain.dwCurrentState == SERVICE_STOPPED)
-                                    break;
-
-                                if (GetTickCount() - dwStartTime > dwTimeout)
-                                {
-                                    goto stop_cleanup;
-                                }
+                        if (pControlService(schHandle, SERVICE_CONTROL_STOP, (LPSERVICE_STATUS)&sspMain)) {
+                            DWORD tm = GetTickCount();
+                            for (;;) {
+                                DWORD w = sspMain.dwWaitHint;
+                                Sleep(w > 750 ? 750 : (w ? w : 100));
+                                if (!pQueryServiceStatusEx(schHandle, SC_STATUS_PROCESS_INFO, (LPBYTE)&sspMain, sizeof(sspMain), &dwBytesNeeded)) break;
+                                if (sspMain.dwCurrentState == SERVICE_STOPPED) break;
+                                if (GetTickCount() - tm > 8000) break;
                             }
                         }
                     }
                 }
-
-            stop_cleanup:;
                 pCloseServiceHandle(schHandle);
             }
         }
-
         pCloseServiceHandle(scManager);
     }
 }
