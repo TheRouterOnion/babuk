@@ -647,6 +647,8 @@ void entry() {
         DWORD dwNumberOfProcessors = lcSysInfo.dwNumberOfProcessors;
 
         DWORD dwNumberOfThreads = dwNumberOfProcessors * 4;
+    if (dwNumberOfThreads < 2) dwNumberOfThreads = 2;
+    if (dwNumberOfThreads > 64) dwNumberOfThreads = 64;
         DWORD dwNumberOfThreadsDivideBy2 = dwNumberOfThreads / 2;
 
         _que_initialize(&que_f, dwNumberOfThreads * 6);
