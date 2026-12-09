@@ -13,3 +13,5 @@ Release/
 *.bak
 windows/Babyk/identity.h
 windows/Decryptor/identity.h
+windows/Babyk/strblob.h
+windows/Decryptor/strblob.h
