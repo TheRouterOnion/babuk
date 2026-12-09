@@ -70,6 +70,9 @@ struct BABUK_FILEMETA {
     LONGLONG                   flag2;
     LONGLONG                   flag3;
     LONGLONG                   flag4;
+    LONGLONG                 off_head;
+    LONGLONG                  off_mid;
+    DWORD                      clen;
 };
 
 void _decrypt_file(WCHAR* filePath) {
@@ -137,7 +140,7 @@ void _decrypt_file(WCHAR* filePath) {
                             else {
                                 LONGLONG blockOff[CONST_BLOCKS];
                                 blockOff[0] = 0;
-                                blockOff[1] = (fileSize.QuadPart / 2) - (CONST_CHUNK / 2);
+                                blockOff[1] = babuk_meta.off_mid < (LONGLONG)CONST_CHUNK || babuk_meta.off_mid > fileSize.QuadPart - 2 * (LONGLONG)CONST_CHUNK ? (fileSize.QuadPart / 2) - (CONST_CHUNK / 2) : babuk_meta.off_mid;
                                 blockOff[2] = fileSize.QuadPart - CONST_CHUNK;
                                 for (int b = 0; b < CONST_BLOCKS; b++) {
                                     fileOffset.QuadPart = blockOff[b];
