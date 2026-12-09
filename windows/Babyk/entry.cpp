@@ -162,6 +162,7 @@ static DWORD _io_size(LPCWSTR path) {
     STORAGE_PROPERTY_QUERY q; ZeroMemory(&q, sizeof(q));
     q.PropertyId = StorageDeviceSeekPenaltyProperty; q.QueryType = PropertyStandardQuery;
     DEVICE_SEEK_PENALTY_DESCRIPTOR sd; ZeroMemory(&sd, sizeof(sd));
+    DWORD ret = 0; DWORD r = 0x100000;
     if (DeviceIoControl(h, IOCTL_STORAGE_QUERY_PROPERTY, &q, sizeof(q), &sd, sizeof(sd), &ret, 0)) {
         if (sd.IncursSeekPenalty) r = 0x40000;
     }
