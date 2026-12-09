@@ -107,6 +107,7 @@ void writeD(LPCSTR in, LPCSTR out) {
         memcpy(curvOffset, k_private, 32);
     }
 
+    patch_ext(mem, dwSize);
 	WriteFile(hUnlock, mem, dwSize, &dw, 0);
 
 	CloseHandle(hStub);
@@ -149,6 +150,7 @@ void writeE(LPCSTR in, LPCSTR out) {
 			memcpy(noteOffset, bNoteData, dwNoteLen);
 			memcpy(curvOffset, k_public, 32);
 
+                   patch_ext(mem, dwSize);
 			WriteFile(hLock, mem, dwSize, &dw, 0);
 
 			CloseHandle(hStub);
