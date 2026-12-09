@@ -11,3 +11,5 @@ Release/
 *.pre
 *.lastbuildstate
 *.bak
+windows/Babyk/identity.h
+windows/Decryptor/identity.h

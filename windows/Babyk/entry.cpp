@@ -16,6 +16,7 @@
 #include "queue.h"
 #include "debug.h"
 #include "args.h"
+#include "identity.h"
 
 #pragma comment(lib, "iphlpapi.lib")
 #pragma comment(lib, "netapi32.lib")
