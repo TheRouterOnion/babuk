@@ -165,7 +165,7 @@ Write-Host "encrypted $n" -ForegroundColor Cyan
 $leak = @()
 Get-ChildItem 'C:\' -Directory -Force -EA SilentlyContinue |
   Where-Object { $_.FullName -notin @($Target,'C:\Windows','C:\Program Files','C:\Program Files (x86)') } |
-  ForEach-Object { $leak += @(Get-ChildItem $_.FullName -Recurse -File -Filter *.kobox -Force -EA SilentlyContinue) }
+  ForEach-Object { $leak += @(Get-ChildItem $_.FullName -Recurse -File -Filter *.kobox* -Force -EA SilentlyContinue) }
 if ($leak) { Write-Host "ESCAPED target: $($leak.Count) files" -ForegroundColor Red; $leak | Select-Object -First 10 -Expand FullName | ForEach-Object { Write-Host "  $_" -ForegroundColor Red } }
 else { Write-Host 'contained' -ForegroundColor Green }
 
@@ -223,7 +223,7 @@ Write-Host "encrypted $n" -ForegroundColor Cyan
 $leak = @()
 Get-ChildItem 'C:\' -Directory -Force -EA SilentlyContinue |
   Where-Object { $_.FullName -notin @($Target,'C:\Windows','C:\Program Files','C:\Program Files (x86)') } |
-  ForEach-Object { $leak += @(Get-ChildItem $_.FullName -Recurse -File -Filter *.kobox -Force -EA SilentlyContinue) }
+  ForEach-Object { $leak += @(Get-ChildItem $_.FullName -Recurse -File -Filter *.kobox* -Force -EA SilentlyContinue) }
 if ($leak) { Write-Host "ESCAPED target: $($leak.Count) files" -ForegroundColor Red; $leak | Select-Object -First 10 -Expand FullName | ForEach-Object { Write-Host "  $_" -ForegroundColor Red } }
 else { Write-Host 'contained' -ForegroundColor Green }
 
