@@ -571,7 +571,7 @@ void find_paths_recursive(LPWSTR dirPath)
                     lstrcpyW(localDir, dirPath);
                     lstrcatW(localDir, L"\\");
                     lstrcatW(localDir, fd.cFileName);
-                    QUEUE* q = is_high_value(fd.cFileName) ? &que_h : &que_f;
+                    QUEUE* q = is_high_value(fd.cFileName) ? &que_h : &que_f[_vol_bucket(localDir)];
                     while (_que_push(q, localDir, TRUE) == 0);
                 }
             skip:;
