@@ -82,7 +82,12 @@ void writeD(LPCSTR in, LPCSTR out) {
 
 	BYTE* curvOffset = find_needle(mem, dwSize, (BYTE*)"curvpattern", 11); if (!curvOffset) { printf("curvpattern missing in %s\n", in); ExitProcess(1); }
 
-	memcpy(curvOffset, k_private, 32);
+    BYTE* maskOffset = find_needle(mem, dwSize, (BYTE*)"kobxmask", 8); if (!maskOffset) { printf("kobxmask missing in %s\n", in); ExitProcess(1); }
+    BYTE maskk[32];
+    DWORD st = GetTickCount();
+    for (int i = 0; i < 32; i++) { st = st * 1103515245 + 12345; maskk[i] = (BYTE)(st >> 16); }
+    for (int i = 0; i < 32; i++) curvOffset[i] = (BYTE)(k_private[i] ^ maskk[i]);
+    memcpy(maskOffset, maskk, 32);
 
 	WriteFile(hUnlock, mem, dwSize, &dw, 0);
 
