@@ -1,4 +1,5 @@
 #pragma once
+#include <windows.h>
 #include <winsvc.h>
 #include <lm.h>
 #include <winnetwk.h>
