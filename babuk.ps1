@@ -7,12 +7,13 @@ param(
   [switch]$Force
 )
 $ErrorActionPreference = 'Stop'
-$R = 'C:\Ransomwares\dev\babuk'
+$R = $PSScriptRoot
+$B = Join-Path $R 'builds\test'
 $utf8 = New-Object Text.UTF8Encoding $false
 
 if ($env:KOB_BUILT -eq '1') { return }; $env:KOB_BUILT = '1'
 if ($Stage -eq 'build') {
-  if (-not (Test-Path "$R\.git")) { throw "repo missing: $R" }
+  if (-not (Test-Path "$R\.git") -and -not (Test-Path "$R\offline-bin\git.cmd")) { throw "repo missing: $R" }
   $br = (git -C $R rev-parse --abbrev-ref HEAD).Trim()
   if ($br -ne 'rebrand') { throw "branch '$br', want rebrand" }
   if (git -C $R status --porcelain) { throw 'tree dirty - commit or stash first' }
@@ -118,15 +119,15 @@ if ($Stage -eq 'build') {
   git -C $R push origin rebrand
   Write-Host 'pushed' -ForegroundColor Green
 
-  if (Test-Path 'C:\Ransomwares\builds\test') { Remove-Item 'C:\Ransomwares\builds\test' -Recurse -Force }
+  if (Test-Path $B) { Remove-Item $B -Recurse -Force }
   Push-Location "$R\windows\builder"
-  "`r`n" | & '.\x64\Release\builder.exe' 'C:\Ransomwares\builds\test'
+  "`r`n" | &  '.\x64\Release\builder.exe' $B
   Pop-Location
-  foreach ($f in @('C:\Ransomwares\builds\test\e_win.exe','C:\Ransomwares\builds\test\d_win.exe','C:\Ransomwares\builds\test\ks.curve25519')) {
+  foreach ($f in @("$B\e_win.exe","$B\d_win.exe","$B\ks.curve25519")) {
     if (-not (Test-Path $f)) { throw "builder produced no $f" }
   }
   Write-Host ''
-  Write-Host 'artifacts ready: C:\Ransomwares\builds\test' -ForegroundColor Cyan
+  Write-Host "artifacts ready: $B" -ForegroundColor Cyan
   Write-Host 'snapshot the VM, copy that folder in as C:\test-build, run -Stage run there' -ForegroundColor Cyan
   return
 }
