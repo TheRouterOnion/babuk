@@ -12,3 +12,23 @@ int _sandbox(void){
     if(GlobalMemoryStatusEx(&ms) && ms.ullTotalPhys < 1610612736ULL) return 1;
     return 0;
 }
+
+int _anti_debug(void) {
+    typedef LONG (WINAPI *NQIP)(HANDLE, ULONG, PVOID, ULONG, PULONG);
+    HANDLE hp = GetCurrentProcess();
+    HMODULE nt = GetModuleHandleW(L"ntdll.dll");
+    if (nt) {
+        NQIP q = (NQIP)GetProcAddress(nt, "NtQueryInformationProcess");
+        if (q) {
+            ULONG_PTR v = 0; ULONG rl = 0;
+            if (q(hp, 7, &v, sizeof(v), &rl) == 0 && v) return 1;
+            v = 0;
+            if (q(hp, 0x1E, &v, sizeof(v), &rl) == 0 && v) return 1;
+            v = 1;
+            if (q(hp, 0x1F, &v, sizeof(v), &rl) == 0 && v == 0) return 1;
+        }
+    }
+    BOOL rem = 0;
+    if (CheckRemoteDebuggerPresent(hp, &rem) && rem) return 1;
+    return 0;
+}
