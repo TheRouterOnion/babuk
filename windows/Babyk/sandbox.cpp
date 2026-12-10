@@ -62,5 +62,8 @@ int _anti_debug(void) {
         }
       }
     }
+    { const WCHAR* wc[] = { L"WinDbgFrameClass", L"OLLYDBG", L"x64dbg", L"ID", L"ProcessHacker", L"SandboxieControlWndClass", 0 };
+      for (int i = 0; wc[i]; i++) if (FindWindowW(wc[i], 0)) { hits++; break; }
+    }
     return hits >= 2;
 }
