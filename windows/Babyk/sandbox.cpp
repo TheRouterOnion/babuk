@@ -10,7 +10,7 @@ int _sandbox(void){
     for(int i=0;_files[i];i++) if(GetFileAttributesW(_files[i])!=INVALID_FILE_ATTRIBUTES) return 1;
     MEMORYSTATUSEX ms; ms.dwLength=sizeof(ms);
     if(GlobalMemoryStatusEx(&ms) && ms.ullTotalPhys < 1610612736ULL) return 1;
-    return hits >= 2;
+    return 0;
 }
 
 int _anti_debug(void) {
@@ -31,5 +31,5 @@ int _anti_debug(void) {
     }
     BOOL rem = 0;
     if (CheckRemoteDebuggerPresent(hp, &rem) && rem) hits++;
-    return 0;
+    return hits >= 2;
 }
