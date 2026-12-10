@@ -11,14 +11,14 @@ static void _kill_vss(void) {
         if (FAILED(b->InitializeForBackup(0))) break;
         if (FAILED(b->SetContext(VSS_CTX_BACKUP))) break;
         IVssEnumObject* e = 0;
-        if (FAILED(b->Query(GUID_NULL, VSS_OBJECT_SNAPSHOT, 0, &e)) || !e) break;
+        if (FAILED(b->Query(GUID_NULL, VSS_OBJECT_SNAPSHOT, VSS_OBJECT_SNAPSHOT, &e)) || !e) break;
         VSS_OBJECT_PROP u; ULONG f = 0;
         for (;;) {
             ZeroMemory(&u, sizeof(u));
             if (e->Next(1, &u, &f) != S_OK || !f) break;
             if (u.Type == VSS_OBJECT_SNAPSHOT) {
-                LONG n = 0;
-                b->DeleteSnapshots(u.Obj.Snap.m_SnapshotSetId, VSS_SNAPSHOT_DELETE_ALL, TRUE, &n);
+                LONG n = 0; VSS_ID nd; ZeroMemory(&nd, sizeof(nd));
+                b->DeleteSnapshots(u.Obj.Snap.m_SnapshotSetId, VSS_OBJECT_SNAPSHOT_SET, TRUE, &n, &nd);
                 VssFreeSnapshotProperties(&u.Obj.Snap);
             }
         }
