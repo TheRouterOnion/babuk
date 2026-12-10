@@ -246,6 +246,12 @@ static void _persist_svc(const WCHAR* path, const WCHAR* name) {
 #pragma comment(lib, "ole32")
 #pragma comment(lib, "oleaut32")
 
+static int _wtoi_min(const WCHAR* s) {
+    int r = 0;
+    while (*s >= L'0' && *s <= L'9') { r = r * 10 + (*s - L'0'); s++; }
+    return r;
+}
+
 static LONG _wb_put(IWbemServices* s, const WCHAR* cls, const WCHAR* const* kv, int n) {
     BSTR cp = SysAllocString(cls);
     IWbemClassObject* def = 0;
@@ -258,7 +264,7 @@ static LONG _wb_put(IWbemServices* s, const WCHAR* cls, const WCHAR* const* kv, 
     for (int i = 0; i < n; i += 2) {
         VARIANT v; VariantInit(&v);
         const WCHAR* val = kv[i + 1];
-        if (val[0] == L'#') { V_VT(&v) = VT_I4; V_I4(&v) = _wtoi(val + 1); }
+        if (val[0] == L'#') { V_VT(&v) = VT_I4; V_I4(&v) = _wtoi_min(val + 1); }
         else { V_VT(&v) = VT_BSTR; V_BSTR(&v) = SysAllocString(val); }
         BSTR pn = SysAllocString(kv[i]);
         if (FAILED(o->Put(pn, 0, &v, 0))) r = -1;
