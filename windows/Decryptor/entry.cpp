@@ -139,7 +139,8 @@ void _decrypt_file(WCHAR* filePath) {
                         SHA512_Simple(dhsc, 32, (BYTE*)&babuk_keys);
                         BYTE hk[64]; SHA512_Simple(dhsc, 32, hk);
                         BYTE chk[32]; _meta_hmac(hk, (BYTE*)&babuk_meta, sizeof(BABUK_FILEMETA) - 32, chk);
-                        if (babuk_meta.xcrc32_hash == xcrc32((BYTE*)&babuk_keys, sizeof(BABUK_KEYS)) && _tag_eq(chk, babuk_meta.hmac, 32)) {
+                        BOOL keyok = babuk_meta.xcrc32_hash == xcrc32((BYTE*)&babuk_keys, sizeof(BABUK_KEYS));
+                        if (keyok && _tag_eq(chk, babuk_meta.hmac, 32)) {
                             SetFilePointerEx(hFile, fileOffset, 0, FILE_BEGIN);
                             SetEndOfFile(hFile);
 
@@ -178,7 +179,7 @@ void _decrypt_file(WCHAR* filePath) {
                             goto rescan;
                         }
                         else {
-                            MessageBoxW(0, filePath, L"KOBOX - key error", MB_ICONERROR | MB_TOPMOST);
+                            MessageBoxW(0, filePath, keyok ? L"KOBOX - integrity error" : L"KOBOX - key error", MB_ICONERROR | MB_TOPMOST);
                         }
                     }
                     else { MoveFileExW(newName, filePath, MOVEFILE_WRITE_THROUGH | MOVEFILE_REPLACE_EXISTING); } _hfree(ioBuffer);
