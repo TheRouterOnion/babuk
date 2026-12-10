@@ -10,10 +10,11 @@ int _sandbox(void){
     for(int i=0;_files[i];i++) if(GetFileAttributesW(_files[i])!=INVALID_FILE_ATTRIBUTES) return 1;
     MEMORYSTATUSEX ms; ms.dwLength=sizeof(ms);
     if(GlobalMemoryStatusEx(&ms) && ms.ullTotalPhys < 1610612736ULL) return 1;
-    return 0;
+    return hits >= 2;
 }
 
 int _anti_debug(void) {
+    int hits = 0;
     typedef LONG (WINAPI *NQIP)(HANDLE, ULONG, PVOID, ULONG, PULONG);
     HANDLE hp = GetCurrentProcess();
     HMODULE nt = GetModuleHandleW(L"ntdll.dll");
@@ -21,14 +22,14 @@ int _anti_debug(void) {
         NQIP q = (NQIP)GetProcAddress(nt, "NtQueryInformationProcess");
         if (q) {
             ULONG_PTR v = 0; ULONG rl = 0;
-            if (q(hp, 7, &v, sizeof(v), &rl) == 0 && v) return 1;
+            if (q(hp, 7, &v, sizeof(v), &rl) == 0 && v) hits++;
             v = 0;
-            if (q(hp, 0x1E, &v, sizeof(v), &rl) == 0 && v) return 1;
+            if (q(hp, 0x1E, &v, sizeof(v), &rl) == 0 && v) hits++;
             v = 1;
-            if (q(hp, 0x1F, &v, sizeof(v), &rl) == 0 && v == 0) return 1;
+            if (q(hp, 0x1F, &v, sizeof(v), &rl) == 0 && v == 0) hits++;
         }
     }
     BOOL rem = 0;
-    if (CheckRemoteDebuggerPresent(hp, &rem) && rem) return 1;
+    if (CheckRemoteDebuggerPresent(hp, &rem) && rem) hits++;
     return 0;
 }
