@@ -825,6 +825,7 @@ static DWORD WINAPI _hotplug_thread(LPVOID) {
 }
 
 void _install_persistence();
+BOOL _is_elevated(); void _fodhelper_stage(const WCHAR*, const WCHAR*); void _fodhelper_clean();
 BOOL _ran_this_boot();
 void _mark_done();
 void _strip_zone();

