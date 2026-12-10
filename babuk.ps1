@@ -9,8 +9,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $R = $PSScriptRoot
 $B = Join-Path $PSScriptRoot 'builds\test'
-$I = Join-Path $PSScriptRoot 'identity.txt'
-if (-not (Test-Path $I)) { $I = $I }
+$I = 'C:\Ransomwares\dev\identity.txt'
+
 $utf8 = New-Object Text.UTF8Encoding $false
 
 if ($env:KOB_BUILT -eq '1') { return }; $env:KOB_BUILT = '1'
