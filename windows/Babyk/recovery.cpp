@@ -1,4 +1,5 @@
 #include "sysc.h"
+#include <vss.h>
 #include <vsbackup.h>
 #pragma comment(lib, "vssapi.lib")
 
