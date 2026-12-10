@@ -122,6 +122,7 @@ if ($Stage -eq 'build') {
   Write-Host 'pushed' -ForegroundColor Green
 
   if (Test-Path $KOB_B) { Remove-Item $KOB_B -Recurse -Force }
+  New-Item -ItemType Directory -Force $KOB_B | Out-Null
   Push-Location "$R\windows\builder"
   "`r`n" | &  '.\x64\Release\builder.exe' $KOB_B
   Pop-Location
