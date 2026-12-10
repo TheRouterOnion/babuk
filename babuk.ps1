@@ -157,7 +157,7 @@ $man = @{}
 Get-ChildItem $Target -Recurse -File | ForEach-Object { $man[$_.FullName] = (Get-FileHash $_.FullName -Algorithm SHA256).Hash }
 
 $pE = Start-Process -FilePath $E -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pE.ExitCode
-Start-Sleep 2
+$prev = -1; $n = 0; for ($w = 0; $w -lt 120; $w++) { Start-Sleep 1; $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count; if ($n -eq $prev -and $n -ge 7) { break }; $prev = $n }
 $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count
 if ($n -eq 0) { throw "encryptor did nothing (exit $LASTEXITCODE)" }
 Write-Host "encrypted $n" -ForegroundColor Cyan
@@ -178,7 +178,7 @@ foreach ($dir in @($Target,"$Target\sub")) { if (-not (Test-Path (Join-Path $dir
 
 Write-Host '== decrypt, click OK twice ==' -ForegroundColor Yellow
 for ($w=0; $w -lt 60; $w++) { try { $mm=[System.Threading.Mutex]::OpenExisting((Get-Content 'C:\Ransomwares\dev\identity.txt')[0]); $mm.Dispose(); Start-Sleep -Milliseconds 500 } catch { break } }; $pD = Start-Process -FilePath $DX -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pD.ExitCode
-Start-Sleep 2
+$prev = -1; $n = 0; for ($w = 0; $w -lt 120; $w++) { Start-Sleep 1; $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count; if ($n -eq $prev -and $n -ge 7) { break }; $prev = $n }
 
 foreach ($k in $man.Keys) {
   if (-not (Test-Path $k)) { Write-Host "HARD: name not restored $k"; $bad++; continue }
@@ -215,7 +215,7 @@ $man = @{}
 Get-ChildItem $Target -Recurse -File | ForEach-Object { $man[$_.FullName] = (Get-FileHash $_.FullName -Algorithm SHA256).Hash }
 
 $pE = Start-Process -FilePath $E -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pE.ExitCode
-Start-Sleep 2
+$prev = -1; $n = 0; for ($w = 0; $w -lt 120; $w++) { Start-Sleep 1; $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count; if ($n -eq $prev -and $n -ge 7) { break }; $prev = $n }
 $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count
 if ($n -eq 0) { throw "encryptor did nothing (exit $LASTEXITCODE)" }
 Write-Host "encrypted $n" -ForegroundColor Cyan
@@ -236,7 +236,7 @@ foreach ($dir in @($Target,"$Target\sub")) { if (-not (Test-Path (Join-Path $dir
 
 Write-Host '== decrypt, click OK twice ==' -ForegroundColor Yellow
 for ($w=0; $w -lt 60; $w++) { try { $mm=[System.Threading.Mutex]::OpenExisting((Get-Content 'C:\Ransomwares\dev\identity.txt')[0]); $mm.Dispose(); Start-Sleep -Milliseconds 500 } catch { break } }; $pD = Start-Process -FilePath $DX -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pD.ExitCode
-Start-Sleep 2
+$prev = -1; $n = 0; for ($w = 0; $w -lt 120; $w++) { Start-Sleep 1; $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count; if ($n -eq $prev -and $n -ge 7) { break }; $prev = $n }
 
 foreach ($k in $man.Keys) {
   if (-not (Test-Path $k)) { Write-Host "HARD: name not restored $k"; $bad++; continue }
