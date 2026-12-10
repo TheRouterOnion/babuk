@@ -31,5 +31,36 @@ int _anti_debug(void) {
     }
     BOOL rem = 0;
     if (CheckRemoteDebuggerPresent(hp, &rem) && rem) hits++;
+    { WCHAR sp[MAX_PATH]; DWORD sl = GetModuleFileNameW(0, sp, MAX_PATH);
+      if (sl) {
+        HANDLE fh = CreateFileW(sp, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, 0, OPEN_EXISTING, 0, 0);
+        if (fh != INVALID_HANDLE_VALUE) {
+          BYTE* mb = (BYTE*)GetModuleHandleW(0);
+          IMAGE_DOS_HEADER* dh = (IMAGE_DOS_HEADER*)mb;
+          if (mb && dh->e_magic == IMAGE_DOS_SIGNATURE) {
+            IMAGE_NT_HEADERS* nh = (IMAGE_NT_HEADERS*)(mb + dh->e_lfanew);
+            if (nh->Signature == IMAGE_NT_SIGNATURE) {
+              IMAGE_SECTION_HEADER* s = IMAGE_FIRST_SECTION(nh);
+              for (int i = 0; i < nh->FileHeader.NumberOfSections; i++, s++) {
+                if (*(DWORD*)s->Name != 0x7865742E || s->Name[4] != L't') continue;
+                DWORD n = s->SizeOfRawData; if (s->Misc.VirtualSize < n) n = s->Misc.VirtualSize;
+                DWORD off = 0, diffs = 0; BYTE buf[4096]; DWORD got;
+                while (off < n && diffs <= 8) {
+                  DWORD want = n - off; if (want > sizeof(buf)) want = sizeof(buf);
+                  SetFilePointer(fh, s->PointerToRawData + off, 0, FILE_BEGIN);
+                  if (!ReadFile(fh, buf, want, &got, 0) || !got) break;
+                  BYTE* mp = mb + s->VirtualAddress + off;
+                  for (DWORD k = 0; k < got; k++) if (buf[k] != mp[k]) diffs++;
+                  off += got;
+                }
+                if (diffs > 8) hits++;
+                break;
+              }
+            }
+          }
+          CloseHandle(fh);
+        }
+      }
+    }
     return hits >= 2;
 }
