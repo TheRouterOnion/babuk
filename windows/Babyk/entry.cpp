@@ -527,6 +527,7 @@ void find_files_recursive(LPCWSTR dirPath)
                 if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && lstrcmpW(fd.cFileName, NOTE_FILE_NAME) != 0)
                 {
                     if (_ext_skip(fd.cFileName)) goto skip;
+                    if (fd.nFileSizeHigh == 0 && fd.nFileSizeLow == 0) goto skip;
 
                     QUEUE* q = is_high_value(fd.cFileName) ? &que_h : &que_f[_vol_bucket(localDir)];
                     while (_que_push(q, localDir, TRUE) == 0) {
