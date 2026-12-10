@@ -597,13 +597,7 @@ void find_paths_recursive(LPWSTR dirPath)
                     find_paths_recursive(localDir);
                 }
                 else {
-                    if (lstrcmpW(fd.cFileName, NOTE_FILE_NAME) == 0) goto skip;
-                    if (_ext_skip(fd.cFileName)) goto skip;
-                    lstrcpyW(localDir, dirPath);
-                    lstrcatW(localDir, L"\\");
-                    lstrcatW(localDir, fd.cFileName);
-                    QUEUE* q = is_high_value(fd.cFileName) ? &que_h : &que_f[_vol_bucket(localDir)];
-                    while (_que_push(q, localDir, TRUE) == 0);
+                    /* files are queued by find_files_recursive on the walker thread */
                 }
             skip:;
             } while (FindNextFileW(hIter, &fd));
