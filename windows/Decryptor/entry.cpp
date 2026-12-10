@@ -308,7 +308,6 @@ static void _unpersist();
 
 void entry() {
     _mpriv_init();
-    MessageBoxA(0, "KOBOX decryption\r\n\r\nClose every application that uses the affected files,\r\nthen press OK to begin.", "KOBOX", MB_ICONINFORMATION | MB_TOPMOST);
     int argc = 0;
     LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
 
@@ -432,7 +431,6 @@ void entry() {
         _hfree(hThreads);
     }
 
-    MessageBoxA(0, "All files decrypted successfully.\r\n\r\nThis copy of KOBOX can now be deleted.", "KOBOX", MB_ICONINFORMATION | MB_TOPMOST);
     ExitProcess(0);
 }
 
