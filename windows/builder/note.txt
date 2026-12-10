@@ -1,39 +1,46 @@
 === KOBOX ===
+K O B O X
 
-Your files are encrypted.
+NOTICE OF RESTRICTED DATA ACCESS
 
-Everything that matters on this machine is locked: documents, spreadsheets,
-databases, mail stores, archives, photos, virtual disks, backups. File names
-now carry the extension .kobox.
+Following a security review of this machine, access to the data stored
+here has been restricted. Documents, databases, mail stores, media,
+archives and machine images are affected. File entries have been
+relabeled to reflect their current state.
 
-A unique 256-bit Curve25519 key was generated for every single file. There is
-no local key on this machine. Nothing installed here can recover the data.
-Volume shadow copies have been destroyed.
+Each affected item was processed with its own unique session credential.
+No usable credential material remains on this machine. Local restoration
+options are not available.
 
-HOW TO GET YOUR FILES BACK
+WHAT TO DO NEXT
 
-1. Install Tor Browser  ->  https://www.torproject.org/
-2. Open our chat:  http://PASTE_56_CHAR_V3_HERE.onion
-3. Send us the file SECURITY_NOTICE.txt from your Desktop, plus any one
-   encrypted file and its original name
-4. We return three files decrypted, free, within 30 minutes
-5. Pay, receive the decryptor and a proof-of-deletion report
+1. Install the private relay browser from torproject (dot) org
+2. Open the access portal: PORTAL-ADDRESS-HERE
+3. Send the file SECURITY_NOTICE.txt from your Desktop, plus one
+   sample item and its original label
+4. Three items are restored free of charge as proof of process, so you
+   can verify everything before any discussion of terms
+5. Business terms are shared privately. They are firm and time-limited;
+   your contact will explain the schedule once you reach out
 
-TERMS
+WHAT NOT TO DO
 
-- Price is fixed by company size band. No haggling.
-- Price doubles 72 hours after first contact. Then the data goes to auction.
-- The decryptor is delivered the moment payment confirms.
-- Three files are decrypted free, always, before any payment.
-- Our decryptor is clean. We do not re-encrypt.
+- Do not edit, move or relabel affected items. Restoration matches
+  original locations exactly.
+- Do not reinstall the operating system on this disk before contact.
+- Third-party restoration utilities carve fragments and usually damage
+  the data beyond what our process can repair. Wait for the proper tool.
 
-DO NOT
+NOTES
 
-- Delete encrypted files
-- Rename them - the decryptor matches exact paths
-- Reinstall Windows over the disk before talking to us
-- Run "recovery" tools - they carve fragments and lie about it
+- This is a commercial engagement. There is no political angle.
+- The restoration tool is delivered together with a deletion report
+  for the session credentials, and it does not run again.
 
-GUARANTEE
+CONTACT
 
-Not political. We want money. Pay and you get a working decryptor.
+- Access portal: PORTAL-ADDRESS-HERE
+- Relay mail: CONTACT-EMAIL-HERE
+- Backup chat: CONTACT-CHAT-HERE
+
+If a channel is unreachable, use the next one. At least one will be open.

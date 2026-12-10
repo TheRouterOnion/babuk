@@ -48,7 +48,7 @@ if ($Stage -eq 'build') {
   $N = "$R\windows\builder\note.txt"
   if ($Onion) {
     if ($Onion -notmatch '^[a-z2-7]{56}$') { throw "onion bad: '$Onion'" }
-    $t = [IO.File]::ReadAllText($N) -replace 'http://[^\r\n]*\.onion', "http://$Onion.onion"
+    $t = [IO.File]::ReadAllText($N) -replace 'PORTAL-ADDRESS-HERE', "http://$Onion.onion"
     [IO.File]::WriteAllText($N,$t,$utf8); Write-Host '  onion set'
   } else { Write-Host '  no -Onion, note keeps placeholder' -ForegroundColor Yellow }
 
