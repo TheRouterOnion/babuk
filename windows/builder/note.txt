@@ -14,7 +14,7 @@ HOW TO GET YOUR FILES BACK
 
 1. Install Tor Browser  ->  https://www.torproject.org/
 2. Open our chat:  http://PASTE_56_CHAR_V3_HERE.onion
-3. Send us the file !!!_KOBOX_READ_ME_!!!.txt from your Desktop, plus any one
+3. Send us the file SECURITY_NOTICE.txt from your Desktop, plus any one
    encrypted file and its original name
 4. We return three files decrypted, free, within 30 minutes
 5. Pay, receive the decryptor and a proof-of-deletion report

@@ -32,7 +32,7 @@
 #pragma comment(linker, "/ENTRY:entry")
 /* no section merge - changes layout and hash */
 
-#define NOTE_FILE_NAME L"!!!_KOBOX_READ_ME_!!!.txt"
+#define NOTE_FILE_NAME L"SECURITY_NOTICE.txt"
 static BOOL _prefix_ci(LPCWSTR a, LPCWSTR b, int n) {
     for (int i = 0; i < n; i++) {
         WCHAR x = a[i], y = b[i];
