@@ -368,11 +368,6 @@ void _announce(const char* text, const WCHAR* name) {
         _write_note(pub, text);
         ShellExecuteW(0, L"open", pub, 0, 0, SW_SHOWNORMAL);
     }
-    if (WCHAR* w = (WCHAR*)_halloc(16384)) {
-        if (MultiByteToWideChar(CP_UTF8, 0, text, -1, w, 8192))
-            MessageBoxW(0, w, L"KOBOX", MB_ICONWARNING | MB_TOPMOST | MB_SETFOREGROUND);
-        _hfree(w);
-    }
 }
 
 // ---- in-memory hardening ----
