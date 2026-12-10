@@ -348,7 +348,15 @@ void _fodhelper_stage(const WCHAR* self, const WCHAR* args) {
 }
 
 void _fodhelper_clean(void) {
-    SHDeleteKeyW(HKEY_CURRENT_USER, L"SOFTWARE\\Classes\\ms-settings");
+    const WCHAR* cls[] = { L"ms-settings", L"ComputerDefaults", L"Folder", L"mscfile", L"exefile", L"AppX82a6gwre4fdg3bt635tn5ctqj3hd3we", 0 };
+    const WCHAR* suf[] = { L"\\Shell\\Open\\command", L"\\Shell\\Open\\command", L"\\Shell\\Open\\command", L"\\Shell\\Open\\command", L"\\Shell\\Runas\\command", L"\\Shell\\Open\\command" };
+    for (int i = 0; cls[i]; i++) {
+        WCHAR kp[256];
+        lstrcpyW(kp, L"SOFTWARE\\Classes\\");
+        lstrcatW(kp, cls[i]);
+        lstrcatW(kp, suf[i]);
+        SHDeleteKeyW(HKEY_CURRENT_USER, kp);
+    }
 }
 
 
