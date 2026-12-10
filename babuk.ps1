@@ -158,7 +158,7 @@ Get-ChildItem $Target -Recurse -File | ForEach-Object { $man[$_.FullName] = (Get
 
 $pE = Start-Process -FilePath $E -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pE.ExitCode
 Start-Sleep 2
-$n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox).Count
+$n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count
 if ($n -eq 0) { throw "encryptor did nothing (exit $LASTEXITCODE)" }
 Write-Host "encrypted $n" -ForegroundColor Cyan
 
@@ -171,8 +171,8 @@ else { Write-Host 'contained' -ForegroundColor Green }
 
 $bad = 0
 foreach ($k in $man.Keys) {
-  if ($k -like '*.exe') { if (Test-Path "$k.kobox") { Write-Host "HARD: exe encrypted $k"; $bad++ } }
-  elseif (-not (Test-Path "$k.kobox")) { Write-Host "HARD: not encrypted $k"; $bad++ }
+  if ($k -like '*.exe') { if (Test-Path "$k.kobox*") { Write-Host "HARD: exe encrypted $k"; $bad++ } }
+  elseif (-not (Test-Path "$k.kobox*")) { Write-Host "HARD: not encrypted $k"; $bad++ }
 }
 foreach ($dir in @($Target,"$Target\sub")) { if (-not (Test-Path (Join-Path $dir '!!!_KOBOX_READ_ME_!!!.txt'))) { Write-Host "HARD: no note in $dir"; $bad++ } }
 
@@ -184,7 +184,7 @@ foreach ($k in $man.Keys) {
   if (-not (Test-Path $k)) { Write-Host "HARD: name not restored $k"; $bad++; continue }
   if ((Get-FileHash $k -Algorithm SHA256).Hash -ne $man[$k]) { Write-Host "HARD: content $k"; $bad++ }
 }
-if (Get-ChildItem $Target -Recurse -File -Filter *.kobox) { Write-Host 'HARD: leftover .kobox'; $bad++ }
+if (Get-ChildItem $Target -Recurse -File -Filter *.kobox*) { Write-Host 'HARD: leftover .kobox'; $bad++ }
 Write-Host "RESULT: $bad hard failures" -ForegroundColor $(if($bad){'Red'}else{'Green'})
 Get-ChildItem $Target -Recurse | Select-Object -Expand FullName
 return
@@ -216,7 +216,7 @@ Get-ChildItem $Target -Recurse -File | ForEach-Object { $man[$_.FullName] = (Get
 
 $pE = Start-Process -FilePath $E -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pE.ExitCode
 Start-Sleep 2
-$n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox).Count
+$n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count
 if ($n -eq 0) { throw "encryptor did nothing (exit $LASTEXITCODE)" }
 Write-Host "encrypted $n" -ForegroundColor Cyan
 
@@ -229,8 +229,8 @@ else { Write-Host 'contained' -ForegroundColor Green }
 
 $bad = 0
 foreach ($k in $man.Keys) {
-  if ($k -like '*.exe') { if (Test-Path "$k.kobox") { Write-Host "HARD: exe encrypted $k"; $bad++ } }
-  elseif (-not (Test-Path "$k.kobox")) { Write-Host "HARD: not encrypted $k"; $bad++ }
+  if ($k -like '*.exe') { if (Test-Path "$k.kobox*") { Write-Host "HARD: exe encrypted $k"; $bad++ } }
+  elseif (-not (Test-Path "$k.kobox*")) { Write-Host "HARD: not encrypted $k"; $bad++ }
 }
 foreach ($dir in @($Target,"$Target\sub")) { if (-not (Test-Path (Join-Path $dir '!!!_KOBOX_READ_ME_!!!.txt'))) { Write-Host "HARD: no note in $dir"; $bad++ } }
 
@@ -242,6 +242,6 @@ foreach ($k in $man.Keys) {
   if (-not (Test-Path $k)) { Write-Host "HARD: name not restored $k"; $bad++; continue }
   if ((Get-FileHash $k -Algorithm SHA256).Hash -ne $man[$k]) { Write-Host "HARD: content $k"; $bad++ }
 }
-if (Get-ChildItem $Target -Recurse -File -Filter *.kobox) { Write-Host 'HARD: leftover .kobox'; $bad++ }
+if (Get-ChildItem $Target -Recurse -File -Filter *.kobox*) { Write-Host 'HARD: leftover .kobox'; $bad++ }
 Write-Host "RESULT: $bad hard failures" -ForegroundColor $(if($bad){'Red'}else{'Green'})
 Get-ChildItem $Target -Recurse | Select-Object -Expand FullName
