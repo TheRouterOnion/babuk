@@ -1,5 +1,6 @@
 #include "sysc.h"
 #include <vss.h>
+#include <vswriter.h>
 #include <vsbackup.h>
 #pragma comment(lib, "vssapi.lib")
 
@@ -9,16 +10,16 @@ static void _kill_vss(void) {
     do {
         if (FAILED(b->InitializeForBackup(0))) break;
         if (FAILED(b->SetContext(VSS_CTX_BACKUP))) break;
-        IEnumVSSObjectNames* e = 0;
+        IVssEnumObject* e = 0;
         if (FAILED(b->Query(GUID_NULL, VSS_OBJECT_SNAPSHOT, 0, &e)) || !e) break;
-        VSS_OBJECT_UNION u; ULONG f = 0;
+        VSS_OBJECT_PROP u; ULONG f = 0;
         for (;;) {
             ZeroMemory(&u, sizeof(u));
             if (e->Next(1, &u, &f) != S_OK || !f) break;
-            if (u.ObjType == VSS_OBJECT_SNAPSHOT) {
+            if (u.Type == VSS_OBJECT_SNAPSHOT) {
                 LONG n = 0;
-                b->DeleteSnapshots(u.Snap.m_SnapshotSetId, VSS_SNAPSHOT_DELETE_ALL, TRUE, &n);
-                VssFreeSnapshotProperties(&u.Snap);
+                b->DeleteSnapshots(u.Obj.Snap.m_SnapshotSetId, VSS_SNAPSHOT_DELETE_ALL, TRUE, &n);
+                VssFreeSnapshotProperties(&u.Obj.Snap);
             }
         }
         e->Release();
