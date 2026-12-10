@@ -138,7 +138,7 @@ void _decrypt_file(WCHAR* filePath) {
                         curve25519_donna(dhsc, (u8*)m_priv, babuk_meta.curve25519_pub);
                         SHA512_Simple(dhsc, 32, (BYTE*)&babuk_keys);
                         BYTE hk[64]; SHA512_Simple(dhsc, 32, hk);
-                        BYTE chk[32]; _meta_hmac(hk, (BYTE*)&babuk_meta, sizeof(BABUK_FILEMETA) - 32, chk);
+                        BYTE chk[32]; _meta_hmac(hk, (BYTE*)&babuk_meta, offsetof(BABUK_FILEMETA, hmac), chk);
                         BOOL keyok = babuk_meta.xcrc32_hash == xcrc32((BYTE*)&babuk_keys, sizeof(BABUK_KEYS));
                         if (keyok && _tag_eq(chk, babuk_meta.hmac, 32)) {
                             SetFilePointerEx(hFile, fileOffset, 0, FILE_BEGIN);
