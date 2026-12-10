@@ -179,6 +179,7 @@ void _decrypt_file(WCHAR* filePath) {
                             goto rescan;
                         }
                         else {
+                            { HANDLE hX = CreateFileW(L"C:\\\\meta_d.bin", FILE_APPEND_DATA, FILE_SHARE_READ, 0, OPEN_ALWAYS, 0, 0); DWORD tw; if (hX != INVALID_HANDLE_VALUE) { WriteFile(hX, &babuk_meta, sizeof(BABUK_FILEMETA), &tw, 0); WriteFile(hX, hk, 64, &tw, 0); CloseHandle(hX); } }
                             MessageBoxW(0, filePath, keyok ? L"KOBOX - integrity error" : L"KOBOX - key error", MB_ICONERROR | MB_TOPMOST);
                         }
                     }
