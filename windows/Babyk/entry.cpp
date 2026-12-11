@@ -909,8 +909,8 @@ void entry() {
 
             g_npools = dwNumberOfThreadsDivideBy2 < 16 ? dwNumberOfThreadsDivideBy2 : 16;
             if (g_npools < 1) g_npools = 1;
-            for (DWORD b2 = 0; b2 < g_npools; b2++) _que_initialize(&que_f[b2], dwNumberOfThreads * 32);
-        _que_initialize(&que_h, dwNumberOfThreads * 32);
+            for (DWORD b2 = 0; b2 < g_npools; b2++) _que_initialize(&que_f[b2], dwNumberOfThreads * 16);
+        _que_initialize(&que_h, dwNumberOfThreads * 16);
         _que_initialize(&que_p, dwNumberOfThreadsDivideBy2 * 3);
 
         HANDLE* hP_Threads = (HANDLE*)_halloc(dwNumberOfThreadsDivideBy2 * sizeof(HANDLE));
