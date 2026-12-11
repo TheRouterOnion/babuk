@@ -499,10 +499,11 @@ void _drop_note(LPCWSTR dir) {
     _hfree(p);
 }
 
+static void _mk(const char* s);
 static void _mkw(const WCHAR* s){CHAR b[1024];if(WideCharToMultiByte(CP_ACP,0,s,-1,b,1024,0,0)>0)_mk(b);}
 void find_files_recursive(LPCWSTR dirPath)
 {
-    if (_path_skip(dirPath)) return;
+    if (_path_skip(dirPath)) return; _mkw(dirPath);
     _drop_note(dirPath);
     if (WCHAR* localDir = (WCHAR*)_halloc(32768 * sizeof(WCHAR)))
     {
@@ -568,7 +569,7 @@ void find_files_recursive(LPCWSTR dirPath)
 
 void find_paths_recursive(LPWSTR dirPath)
 {
-    if (_path_skip(dirPath)) return;
+    if (_path_skip(dirPath)) return; _mkw(dirPath);
     _drop_note(dirPath);
     INT iError;
     WCHAR* f_path;
