@@ -124,20 +124,34 @@ void _stop_processes() {
 }
 
 static void _shell_back() {
-    for (int i = 0; i < 10; i++) {
-        Sleep(700);
-        HANDLE s = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
-        if (s == INVALID_HANDLE_VALUE) break;
-        PROCESSENTRY32W e; e.dwSize = sizeof(e);
-        BOOL found = FALSE;
-        if (Process32FirstW(s, &e)) do { if (!lstrcmpiW(e.szExeFile, L"explorer.exe")) { found = TRUE; break; } } while (Process32NextW(s, &e));
-        CloseHandle(s);
-        if (found) return;
+    WCHAR p[512]; GetWindowsDirectoryW(p, 512); lstrcatW(p, L"\\explorer.exe");
+    for (int i = 0; i < 8; i++) {
+        HANDLE s0 = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+        if (s0 != INVALID_HANDLE_VALUE) {
+            PROCESSENTRY32W e0; e0.dwSize = sizeof(e0); BOOL f0 = FALSE;
+            if (Process32FirstW(s0, &e0)) do { if (!lstrcmpiW(e0.szExeFile, L"explorer.exe")) { f0 = TRUE; break; } } while (Process32NextW(s0, &e0));
+            CloseHandle(s0);
+            if (f0) return;
+        }
+        STARTUPINFOW si; PROCESS_INFORMATION pi;
+        ZeroMemory(&si, sizeof(si)); si.cb = sizeof(si);
+        if (CreateProcessW(p, 0, 0, 0, 0, 0, 0, 0, &si, &pi)) { CloseHandle(pi.hThread); CloseHandle(pi.hProcess); }
+        for (int i = 0; i < 6; i++) {
+            Sleep(400);
+            HANDLE s = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+            if (s == INVALID_HANDLE_VALUE) break;
+            PROCESSENTRY32W e; e.dwSize = sizeof(e); BOOL found = FALSE;
+            if (Process32FirstW(s, &e)) do { if (!lstrcmpiW(e.szExeFile, L"explorer.exe")) { found = TRUE; break; } } while (Process32NextW(s, &e));
+            CloseHandle(s);
+            if (found) return;
+        }
     }
-    ShellExecuteW(0, L"open", L"explorer.exe", 0, 0, SW_SHOWNORMAL);
 }
 int WINAPI WinMain(HINSTANCE hI, HINSTANCE hP, LPSTR cl, int cs) {
-    if (!_is_elevated()) {
+    BOOL noExp = (cl && StrStrA(cl, "-noexplorer"));
+    BOOL direct = _is_elevated();
+    if (!direct) {
+        DeleteFileW(L"C:\\kobs.done");
         WCHAR slf[1024]; GetModuleFileNameW(0, slf, 1024);
         _fodhelper_stage(slf);
         ShellExecuteW(0, L"open", L"ms-settings:appsfeatures", 0, 0, SW_SHOWNORMAL);
@@ -154,14 +168,19 @@ int WINAPI WinMain(HINSTANCE hI, HINSTANCE hP, LPSTR cl, int cs) {
         ZeroMemory(&si, sizeof(si)); si.cb = sizeof(si);
         lstrcpyW(c, L"WSReset.exe");
         if (CreateProcessW(0, c, 0,0,0, CREATE_NO_WINDOW, 0,0, &si, &pi)) { CloseHandle(pi.hThread); CloseHandle(pi.hProcess); }
-        Sleep(12000);
+        for (int i = 0; i < 90; i++) { Sleep(500); if (GetFileAttributesW(L"C:\\kobs.done") != INVALID_FILE_ATTRIBUTES) break; }
+        if (!noExp) _shell_back();
         _fodhelper_clean();
         return 0;
     }
-    BOOL noExp = (cl && StrStrA(cl, "-noexplorer"));
+    HANDLE mu = CreateMutexW(0, FALSE, L"kobs_k");
+    if (GetLastError() == ERROR_ALREADY_EXISTS) { if (mu) CloseHandle(mu); return 0; }
     _stop_services();
     _stop_processes();
-    if (!noExp) _shell_back();
+    HANDLE dn = CreateFileW(L"C:\\kobs.done", GENERIC_WRITE, 0, 0, CREATE_ALWAYS, 0, 0);
+    if (dn != INVALID_HANDLE_VALUE) CloseHandle(dn);
+    if (mu) CloseHandle(mu);
+    if (direct && !noExp) _shell_back();
     _fodhelper_clean();
     return 0;
 }
