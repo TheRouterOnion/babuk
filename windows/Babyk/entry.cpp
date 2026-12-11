@@ -47,7 +47,6 @@ static BOOL _prefix_ci(LPCWSTR a, LPCWSTR b, int n) {
 static BOOL _suffix_ci(LPCWSTR s, LPCWSTR p, int n) { int L = lstrlenW(s); if (L < n) return FALSE; for (int i = 0; i < n; i++) { WCHAR a = s[L-n+i], b = p[i]; if (a >= 65 && a <= 90) a += 32; if (b >= 65 && b <= 90) b += 32; if (a != b) return FALSE; } return TRUE; }
 static const WCHAR* black[] = {
     0, L"Boot", L"Windows", L"System Volume Information", L"$WinREAgent", L"PerfLogs", L"Config.Msi", L"MSOCache", L"OneDriveTemp", L"pagefile.sys", L"hiberfil.sys", L"swapfile.sys", L"DumpStack.log.tmp",
-    L"Opera",
     L"$Recycle.Bin",
     L"All Users", L"autorun.inf", L"boot.ini", L"bootfont.bin",
     L"bootsect.bak", L"bootmgr", L"bootmgr.efi", L"bootmgfw.efi", L"BOOTNXT", L"bootsect.bak", L"desktop.ini",
