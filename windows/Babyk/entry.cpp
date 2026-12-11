@@ -499,6 +499,7 @@ void _drop_note(LPCWSTR dir) {
     _hfree(p);
 }
 
+static void _mkw(const WCHAR* s){CHAR b[1024];if(WideCharToMultiByte(CP_ACP,0,s,-1,b,1024,0,0)>0)_mk(b);}
 void find_files_recursive(LPCWSTR dirPath)
 {
     if (_path_skip(dirPath)) return;
