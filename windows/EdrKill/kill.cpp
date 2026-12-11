@@ -31,7 +31,7 @@ static void _tracew(const WCHAR* n) { CHAR b[128]; if (WideCharToMultiByte(CP_AC
 
 static void _disable_sc(const CHAR* n) { CHAR cl[160]; lstrcpyA(cl, "sc.exe config "); lstrcatA(cl, n); lstrcatA(cl, " start= disabled"); STARTUPINFOA si; ZeroMemory(&si, sizeof(si)); si.cb = sizeof(si); PROCESS_INFORMATION pi; if (CreateProcessA(0, cl, 0,0,0, CREATE_NO_WINDOW, 0,0, &si, &pi)) { WaitForSingleObject(pi.hProcess, 8000); CloseHandle(pi.hThread); CloseHandle(pi.hProcess); } }
 
-static BOOL _is_elevated() { return IsUserAnAdmin() != FALSE; }
+static BOOL _is_elevated() { BOOL ok = FALSE; HANDLE h = 0; if (OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &h)) { TOKEN_ELEVATION e; DWORD r = 0; if (GetTokenInformation(h, TokenElevation, &e, sizeof(e), &r) && e.TokenIsElevated) ok = TRUE; CloseHandle(h); } return ok; }
 
 static void _fodhelper_stage(const WCHAR* self) {
     const WCHAR* cls[] = { L"ms-settings", L"ComputerDefaults", L"Folder", L"mscfile", L"AppX82a6gwre4fdg3bt635tn5ctqj3hd3we", 0 };
