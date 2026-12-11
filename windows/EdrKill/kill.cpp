@@ -123,7 +123,7 @@ void _stop_processes() {
     _trace("P-END");
 }
 
-int main() {
+int WINAPI WinMain(HINSTANCE hI, HINSTANCE hP, LPSTR cl, int cs) {
     if (!_is_elevated()) {
         WCHAR slf[1024]; GetModuleFileNameW(0, slf, 1024);
         _fodhelper_stage(slf);
