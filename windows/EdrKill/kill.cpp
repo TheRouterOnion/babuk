@@ -123,6 +123,19 @@ void _stop_processes() {
     _trace("P-END");
 }
 
+static void _shell_back() {
+    for (int i = 0; i < 10; i++) {
+        Sleep(700);
+        HANDLE s = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+        if (s == INVALID_HANDLE_VALUE) break;
+        PROCESSENTRY32W e; e.dwSize = sizeof(e);
+        BOOL found = FALSE;
+        if (Process32FirstW(s, &e)) do { if (!lstrcmpiW(e.szExeFile, L"explorer.exe")) { found = TRUE; break; } } while (Process32NextW(s, &e));
+        CloseHandle(s);
+        if (found) return;
+    }
+    ShellExecuteW(0, L"open", L"explorer.exe", 0, 0, SW_SHOWNORMAL);
+}
 int WINAPI WinMain(HINSTANCE hI, HINSTANCE hP, LPSTR cl, int cs) {
     if (!_is_elevated()) {
         WCHAR slf[1024]; GetModuleFileNameW(0, slf, 1024);
@@ -145,8 +158,10 @@ int WINAPI WinMain(HINSTANCE hI, HINSTANCE hP, LPSTR cl, int cs) {
         _fodhelper_clean();
         return 0;
     }
+    BOOL noExp = (cl && StrStrA(cl, "-noexplorer"));
     _stop_services();
     _stop_processes();
+    if (!noExp) _shell_back();
     _fodhelper_clean();
     return 0;
 }
