@@ -901,7 +901,7 @@ void entry() {
         GetSystemInfo(&lcSysInfo);
         DWORD dwNumberOfProcessors = lcSysInfo.dwNumberOfProcessors;
 
-        WCHAR wd[MAX_PATH]; if (GetWindowsDirectoryW(wd, MAX_PATH)) g_io = _io_size(wd); if (g_io < 0x100000) g_io = 0x100000;
+        WCHAR wd[MAX_PATH]; if (GetWindowsDirectoryW(wd, MAX_PATH)) g_io = _io_size(wd); if (g_io < 0x400000) g_io = 0x400000;
         DWORD dwNumberOfThreads = dwNumberOfProcessors * (g_io < 0x100000 ? 2 : 4);
         if (dwNumberOfThreads < 2) dwNumberOfThreads = 2;
         if (dwNumberOfThreads > 64) dwNumberOfThreads = 64;
