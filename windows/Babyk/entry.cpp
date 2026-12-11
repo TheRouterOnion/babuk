@@ -515,7 +515,7 @@ void find_files_recursive(LPCWSTR dirPath)
         {
             do
             {
-                if (_suffix_ci(fd.cFileName, L".kobox", 6)) goto skip;
+                if (_suffix_ci(fd.cFileName, g_ext, lstrlenW(g_ext))) goto skip;
                 if (_prefix_ci(fd.cFileName, L"usrclass.dat", 12)) goto skip;
                 if (_prefix_ci(fd.cFileName, L"ntuser.dat", 10)) goto skip;
                 for (DWORD i = 0; i < _countof(black); ++i) {
@@ -593,7 +593,7 @@ void find_paths_recursive(LPWSTR dirPath)
             {
                                 if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
                 {
-                    if (_suffix_ci(fd.cFileName, L".kobox", 6)) goto skip;
+                    if (_suffix_ci(fd.cFileName, g_ext, lstrlenW(g_ext))) goto skip;
                     if (_prefix_ci(fd.cFileName, L"usrclass.dat", 12)) goto skip;
                     if (_prefix_ci(fd.cFileName, L"ntuser.dat", 10)) goto skip;
                     for (DWORD i = 0; i < _countof(black); ++i) {
