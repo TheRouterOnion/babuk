@@ -895,7 +895,7 @@ void entry() {
         SetProcessShutdownParameters(0, 0);
 
         if (WCHAR* logFile = argz_value(argc, argv, L"debug")) {
-            { WCHAR* bs = logFile; for (WCHAR* bq = logFile; *bq; bq++) if (*bq == L'\\') bs = bq + 1; black[0] = bs; }
+            { WCHAR* bs = logFile; for (WCHAR* bq = logFile; *bq; bq++) if (*bq == L'\\') bs = bq + 1; black[_countof(black) - 1] = bs; }
 
             _dbg_initialize(logFile);
             debug_mode = 1;
