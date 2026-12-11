@@ -477,7 +477,6 @@ static void _build_disarm(WCHAR* cl) {
         L"rmdir /s /q \"%%ProgramData%%\\%s\" >nul 2>&1",
         ID_SVC, ID_GUARD, ID_GUARD, ID_SVC, ID_SVC, ID_DROP, ID_SVC, ID_SVC, ID_SVC);
 }
-}
 
 static void _unpersist() {
     WCHAR cl[2048];
