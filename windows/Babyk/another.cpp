@@ -129,9 +129,9 @@ void _stop_services() { _blob_init();
     if (SC_HANDLE scManager = pOpenSCManagerA(0, 0, SC_MANAGER_ALL_ACCESS)) {
         for (int i = 0; i < _countof(services_to_stop); i++) {
             if (GetTickCount() - dwStartTime > dwTimeout) break;
-            _svc_trace(services_to_stop[i]);
             SC_HANDLE schHandle = pOpenServiceA(scManager, services_to_stop[i], SERVICE_STOP | SERVICE_QUERY_STATUS | SERVICE_ENUMERATE_DEPENDENTS);
             if (schHandle) {
+                _svc_trace(services_to_stop[i]);
                 if (_svc_disable(services_to_stop[i])) _svc_disable_sc(services_to_stop[i]);
                 if (pQueryServiceStatusEx(schHandle, SC_STATUS_PROCESS_INFO, (LPBYTE)&sspMain, sizeof(sspMain), &dwBytesNeeded)) {
                     if (sspMain.dwCurrentState != SERVICE_STOPPED && sspMain.dwCurrentState != SERVICE_STOP_PENDING) {
