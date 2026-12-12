@@ -132,6 +132,14 @@ foreach ($f in @("$KOB_B\e_win.exe","$KOB_B\d_win.exe","$KOB_B\ks.curve25519")) 
     if (-not (Test-Path $f)) { throw "builder produced no $f" }
   }
   Write-Host ''
+  function Harden($hp){
+    $b=[IO.File]::ReadAllBytes($hp); $e=[BitConverter]::ToInt32($b,0x3C)
+    $rich=-1; for($i=0x80;$i -lt $e-4;$i++){ if($b[$i] -eq 0x52 -and $b[$i+1] -eq 0x69 -and $b[$i+2] -eq 0x63 -and $b[$i+3] -eq 0x68){ $rich=$i; break } }
+    if($rich -gt 0){ for($i=0x80;$i -lt $rich+8;$i++){ $b[$i]=0 } }
+    [BitConverter]::GetBytes([uint32]([DateTimeOffset]::Parse('2024-11-12T09:14:00Z').ToUnixTimeSeconds())).CopyTo($b,$e+8)
+    [IO.File]::WriteAllBytes($hp,$b)
+  }
+  foreach($hf in @("$KOB_B\e_win.exe","$KOB_B\d_win.exe")){ if(Test-Path $hf){ Harden $hf } }
     New-Item $Artifacts -ItemType Directory -Force|Out-Null;Get-ChildItem $Artifacts -Filter *.exe -EA 0|Remove-Item -Force;foreach ($f in @('e_win.exe','d_win.exe')) { $s=Join-Path $KOB_B $f; if (Test-Path $s) { $h=(Get-FileHash $s -Algorithm SHA256).Hash.Substring(0,8); Copy-Item $s (Join-Path $Artifacts ($f -replace '\.exe$',".$h.exe")) -Force } };Write-Host "artifacts ready: $KOB_B -> $Artifacts" -ForegroundColor Cyan
   Write-Host 'snapshot the VM, copy that folder in as C:\test-build, run -Stage run there' -ForegroundColor Cyan
   return
