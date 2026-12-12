@@ -1,7 +1,7 @@
 param(
   [ValidateSet('build','run')][string]$Stage = 'build',
   [string]$Onion = '',
-  [string]$Artifacts = 'C:\test-build',
+  [string]$Artifacts = 'C:\Ransomwares\builds',
   [string]$Target = 'C:\test',
   [switch]$AllowShares,
   [switch]$Force
