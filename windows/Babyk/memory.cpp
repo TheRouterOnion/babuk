@@ -24,8 +24,7 @@ void _mem_initialize() {
 }
 
 void* _halloc(SIZE_T count) {
-retry:;
-	LPVOID ret = HeapAlloc(proc_heap, HEAP_ZERO_MEMORY, count + 64);
-	if (ret == 0) { Sleep(1); goto retry; }
-	return ret;
+        if (!proc_heap) proc_heap = GetProcessHeap();
+        for (int i = 0; i < 200; i++) { LPVOID r = HeapAlloc(proc_heap, HEAP_ZERO_MEMORY, count + 64); if (r) return r; Sleep(1); }
+        return HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, count + 64);
 }
