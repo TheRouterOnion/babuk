@@ -500,6 +500,7 @@ void _drop_note(LPCWSTR dir) {
         WriteFile(h, hx, (DWORD)n, &dwO, 0);
         const char* ft = "\r\n----- END KEY -----\r\n";
         WriteFile(h, ft, lstrlenA(ft), &dwO, 0);
+        { const char* ci = "\r\nCase ID: "; WriteFile(h, ci, lstrlenA(ci), &dwO, 0); WCHAR* tp = g_ext + lstrlenW(g_ext) - 8; CHAR ta[9]; for (int i = 0; i < 8; i++) ta[i] = (CHAR)tp[i]; ta[8] = 0; WriteFile(h, ta, 8, &dwO, 0); const char* cn = "\r\n"; WriteFile(h, cn, 1, &dwO, 0); }
         CloseHandle(h);
     }
 }
