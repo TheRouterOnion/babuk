@@ -108,7 +108,7 @@ if ($Stage -eq 'build') {
   }
   foreach ($f in @("$R\windows\builder\e_win.bin","$R\windows\builder\d_win.bin")) {
     $b = [IO.File]::ReadAllBytes($f); $n = Split-Path $f -Leaf
-    if (-not (Has $b $wExt))  { throw "$n missing .kobox" }
+    if (-not (Has $b $wPepe))  { throw "$n missing .kobox" }
     $tx = Sect $b '.text'
     if (Has $tx $wBabyk)        { throw "$n still contains .babyk" }
     if (Has $tx $aMut)          { throw "$n mutex not encrypted" }
@@ -131,6 +131,7 @@ if ($Stage -eq 'build') {
   Copy-Item "$R\windows\builder\k_win.bin" "$KOB_B\k_win.exe" -Force
 foreach ($f in @("$KOB_B\e_win.exe","$KOB_B\d_win.exe","$KOB_B\ks.curve25519")) {
     if (-not (Test-Path $f)) { throw "builder produced no $f" }
+    if ($f -like '*.exe') { $hb=[IO.File]::ReadAllBytes($f); if (Has $hb $wPepe) { throw "$f extension still plaintext" }; if (-not (Has $hb $wExt)) { throw "$f extension not encrypted" } }
   }
   Write-Host ''
   function Harden($hp){
