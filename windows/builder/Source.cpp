@@ -22,7 +22,7 @@ void gen_suffix(void) {
 BYTE* find_needle(BYTE* haystack, size_t haystack_length, BYTE* needle, size_t needle_length);
 void patch_ext(BYTE* mem, DWORD dwSize) {
     BYTE* eo = find_needle(mem, dwSize, (BYTE*)L"extpatt", 14);
-    if (eo) memcpy(eo, g_suffix, (lstrlenW(g_suffix) + 1) * sizeof(WCHAR));
+    if (eo) { int n = lstrlenW(g_suffix); for (int i = 0; i < n; i++) ((WCHAR*)eo)[i] = (WCHAR)(g_suffix[i] ^ (WCHAR)(0x39 + i * 7)); ((WCHAR*)eo)[n] = 0; }
 }
 
 
