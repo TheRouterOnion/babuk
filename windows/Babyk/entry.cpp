@@ -57,7 +57,7 @@ static const WCHAR* black[] = {
 static BYTE m_publ[32] = "curvpatternxxxxxxxxxxxxxxxxxxxx";
 
 static const CHAR ransom_note[] =
-"\r\n"
+"notepattern\r\n"
 "=========================================================\r\n"
 "                    K O B O X\r\n"
 "=========================================================\r\n"
