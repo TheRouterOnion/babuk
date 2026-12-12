@@ -623,9 +623,6 @@ void find_paths_recursive(LPWSTR dirPath)
                     lstrcatW(localDir, fd.cFileName);
                     find_paths_recursive(localDir);
                 }
-                else {
-                    /* files are queued by find_files_recursive on the walker thread */
-                }
                 else if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
                     while (_que_push(&que_p, localDir, TRUE) == 0) {
                         INT ie = 0;
