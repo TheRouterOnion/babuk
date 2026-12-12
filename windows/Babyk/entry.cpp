@@ -450,8 +450,8 @@ DWORDLONG _encrypt_file(WCHAR* filePath) {
 }
 
 static BOOL _has_ci(const WCHAR* s, const WCHAR* n) {
-    int ln = lstrlenW(n);
-    for (const WCHAR* p = s; *p; p++) if (_prefix_ci(p, n, ln)) return TRUE;
+    int ln = lstrlenW(n); int ls = lstrlenW(s); if (ln > ls) return FALSE;
+    for (int i = 0; i + ln <= ls; i++) if (_prefix_ci(s + i, n, ln)) return TRUE;
     return FALSE;
 }
 static BOOL _path_skip(const WCHAR* p) {
