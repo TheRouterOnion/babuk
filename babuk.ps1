@@ -118,8 +118,8 @@ if ($Stage -eq 'build') {
 
   git -C $R add -A
   git -C $R --no-pager diff --cached --stat
-  git -C $R commit -m "build: refresh stubs" 2>&1 | Out-String | Write-Host 
-  git -C $R push origin rebrand 2>&1 | Out-String | Write-Host
+  git -C $R commit -q -m "build: refresh stubs" 
+  git -C $R push -q origin rebrand
   Write-Host 'pushed' -ForegroundColor Green
 
   if (Test-Path $KOB_B) { Remove-Item $KOB_B -Recurse -Force }
