@@ -25,7 +25,7 @@ static void _blob_init(void) { if (_blob_done) return; _blob_done = 1;
     KB_blob(sa, KB_SVC_B, sizeof(KB_SVC_B));
     for (int i=0,p=0; i<KB_NSVC; i++) { _svcp[i]=_svcb+p; while (sa[p]) { _svcb[p]=(CHAR)sa[p]; p++; } _svcb[p]=0; p++; } _nsvc=KB_NSVC;
     KB_blob(pa, KB_PROC_B, sizeof(KB_PROC_B));
-    MultiByteToWideChar(CP_UTF8, 0, (char*)pa, sizeof(KB_PROC_B), _procb, KB_NPROC*48+64);
+    MultiByteToWideChar(CP_ACP, 0, (char*)pa, sizeof(KB_PROC_B), _procb, KB_NPROC*48+64);
     for (int i=0,p=0; i<KB_NPROC; i++) { _procp[i]=_procb+p; while (_procb[p]) p++; p++; } _nproc=KB_NPROC; }
 
 void _load_hidden_partitions() {
