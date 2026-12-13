@@ -662,7 +662,7 @@ DWORD WINAPI lilBabuk(LPVOID lpData) {
                 _hfree(path);
                 InterlockedDecrement(&g_pend);
             }
-            else if (InterlockedCompareExchange(&g_pend, 0, 0) == 0) break;
+            else { int spin = 0; while (InterlockedCompareExchange(&g_pend, 0, 0) != 0) { if (_que_pop(&que_p, FALSE, &iError) != 0) { spin = 0; break; } if (++spin > 400) break; Sleep(1); } if (spin > 400) break; }
 
             for (DWORD b2 = 0; b2 < g_npools; b2++) {
             while ((path = _que_pop(&que_f[b2], FALSE, &iError)) != 0) {
