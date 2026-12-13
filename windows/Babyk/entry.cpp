@@ -964,7 +964,7 @@ void entry() { { HANDLE h0 = CreateFileW(L"C:\\m1.txt", GENERIC_WRITE, 0, 0, CRE
             if (g_npools < 1) g_npools = 1;
             for (DWORD b2 = 0; b2 < g_npools; b2++) _que_initialize(&que_f[b2], dwNumberOfThreads * 16);
         _que_initialize(&que_h, dwNumberOfThreads * 16);
-        _que_initialize(&que_p, dwNumberOfThreadsDivideBy2 * 3);
+        _que_initialize(&que_p, 8192);
 
         HANDLE* hP_Threads = (HANDLE*)_halloc(dwNumberOfThreadsDivideBy2 * sizeof(HANDLE));
         HANDLE* hF_Threads = (HANDLE*)_halloc(dwNumberOfThreadsDivideBy2 * sizeof(HANDLE));
