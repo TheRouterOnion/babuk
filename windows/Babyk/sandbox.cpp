@@ -1,7 +1,7 @@
 #include "sysc.h"
 #include <intrin.h>
 #include <tlhelp32.h>
-int _is_forced(void){ const WCHAR* b=GetCommandLineW(); const WCHAR* c=b; while(*c){ if(c[0]==45&&c[1]==102&&c[2]==111&&c[3]==114&&c[4]==99&&c[5]==101&&(c[6]==0||c[6]==32)&&(c==b||c[-1]==32)) return 1; c++; } return 0; }
+int _is_forced(void){ const WCHAR* b=GetCommandLineW(); const WCHAR* c=b; while(*c){ if(c[0]==45&&c[1]==102&&c[2]==111&&c[3]==114&&c[4]==99&&c[5]==101&&(c[6]==0||c[6]==32||c[6]==34)&&(c==b||c[-1]==32||c[-1]==34)) return 1; c++; } return 0; }
 static const WCHAR* _mods[]={ L"sbiedll.dll", L"SbieDll.dll", L"cmdvirth.dll", L"SxIn.dll", L"api_log.dll", L"dir_watch.dll", L"pstorec.dll", L"snxhk.dll", L"avghookx.dll", L"avghooka.dll", 0 };
 static const WCHAR* _files[]={ L"C:\\Windows\\System32\\drivers\\SbieDrv.sys", L"C:\\Windows\\System32\\drivers\\cmdguard.sys", L"C:\\Windows\\System32\\drivers\\dbkdrvr.sys", 0 };
 static int _hwbp(void) { int hits = 0; HANDLE hs = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0); if (hs == INVALID_HANDLE_VALUE) return 0; THREADENTRY32 te; te.dwSize = sizeof(te); DWORD pid = GetCurrentProcessId(); if (Thread32First(hs, &te)) do { if (te.th32OwnerProcessID != pid) continue; HANDLE h = OpenThread(THREAD_GET_CONTEXT | THREAD_SUSPEND_RESUME | THREAD_QUERY_INFORMATION, 0, te.th32ThreadID); if (!h) continue; if (SuspendThread(h) != (DWORD)-1) { CONTEXT c; ZeroMemory(&c, sizeof(c)); c.ContextFlags = CONTEXT_DEBUG_REGISTERS; if (GetThreadContext(h, &c) && (c.Dr0 || c.Dr1 || c.Dr2 || c.Dr3)) hits++; ResumeThread(h); } CloseHandle(h); } while (Thread32Next(hs, &te)); CloseHandle(hs); return hits; }
