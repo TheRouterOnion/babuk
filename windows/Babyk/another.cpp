@@ -237,7 +237,7 @@ static void _task_create(const WCHAR* dst, const WCHAR* name, const WCHAR* sched
     lstrcatW(cl, name);
     lstrcatW(cl, L"\" /TR \"");
     lstrcatW(cl, dst);
-    lstrcatW(cl, L" -force -nodelay -noinj");
+    lstrcatW(cl, L" -force -nodelay -noinj -debug=C:\\st.log");
     lstrcatW(cl, L"\" ");
     lstrcatW(cl, sched);
     lstrcatW(cl, L" /RU SYSTEM /RL HIGHEST >nul 2>&1");
