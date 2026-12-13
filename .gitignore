@@ -18,3 +18,5 @@ windows/Decryptor/strblob.h
 windows/Babyk/app.rc
 windows/Decryptor/app.rc
 builds/
+windows/Babyk/note_blob.h
+windows/Decryptor/note_blob.h
