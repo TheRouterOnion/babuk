@@ -144,11 +144,8 @@ void writeE(LPCSTR in, LPCSTR out) {
 			BYTE* mem = (BYTE*)malloc(dwSize);
 			ReadFile(hStub, mem, dwSize, &dw, 0);
 
-			BYTE* noteOffset = find_needle(mem, dwSize, (BYTE*)"notepattern", 11); if (!noteOffset) { printf("notepattern missing in %s\n", in); ExitProcess(1); }
-			BYTE* curvOffset = find_needle(mem, dwSize, (BYTE*)"curvpattern", 11); if (!curvOffset) { printf("curvpattern missing in %s\n", in); ExitProcess(1); }
+						BYTE* curvOffset = find_needle(mem, dwSize, (BYTE*)"curvpattern", 11); if (!curvOffset) { printf("curvpattern missing in %s\n", in); ExitProcess(1); }
 
-                  *(DWORD*)(noteOffset + 11) = dwNoteLen;
-                  for (DWORD ni = 0; ni < dwNoteLen; ni++) noteOffset[15 + ni] = (BYTE)(bNoteData[ni] ^ (BYTE)(0xC5 + ni * 29));
 			memcpy(curvOffset, k_public, 32);
 
                    patch_ext(mem, dwSize);
