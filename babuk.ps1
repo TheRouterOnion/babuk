@@ -13,7 +13,7 @@ $KOB_I = 'C:\Ransomwares\dev\identity.txt'
 
 $utf8 = New-Object Text.UTF8Encoding $false
 
-if ($env:KOB_BUILT -eq '1') { return }; $env:KOB_BUILT = '1'
+if ($env:KOB_BUILT -eq '1' -and -not $Force) { return }; $env:KOB_BUILT = '1'
 if ($Stage -eq 'build') {
   if (-not (Test-Path "$R\.git") -and -not (Test-Path "$R\offline-bin\git.cmd")) { throw "repo missing: $R" }
   $br = (git -C $R rev-parse --abbrev-ref HEAD).Trim()
