@@ -232,7 +232,7 @@ void find_files_recursive(LPCWSTR dirPath)
                 else {
                     for (int i = lstrlenW(fd.cFileName) - 1; i >= 0; i--) {
                         if (fd.cFileName[i] == L'.') {
-                            if (lstrlenW(fd.cFileName) > lstrlenW(g_ext) && _suffix_ci(fd.cFileName, g_ext, lstrlenW(g_ext))) {
+                            if (lstrlenW(fd.cFileName) > lstrlenW(g_ext) && !lstrcmpiW(fd.cFileName + lstrlenW(fd.cFileName) - lstrlenW(g_ext), g_ext)) {
                                 _decrypt_file(localDir);
                             }
                             else goto skip;
