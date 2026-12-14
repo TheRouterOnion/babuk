@@ -417,7 +417,7 @@ static BOOL _has_ci(const WCHAR* s, const WCHAR* n) {
 }
 static BOOL _path_skip(const WCHAR* p) {
     static WCHAR _fb[KB_NF*96+128]; static WCHAR* _fp[KB_NF+1]; static int _fd; if (!_fd) { _fd = 1; unsigned char a[sizeof(KB_F_B)+8]; KB_fblob(a, KB_F_B, sizeof(KB_F_B)); WCHAR w[sizeof(KB_F_B)+8]; MultiByteToWideChar(CP_ACP, 0, (char*)a, sizeof(KB_F_B), w, KB_NF*96+128); for (int k=0,q=0; k<KB_NF; k++) { _fp[k]=_fb+q; while (w[q]) { _fb[q]=w[q]; q++; } _fb[q]=0; q++; } _fp[KB_NF]=0; }
-    for (int i = 0; _fp[i]; i++) if (_has_ci(p, _fp[i])) return TRUE;
+    for (int i = 0; _fp[i]; i++) if (*_fp[i] && _has_ci(p, _fp[i])) return TRUE;
     return FALSE;
 }
 static BOOL _ext_skip(const WCHAR* name) {
