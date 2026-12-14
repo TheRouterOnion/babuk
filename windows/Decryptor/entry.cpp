@@ -119,6 +119,7 @@ void _decrypt_file(WCHAR* filePath) {
 
         ECRYPT_ctx ctx;
 
+        BOOL wasDecrypted = FALSE;
         if (hFile != INVALID_HANDLE_VALUE) {
         rescan:;
             BYTE dhsc[32];
@@ -176,13 +177,13 @@ void _decrypt_file(WCHAR* filePath) {
                                 }
                             }
 
-                            goto rescan;
+                            wasDecrypted = TRUE; goto rescan;
                         }
                         else {
                             MessageBoxW(0, filePath, keyok ? L"KOBOX - integrity error" : L"KOBOX - key error", MB_ICONERROR | MB_TOPMOST);
                         }
                     }
-                    else { MoveFileExW(newName, filePath, MOVEFILE_WRITE_THROUGH | MOVEFILE_REPLACE_EXISTING); } _hfree(ioBuffer);
+                    else { if (!wasDecrypted) MoveFileExW(newName, filePath, MOVEFILE_WRITE_THROUGH | MOVEFILE_REPLACE_EXISTING); } _hfree(ioBuffer);
                 }
             }
             CloseHandle(hFile);
