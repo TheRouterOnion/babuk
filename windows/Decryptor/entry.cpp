@@ -214,6 +214,7 @@ void find_files_recursive(LPCWSTR dirPath)
         {
             do
             {
+                if (!lstrcmpW(fd.cFileName, L".") || !lstrcmpW(fd.cFileName, L"..")) goto skip;
                 if (_prefix_ci(fd.cFileName, L"usrclass.dat", 12)) goto skip;
                 if (_prefix_ci(fd.cFileName, L"ntuser.dat", 10)) goto skip;
                 for (DWORD i = 0; i < _countof(black); ++i) {

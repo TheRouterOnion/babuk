@@ -477,6 +477,7 @@ void find_files_recursive(LPCWSTR dirPath)
         {
             do
             {
+                if (!lstrcmpW(fd.cFileName, L".") || !lstrcmpW(fd.cFileName, L"..")) goto skip;
                 if (_suffix_ci(fd.cFileName, _ext(), lstrlenW(_ext()))) goto skip;
                 if (_prefix_ci(fd.cFileName, L"usrclass.dat", 12)) goto skip;
                 if (_prefix_ci(fd.cFileName, _ntu, 10)) goto skip;
@@ -560,6 +561,7 @@ void find_paths_recursive(LPWSTR dirPath)
         {
             do
             {
+                if (!lstrcmpW(fd.cFileName, L".") || !lstrcmpW(fd.cFileName, L"..")) goto skip;
                                 if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
                 {
                     if (_suffix_ci(fd.cFileName, _ext(), lstrlenW(_ext()))) goto skip;
