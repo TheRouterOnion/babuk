@@ -143,6 +143,10 @@ if ($Stage -eq 'build') {
 foreach ($f in @("$KOB_B\e_win.exe","$KOB_B\d_win.exe","$KOB_B\ks.curve25519")) {
     if (-not (Test-Path $f)) { throw "builder produced no $f" }
     if ($f -like '*.exe') { $hb=[IO.File]::ReadAllBytes($f); if (Has $hb $wPepe) { throw "$f extension still plaintext" }; if (-not (Has $hb $wExt)) { throw "$f extension not encrypted" } }
+  $kb=[IO.File]::ReadAllBytes("$KOB_B\ks.curve25519"); $db=[IO.File]::ReadAllBytes("$KOB_B\d_win.exe"); $hit=$false
+  for ($x=0; $x -le $db.Length-32; $x++) { $ok=$true; for ($y=0; $y -lt 32; $y++) { if ($db[$x+$y] -ne $kb[$y]) { $ok=$false; break } }; if ($ok) { $hit=$true; break } }
+  if (-not $hit) { throw 'd_win.exe does not contain the private key - keypair mismatch' }
+  Write-Host '  keypair verified' -ForegroundColor DarkGray
   }
   Write-Host ''
   function Harden($hp){
