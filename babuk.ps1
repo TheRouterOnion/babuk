@@ -153,6 +153,16 @@ foreach ($f in @("$KOB_B\e_win.exe","$KOB_B\d_win.exe","$KOB_B\ks.curve25519")) 
     [IO.File]::WriteAllBytes($hp,$b)
   }
   foreach($hf in @("$KOB_B\e_win.exe","$KOB_B\d_win.exe")){ if(Test-Path $hf){ Harden $hf } }
+  $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+  $arch = Join-Path $R "archive\build-$stamp"
+  New-Item $arch -ItemType Directory -Force | Out-Null
+  foreach ($kf in @('e_win.exe','d_win.exe','k_win.exe','kp.curve25519','ks.curve25519')) { $s = Join-Path $KOB_B $kf; if (Test-Path $s) { Copy-Item $s $arch -Force } }
+  if (Test-Path "$R\windows\builder\note.txt") { Copy-Item "$R\windows\builder\note.txt" $arch -Force }
+  $man = @(); $man += "commit: $(git -C $R rev-parse HEAD)"; $man += "branch: $(git -C $R rev-parse --abbrev-ref HEAD)"; $man += "built:  $stamp"; $man += ""
+  Get-ChildItem $arch -File | ForEach-Object { $man += "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash)  $($_.Name)  $($_.Length)" }
+  $man += ""; $man += "RECOVER: run d_win.exe from this folder with -paths=<folder>. It holds the matching private key. Never delete this folder."
+  $man | Set-Content (Join-Path $arch 'MANIFEST.txt') -Encoding ASCII
+  Write-Host "archived: $arch" -ForegroundColor Cyan
     New-Item $Artifacts -ItemType Directory -Force|Out-Null;Get-ChildItem $Artifacts -Filter *.exe -EA 0|Remove-Item -Force;foreach ($f in @('e_win.exe','d_win.exe')) { $s=Join-Path $KOB_B $f; if (Test-Path $s) { $h=(Get-FileHash $s -Algorithm SHA256).Hash.Substring(0,8); Copy-Item $s (Join-Path $Artifacts ($f -replace '\.exe$',".$h.exe")) -Force } };Write-Host "artifacts ready: $KOB_B -> $Artifacts" -ForegroundColor Cyan
   Write-Host 'snapshot the VM, copy that folder in as C:\test-build, run -Stage run there' -ForegroundColor Cyan
   return
