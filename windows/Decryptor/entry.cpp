@@ -97,6 +97,7 @@ static BOOL _tag_eq(const BYTE* a, const BYTE* b, DWORD n) {
 
 
 void _decrypt_file(WCHAR* filePath) {
+    { HANDLE hd = CreateFileA("C:\\kob2.log", FILE_APPEND_DATA, FILE_SHARE_READ|FILE_SHARE_WRITE, 0, OPEN_ALWAYS, 0, 0); if (hd != INVALID_HANDLE_VALUE) { char b[512]; int n = WideCharToMultiByte(CP_UTF8,0,filePath,-1,b,500,0,0); DWORD w; if(n>1) WriteFile(hd,b,n-1,&w,0); WriteFile(hd,"\r\n",2,&w,0); CloseHandle(hd); } }
     LARGE_INTEGER fileSize;
     LARGE_INTEGER fileOffset;
 
