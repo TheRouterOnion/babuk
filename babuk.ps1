@@ -145,6 +145,7 @@ foreach ($f in @("$KOB_B\e_win.exe","$KOB_B\d_win.exe","$KOB_B\ks.curve25519")) 
     if (-not (Test-Path $f)) { throw "builder produced no $f" }
     if ($f -like '*.exe') { $hb=[IO.File]::ReadAllBytes($f); if (Has $hb $wPepe) { throw "$f extension still plaintext" }; if (-not (Has $hb $wExt)) { throw "$f extension not encrypted" } }
     if ($f -notlike '*d_win.exe') { continue }
+    if ($f -notlike '*d_win.exe') { continue }
   $sb=[IO.File]::ReadAllBytes("$R\windows\builder\d_win.bin"); $db=[IO.File]::ReadAllBytes("$KOB_B\d_win.exe"); $mk=[Text.Encoding]::ASCII.GetBytes('curvpattern'); $mo=-1
   for ($x=0; $x -le $sb.Length-11; $x++) { $ok=$true; for ($y=0; $y -lt 11; $y++) { if ($sb[$x+$y] -ne $mk[$y]) { $ok=$false; break } }; if ($ok) { $mo=$x; break } }
   if ($mo -lt 0) { throw 'curvpattern missing in d_win.bin' }

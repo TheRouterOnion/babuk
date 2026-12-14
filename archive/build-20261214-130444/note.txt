@@ -1,0 +1,67 @@
+=== KOBOX ===
+
+NOTICE OF RESTRICTED DATA ACCESS
+
+Following a security review of this machine, access to the data stored
+here has been restricted. Documents, databases, mail stores, media,
+archives and machine images are affected. Every affected file now
+carries the extension .kobox
+
+Each affected item was processed with its own unique session credential.
+No usable credential material remains on this machine. Local restoration
+options are not available.
+
+WHAT YOU ARE BUYING
+
+- The restoration tool built for this machine
+- The session credential for this machine
+- A byte-exact restore of every affected file
+- Support until the last item is back
+
+Nothing left the machine. Nothing was published.
+
+PRICE AND DEADLINE
+
+- Price: 0.35 BTC, fixed
+- Window: 72 hours from this note
+- After the window: 0.70 BTC
+
+One price, one deadline, one case. No auction, no haggling.
+
+PROOF BEFORE YOU PAY
+
+Send the Case ID at the bottom plus two items of your choice. Both come
+back restored, free. Verify them. You do not pay on trust, you pay on
+evidence.
+
+WHAT TO DO NEXT
+
+1. Do not edit, move or relabel affected items. Restoration matches
+   original locations exactly.
+2. Do not reinstall the operating system on this disk.
+3. Do not run third-party restoration utilities. They carve fragments
+   and usually damage what our process can still repair.
+4. Contact us inside the window, quoting the Case ID.
+5. Pay, receive the tool, run it once, done.
+
+CONTACT
+
+- Relay mail: recovery@kobox.onion
+- Portal / chat: http://kobox.onion/chat
+- The chat needs no mail account. If one channel is down, use the other.
+
+Always quote the Case ID. Mail without it is sorted last.
+
+NOTES
+
+- Shadow copies and the backup catalog were deleted. Windows restore
+  points will bring nothing back.
+- Recovery mode is disabled. Boot repair will not help.
+- The tool only works with the credential for this machine. Another
+  victim's tool is useless here.
+- A copy of this note sits in every affected folder, so the Case ID can
+  always be found again.
+- This is a commercial engagement. There is no political angle.
+
+YOUR CASE ID
+
