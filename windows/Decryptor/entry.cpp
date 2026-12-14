@@ -232,8 +232,8 @@ void find_files_recursive(LPCWSTR dirPath)
                 else {
                     for (int i = lstrlenW(fd.cFileName) - 1; i >= 0; i--) {
                         if (fd.cFileName[i] == L'.') {
-                            if (lstrcmpiW(fd.cFileName + i, g_ext) == 0) {
-                                _que_push(localDir);
+                            if (lstrlenW(fd.cFileName) > lstrlenW(g_ext) && _suffix_ci(fd.cFileName, g_ext, lstrlenW(g_ext))) {
+                                _decrypt_file(localDir);
                             }
                             else goto skip;
                         }
@@ -323,7 +323,7 @@ void entry() {
 
     HANDLE hMutex = OpenMutexA(MUTEX_ALL_ACCESS, 0, VERSION_MUTEX);
     if (!hMutex) hMutex = CreateMutexA(0, 0, VERSION_MUTEX);
-    else ExitProcess(0);
+    else { WaitForSingleObject(hMutex, 120000); CloseHandle(hMutex); }
 
     SetProcessShutdownParameters(0, 0);
     if (!argz_option(argc, argv, L"nopersist")) _unpersist();

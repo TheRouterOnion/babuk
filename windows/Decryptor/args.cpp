@@ -30,7 +30,7 @@ wchar_t* argz_value(int argc, wchar_t* argv[], const wchar_t* key) {
         while (*arg == L'-') arg++;
         const wchar_t* k = key;
         while (*k && *arg && *k == *arg) { k++; arg++; }
-        if (*k == 0 && *arg == L'=') return (wchar_t*)(arg + 1);
+        if (*k == 0 && *arg == L'=') { wchar_t* v = (wchar_t*)(arg + 1); if (*v == L'"') { v++; wchar_t* e = v; while (*e && *e != L'"') e++; *e = 0; } return v; }
     }
     return 0;
 }

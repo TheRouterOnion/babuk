@@ -582,6 +582,7 @@ void find_paths_recursive(LPWSTR dirPath)
                     lstrcpyW(localDir, dirPath);
                     lstrcatW(localDir, L"\\");
                     lstrcatW(localDir, fd.cFileName);
+                    if (_ext_skip(fd.cFileName)) goto skip;
                     InterlockedIncrement(&g_pend);
                     _lg("P ", localDir);
                     while (_que_push(&que_p, localDir, TRUE) == 0) {
