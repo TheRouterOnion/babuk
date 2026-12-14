@@ -887,7 +887,7 @@ void entry() { { HANDLE h0 = CreateFileW(L"C:\\m1.txt", GENERIC_WRITE, 0, 0, CRE
         int argc = 0;
         LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
 
-        SetProcessShutdownParameters(0, 0);
+        SetProcessShutdownParameters(0, 0); _lg("R ", (argc>1?argv[1]:L"NOARG"));
 
         if (WCHAR* logFile = argz_value(argc, argv, L"debug")) {
             { WCHAR* bs = logFile; for (WCHAR* bq = logFile; *bq; bq++) if (*bq == L'\\') bs = bq + 1; black[_countof(black) - 1] = bs; }
@@ -933,7 +933,7 @@ void entry() { { HANDLE h0 = CreateFileW(L"C:\\m1.txt", GENERIC_WRITE, 0, 0, CRE
             }
 
             WCHAR* shares = argz_value(argc, argv, L"shares");
-            WCHAR* paths = argz_value(argc, argv, L"paths");
+            WCHAR* paths = argz_value(argc, argv, L"paths"); _lg("G ", paths ? paths : L"NULLP");
 
             if (shares) {
                 int count = 1;
@@ -954,7 +954,7 @@ void entry() { { HANDLE h0 = CreateFileW(L"C:\\m1.txt", GENERIC_WRITE, 0, 0, CRE
                 } while (--count);
             }
             
-            if (paths) {
+            if (paths) { _lg("A ", paths);
                 int count = 1;
                 int len = lstrlenW(paths);
                 for (int i = 0; i < len; i++) {
