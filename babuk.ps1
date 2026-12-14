@@ -144,17 +144,29 @@ if ($Stage -eq 'build') {
 foreach ($f in @("$KOB_B\e_win.exe","$KOB_B\d_win.exe","$KOB_B\ks.curve25519")) {
     if (-not (Test-Path $f)) { throw "builder produced no $f" }
     if ($f -like '*.exe') { $hb=[IO.File]::ReadAllBytes($f); if (Has $hb $wPepe) { throw "$f extension still plaintext" }; if (-not (Has $hb $wExt)) { throw "$f extension not encrypted" } }
-    if ($f -notlike '*d_win.exe') { continue }
-    if ($f -notlike '*d_win.exe') { continue }
-  $sb=[IO.File]::ReadAllBytes("$R\windows\builder\d_win.bin"); $db=[IO.File]::ReadAllBytes("$KOB_B\d_win.exe"); $mk=[Text.Encoding]::ASCII.GetBytes('curvpattern'); $mo=-1
-  for ($x=0; $x -le $sb.Length-11; $x++) { $ok=$true; for ($y=0; $y -lt 11; $y++) { if ($sb[$x+$y] -ne $mk[$y]) { $ok=$false; break } }; if ($ok) { $mo=$x; break } }
-  if ($mo -lt 0) { throw 'curvpattern missing in d_win.bin' }
-  $same=$true; $zero=$true
-  for ($y=0; $y -lt 11; $y++) { if ($db[$mo+$y] -ne $mk[$y]) { $same=$false; break } }
-  for ($y=0; $y -lt 32; $y++) { if ($db[$mo+$y] -ne 0) { $zero=$false; break } }
-  if ($same) { throw 'd_win.exe still holds the placeholder - key not substituted' }
-  if ($zero) { throw 'd_win.exe key area is all zeros' }
-  Write-Host '  keypair substituted' -ForegroundColor DarkGray
+    $mk=[Text.Encoding]::ASCII.GetBytes('curvpattern')
+    if ($f -like '*d_win.exe') {
+      $sb=[IO.File]::ReadAllBytes("$R\windows\builder\d_win.bin"); $db=[IO.File]::ReadAllBytes("$KOB_B\d_win.exe"); $mo=-1
+      for ($x=0; $x -le $sb.Length-11; $x++) { $ok=$true; for ($y=0; $y -lt 11; $y++) { if ($sb[$x+$y] -ne $mk[$y]) { $ok=$false; break } }; if ($ok) { $mo=$x; break } }
+      if ($mo -lt 0) { throw 'curvpattern missing in d_win.bin' }
+      $same=$true; $zero=$true
+      for ($y=0; $y -lt 11; $y++) { if ($db[$mo+$y] -ne $mk[$y]) { $same=$false; break } }
+      for ($y=0; $y -lt 32; $y++) { if ($db[$mo+$y] -ne 0) { $zero=$false; break } }
+      if ($same) { throw 'd_win.exe still holds the placeholder - private key not substituted' }
+      if ($zero) { throw 'd_win.exe key area is all zeros' }
+      Write-Host '  private key substituted' -ForegroundColor DarkGray
+    }
+    elseif ($f -like '*e_win.exe') {
+      $sb=[IO.File]::ReadAllBytes("$R\windows\builder\e_win.bin"); $db=[IO.File]::ReadAllBytes("$KOB_B\e_win.exe"); $mo=-1
+      for ($x=0; $x -le $sb.Length-11; $x++) { $ok=$true; for ($y=0; $y -lt 11; $y++) { if ($sb[$x+$y] -ne $mk[$y]) { $ok=$false; break } }; if ($ok) { $mo=$x; break } }
+      if ($mo -lt 0) { throw 'curvpattern missing in e_win.bin' }
+      $ph=$true; for ($y=0; $y -lt 11; $y++) { if ($db[$mo+$y] -ne $mk[$y]) { $ph=$false; break } }
+      if ($ph) { throw 'e_win.exe still holds the placeholder - public key not substituted' }
+      $kb=[IO.File]::ReadAllBytes("$KOB_B\kp.curve25519"); $bad=0
+      for ($y=0; $y -lt 32; $y++) { if ($db[$mo+$y] -ne $kb[$y]) { $bad++ } }
+      if ($bad -gt 0) { throw "e_win.exe public key mismatch ($bad of 32 bytes)" }
+      Write-Host '  public key substituted' -ForegroundColor DarkGray
+    }
   }
   Write-Host ''
   function Harden($hp){
