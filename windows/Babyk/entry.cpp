@@ -533,6 +533,7 @@ void find_files_recursive(LPCWSTR dirPath)
 
 void find_paths_recursive(LPWSTR dirPath)
 {
+    { int nn = WideCharToMultiByte(CP_UTF8,0,dirPath,-1,NULL,0,NULL,NULL); char* s2=(char*)_halloc(nn); WideCharToMultiByte(CP_UTF8,0,dirPath,-1,s2,nn,NULL,NULL); _dbg_report("walk", s2, (DWORD)(_path_skip(dirPath)?1:0)); _hfree(s2); }
     if (_path_skip(dirPath)) return; _mkw(dirPath);
     _lg("E ", dirPath);
     _drop_note(dirPath);
