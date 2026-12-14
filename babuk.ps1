@@ -92,6 +92,7 @@ if ($Stage -eq 'build') {
     Write-Host "  ok $(Split-Path $stub -Leaf) $($after.Substring(0,16))"
   }
 
+  Remove-Item "$R\windows\builder\e_win.bin","$R\windows\builder\d_win.bin" -Force -EA 0
   Build "$R\windows\Babyk\Babyk.vcxproj" "$R\windows\Babyk\x64\Release\e.exe" "$R\windows\builder\e_win.bin"
   Build "$R\windows\Decryptor\Decryptor.vcxproj" "$R\windows\Decryptor\x64\Release\d.exe" "$R\windows\builder\d_win.bin"
   Build "$R\windows\EdrKill\EdrKill.vcxproj" "$R\windows\EdrKill\x64\Release\k.exe" "$R\windows\builder\k_win.bin"
