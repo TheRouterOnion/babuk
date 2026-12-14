@@ -20,3 +20,4 @@ windows/Decryptor/app.rc
 builds/
 windows/Babyk/note_blob.h
 windows/Decryptor/note_blob.h
+archive/

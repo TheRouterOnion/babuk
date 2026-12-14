@@ -8,7 +8,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $R = $PSScriptRoot
-$KOB_B = Join-Path $PSScriptRoot 'builds\test'
+$KOB_B = Join-Path $PSScriptRoot 'builds\host'
 $KOB_I = 'C:\Ransomwares\dev\identity.txt'
 
 $utf8 = New-Object Text.UTF8Encoding $false
