@@ -8,7 +8,7 @@ static CRITICAL_SECTION critSection;
 
 void _dbg_initialize(WCHAR* logFile) {
 	InitializeCriticalSection(&critSection);
-	h_log_file = CreateFileW(logFile, GENERIC_WRITE, FILE_SHARE_READ, 0, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
+	h_log_file = CreateFileW(logFile, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
 }
 
 void _dbg_report(LPCSTR message, LPCSTR target, DWORD error) {
