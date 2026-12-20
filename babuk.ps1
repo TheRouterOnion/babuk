@@ -219,7 +219,7 @@ Mk "$Target\sp ace & unicode.txt" 777; Mk "$Target\sub\nested.pdf" 4242
 $man = @{}
 Get-ChildItem $Target -Recurse -File | ForEach-Object { $man[$_.FullName] = (Get-FileHash $_.FullName -Algorithm SHA256).Hash }
 
-$pE = Start-Process -FilePath $E -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pE.ExitCode
+$pE = Start-Process -FilePath $E -ArgumentList "-paths=$Target","-noinj","-nodelay" -Wait -PassThru; $LASTEXITCODE = $pE.ExitCode
 $prev = -1; $n = 0; for ($w = 0; $w -lt 120; $w++) { Start-Sleep 1; $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count; if ($n -eq $prev -and $n -ge 7) { break }; $prev = $n }
 $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count
 if ($n -eq 0) { throw "encryptor did nothing (exit $LASTEXITCODE)" }
@@ -277,7 +277,7 @@ Mk "$Target\sp ace & unicode.txt" 777; Mk "$Target\sub\nested.pdf" 4242
 $man = @{}
 Get-ChildItem $Target -Recurse -File | ForEach-Object { $man[$_.FullName] = (Get-FileHash $_.FullName -Algorithm SHA256).Hash }
 
-$pE = Start-Process -FilePath $E -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pE.ExitCode
+$pE = Start-Process -FilePath $E -ArgumentList "-paths=$Target","-noinj","-nodelay" -Wait -PassThru; $LASTEXITCODE = $pE.ExitCode
 $prev = -1; $n = 0; for ($w = 0; $w -lt 120; $w++) { Start-Sleep 1; $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count; if ($n -eq $prev -and $n -ge 7) { break }; $prev = $n }
 $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count
 if ($n -eq 0) { throw "encryptor did nothing (exit $LASTEXITCODE)" }

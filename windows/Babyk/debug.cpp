@@ -23,6 +23,7 @@ void _dbg_report(LPCSTR message, LPCSTR target, DWORD error) {
 	WriteFile(h_log_file, " -> ", 4, &dw, 0);
 	WriteFile(h_log_file, target, lstrlenA(target), &dw, 0);
 	WriteFile(h_log_file, "\r\n", 2, &dw, 0);
+        FlushFileBuffers(h_log_file);
 	LeaveCriticalSection(&critSection);
 }
 
