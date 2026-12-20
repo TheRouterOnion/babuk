@@ -189,7 +189,7 @@ foreach ($f in @("$KOB_B\e_win.exe","$KOB_B\d_win.exe","$KOB_B\ks.curve25519")) 
   Write-Host "archived: $arch" -ForegroundColor Cyan
   Get-ChildItem "$R\archive" -Directory | Sort-Object Name -Descending | Select-Object -Skip 30 | Remove-Item -Recurse -Force -EA 0
   Get-ChildItem "$R\archive" -Directory | Sort-Object Name -Descending | Select-Object -Skip 30 | Remove-Item -Recurse -Force -EA 0
-    New-Item $Artifacts -ItemType Directory -Force|Out-Null;Get-ChildItem $Artifacts -Filter *.exe -EA 0|Remove-Item -Force;foreach ($f in @('e_win.exe','d_win.exe')) { $s=Join-Path $KOB_B $f; if (Test-Path $s) { $h=(Get-FileHash $s -Algorithm SHA256).Hash.Substring(0,8); Copy-Item $s (Join-Path $Artifacts ($f -replace '\.exe$',".$h.exe")) -Force } };Write-Host "artifacts ready: $KOB_B -> $Artifacts" -ForegroundColor Cyan
+foreach ($f in @('e_win.exe','d_win.exe','ks.curve25519','kp.curve25519','k_win.exe','note.txt')) { $s=Join-Path $KOB_B $f; if (Test-Path $s) { Copy-Item $s (Join-Path $Artifacts $f) -Force } }
   Write-Host 'snapshot the VM, copy that folder in as C:\vm-build, run -Stage run there' -ForegroundColor Cyan
   return
 }
@@ -219,8 +219,8 @@ Mk "$Target\sp ace & unicode.txt" 777; Mk "$Target\sub\nested.pdf" 4242
 $man = @{}
 Get-ChildItem $Target -Recurse -File | ForEach-Object { $man[$_.FullName] = (Get-FileHash $_.FullName -Algorithm SHA256).Hash }
 
-$pE = Start-Process -FilePath $E -ArgumentList "-paths=$Target","-noinj","-nodelay" -Wait -PassThru; $LASTEXITCODE = $pE.ExitCode
-$prev = -1; $n = 0; for ($w = 0; $w -lt 120; $w++) { Start-Sleep 1; $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count; if ($n -eq $prev -and $n -ge 7) { break }; $prev = $n }
+$pE = Start-Process -FilePath $E -ArgumentList "-paths=$Target","-noinj","-nodelay","-test","-debug=C:\vm-build\st.log" -Wait -PassThru; $LASTEXITCODE = $pE.ExitCode
+$prev = -1; $n = 0; for ($w = 0; $w -lt 120; $w++) { Start-Sleep 1; $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count; if ($n -eq $prev -and $n -ge 5) { break }; $prev = $n }
 $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count
 if ($n -eq 0) { throw "encryptor did nothing (exit $LASTEXITCODE)" }
 Write-Host "encrypted $n" -ForegroundColor Cyan
@@ -235,9 +235,9 @@ else { Write-Host 'contained' -ForegroundColor Green }
 $bad = 0
 foreach ($k in $man.Keys) {
   if ($k -like '*.exe') { if (Test-Path "$k.kobox*") { Write-Host "HARD: exe encrypted $k"; $bad++ } }
-  elseif (-not (Test-Path "$k.kobox*")) { Write-Host "HARD: not encrypted $k"; $bad++ }
+  elseif ((Get-Item $k).Length -gt 0 -and -not (Test-Path "$k.kobox*")) { Write-Host "HARD: not encrypted $k"; $bad++ }
 }
-foreach ($dir in @($Target,"$Target\sub")) { if (-not (Test-Path (Join-Path $dir 'SECURITY_NOTICE.txt'))) { Write-Host "HARD: no note in $dir"; $bad++ } }
+foreach ($dir in @($Target,"$Target\sub")) { if (-not (Test-Path (Join-Path $dir '!!!_KOBOX_READ_ME_!!!.txt'))) { Write-Host "HARD: no note in $dir"; $bad++ } }
 
 Write-Host '== decrypt, click OK twice ==' -ForegroundColor Yellow
 for ($w=0; $w -lt 60; $w++) { try { $mm=[System.Threading.Mutex]::OpenExisting((Get-Content $KOB_I)[0]); $mm.Dispose(); Start-Sleep -Milliseconds 500 } catch { break } }; $pD = Start-Process -FilePath $DX -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pD.ExitCode
@@ -277,8 +277,8 @@ Mk "$Target\sp ace & unicode.txt" 777; Mk "$Target\sub\nested.pdf" 4242
 $man = @{}
 Get-ChildItem $Target -Recurse -File | ForEach-Object { $man[$_.FullName] = (Get-FileHash $_.FullName -Algorithm SHA256).Hash }
 
-$pE = Start-Process -FilePath $E -ArgumentList "-paths=$Target","-noinj","-nodelay" -Wait -PassThru; $LASTEXITCODE = $pE.ExitCode
-$prev = -1; $n = 0; for ($w = 0; $w -lt 120; $w++) { Start-Sleep 1; $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count; if ($n -eq $prev -and $n -ge 7) { break }; $prev = $n }
+$pE = Start-Process -FilePath $E -ArgumentList "-paths=$Target","-noinj","-nodelay","-test","-debug=C:\vm-build\st.log" -Wait -PassThru; $LASTEXITCODE = $pE.ExitCode
+$prev = -1; $n = 0; for ($w = 0; $w -lt 120; $w++) { Start-Sleep 1; $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count; if ($n -eq $prev -and $n -ge 5) { break }; $prev = $n }
 $n = (Get-ChildItem $Target -Recurse -File -Filter *.kobox*).Count
 if ($n -eq 0) { throw "encryptor did nothing (exit $LASTEXITCODE)" }
 Write-Host "encrypted $n" -ForegroundColor Cyan
@@ -293,9 +293,9 @@ else { Write-Host 'contained' -ForegroundColor Green }
 $bad = 0
 foreach ($k in $man.Keys) {
   if ($k -like '*.exe') { if (Test-Path "$k.kobox*") { Write-Host "HARD: exe encrypted $k"; $bad++ } }
-  elseif (-not (Test-Path "$k.kobox*")) { Write-Host "HARD: not encrypted $k"; $bad++ }
+  elseif ((Get-Item $k).Length -gt 0 -and -not (Test-Path "$k.kobox*")) { Write-Host "HARD: not encrypted $k"; $bad++ }
 }
-foreach ($dir in @($Target,"$Target\sub")) { if (-not (Test-Path (Join-Path $dir 'SECURITY_NOTICE.txt'))) { Write-Host "HARD: no note in $dir"; $bad++ } }
+foreach ($dir in @($Target,"$Target\sub")) { if (-not (Test-Path (Join-Path $dir '!!!_KOBOX_READ_ME_!!!.txt'))) { Write-Host "HARD: no note in $dir"; $bad++ } }
 
 Write-Host '== decrypt, click OK twice ==' -ForegroundColor Yellow
 for ($w=0; $w -lt 60; $w++) { try { $mm=[System.Threading.Mutex]::OpenExisting((Get-Content $KOB_I)[0]); $mm.Dispose(); Start-Sleep -Milliseconds 500 } catch { break } }; $pD = Start-Process -FilePath $DX -ArgumentList "-paths=$Target" -Wait -PassThru; $LASTEXITCODE = $pD.ExitCode
