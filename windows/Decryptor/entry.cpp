@@ -106,7 +106,7 @@ void _decrypt_file(WCHAR* filePath) { /* bug 10 */ { int fl = lstrlenW(filePath)
 
     if (WCHAR* newName = (WCHAR*)_halloc(32768 * sizeof(WCHAR))) {
         lstrcpyW(newName, filePath);
-        (newName + (lstrlenW(filePath) - lstrlenW(g_ext)))[0] = L'\0';
+        (newName + (lstrlenW(filePath) - lstrlenW(_ext())))[0] = L'\0';
         MoveFileExW(filePath, newName, MOVEFILE_WRITE_THROUGH | MOVEFILE_REPLACE_EXISTING);
 
         fileOffset.QuadPart = 0;
@@ -235,7 +235,7 @@ void find_files_recursive(LPCWSTR dirPath)
             else {
                 for (int i = lstrlenW(fd.cFileName) - 1; i >= 0; i--) {
                     if (fd.cFileName[i] == L'.') {
-                        if (lstrlenW(fd.cFileName) > lstrlenW(g_ext) && !lstrcmpiW(fd.cFileName + lstrlenW(fd.cFileName) - lstrlenW(g_ext), _ext())) {
+                        if (lstrlenW(fd.cFileName) > lstrlenW(_ext()) && !lstrcmpiW(fd.cFileName + lstrlenW(fd.cFileName) - lstrlenW(_ext()), _ext())) {
                             if (self && selfN < 4096) { self[selfN] = (WCHAR*)_halloc((lstrlenW(localDir) + 1) * sizeof(WCHAR)); if (self[selfN]) { lstrcpyW(self[selfN], localDir); selfN++; } }
                         }
                         break; /* one extension check per name */
