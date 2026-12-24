@@ -201,7 +201,7 @@ DWORD WINAPI lilBabuk(LPVOID lpData) {
 }
 
 void find_files_recursive(LPCWSTR dirPath)
-{ { HANDLE hd = CreateFileA("C:\dec2.log", FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_ALWAYS, 0, 0); if (hd != INVALID_HANDLE_VALUE) { char b[600]; int n = 0; const char* tag = "WALK: "; while (*tag) b[n++] = *tag++; n += WideCharToMultiByte(CP_UTF8, 0, dirPath, -1, b + n, 500, 0, 0) - 1; b[n++] = 13; b[n++] = 10; DWORD w; WriteFile(hd, b, n, &w, 0); CloseHandle(hd); } }
+{ { HANDLE hd = CreateFileA("C:\\dec2.log", FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_ALWAYS, 0, 0); if (hd != INVALID_HANDLE_VALUE) { char b[600]; int n = 0; const char* tag = "WALK: "; while (*tag) b[n++] = *tag++; n += WideCharToMultiByte(CP_UTF8, 0, dirPath, -1, b + n, 500, 0, 0) - 1; b[n++] = 13; b[n++] = 10; DWORD w; WriteFile(hd, b, n, &w, 0); CloseHandle(hd); } }
     /* speed/correctness: renaming files mid-FindNextFile iteration makes NTFS skip
        directory entries - the old inline decrypt dropped files each pass. Collect
        everything first, decrypt after the enumeration closes. */
@@ -320,7 +320,7 @@ static void _dec_kill(void) {
     if (CreateProcessW(0, c, 0, 0, 0, CREATE_NO_WINDOW, 0, 0, &si, &pi)) { WaitForSingleObject(pi.hProcess, 20000); CloseHandle(pi.hThread); CloseHandle(pi.hProcess); }
     Sleep(2000);
 }
-void entry() {
+void entry() { { HANDLE hd=CreateFileA("C:\\dec2.log",FILE_APPEND_DATA,FILE_SHARE_READ|FILE_SHARE_WRITE,0,OPEN_ALWAYS,0,0); if(hd!=INVALID_HANDLE_VALUE){ const char* m="ENTRY\r\n"; DWORD w; WriteFile(hd,m,6,&w,0); CloseHandle(hd);} }
     _mpriv_init();
     int argc = 0;
     LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
