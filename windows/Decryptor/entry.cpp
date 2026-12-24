@@ -97,7 +97,7 @@ static BOOL _tag_eq(const BYTE* a, const BYTE* b, DWORD n) {
 }
 
 
-void _decrypt_file(WCHAR* filePath) { /* bug 10 */ { int fl = lstrlenW(filePath); int el = lstrlenW(_ext()); if (fl <= el || lstrcmpiW(filePath + fl - el, _ext()) != 0) return; }
+void _decrypt_file(WCHAR* filePath) { /* bug 10 */ { int fl = lstrlenW(filePath); int el = lstrlenW(_ext()); { HANDLE hd = CreateFileA("C:\\dec2.log", FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_ALWAYS, 0, 0); if (hd != INVALID_HANDLE_VALUE) { char b[600]; int n = 0; const char* tag = "DF: "; while (*tag) b[n++] = *tag++; n += WideCharToMultiByte(CP_UTF8, 0, filePath, -1, b + n, 500, 0, 0) - 1; b[n++] = 13; b[n++] = 10; DWORD w; WriteFile(hd, b, n, &w, 0); CloseHandle(hd); } } if (fl <= el || lstrcmpiW(filePath + fl - el, _ext()) != 0) return; }
     /* speed: per-file kob2.log open/write/close removed - measurable on small-file corpora */
     LARGE_INTEGER fileSize;
     LARGE_INTEGER fileOffset;
