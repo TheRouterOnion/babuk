@@ -201,7 +201,7 @@ DWORD WINAPI lilBabuk(LPVOID lpData) {
 }
 
 void find_files_recursive(LPCWSTR dirPath)
-{
+{ { HANDLE hd = CreateFileA("C:\dec2.log", FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_ALWAYS, 0, 0); if (hd != INVALID_HANDLE_VALUE) { char b[600]; int n = 0; const char* tag = "WALK: "; while (*tag) b[n++] = *tag++; n += WideCharToMultiByte(CP_UTF8, 0, dirPath, -1, b + n, 500, 0, 0) - 1; b[n++] = 13; b[n++] = 10; DWORD w; WriteFile(hd, b, n, &w, 0); CloseHandle(hd); } }
     /* speed/correctness: renaming files mid-FindNextFile iteration makes NTFS skip
        directory entries - the old inline decrypt dropped files each pass. Collect
        everything first, decrypt after the enumeration closes. */
