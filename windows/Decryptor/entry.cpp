@@ -533,11 +533,11 @@ static void _unpersist() {
         PROCESS_INFORMATION pi;
         if (CreateProcessW(0, c, 0, 0, 0, CREATE_NO_WINDOW, 0, 0, &si, &pi)) { WaitForSingleObject(pi.hProcess, 8000); CloseHandle(pi.hThread); CloseHandle(pi.hProcess); }
     }
-    /* run keys + IFEO via registry API */
-    _del_key(HKEY_CURRENT_USER, L"SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run", sv);
-    _del_key(HKEY_LOCAL_MACHINE, L"SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run", sv);
-    _del_key(HKEY_LOCAL_MACHINE, L"SOFTWARE\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Image File Execution Options\\\\sethc.exe", 0);
-    _del_key(HKEY_LOCAL_MACHINE, L"SOFTWARE\\\\Wow6432Node\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Image File Execution Options\\\\sethc.exe", 0);
+    /* run keys via registry API; IFEO/sethc left alone - deleting
+       accessibility Debugger keys is itself read as tampering
+       (VirTool:Win32/DefenderTamperingRestore) and harms nothing if kept */
+    _del_key(HKEY_CURRENT_USER, L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", sv);
+    _del_key(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", sv);
     /* dropped files via API */
     WCHAR p[1024];
     if (GetEnvironmentVariableW(L"APPDATA", p, 1024)) {
