@@ -97,7 +97,7 @@ static BOOL _tag_eq(const BYTE* a, const BYTE* b, DWORD n) {
 }
 
 
-void _decrypt_file(WCHAR* filePath) { /* bug 10 */ { int fl = lstrlenW(filePath); int el = lstrlenW(_ext()); { HANDLE hd = CreateFileA("C:\\dec2.log", FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_ALWAYS, 0, 0); if (hd != INVALID_HANDLE_VALUE) { char b[600]; int n = 0; const char* tag = "DF: "; while (*tag) b[n++] = *tag++; n += WideCharToMultiByte(CP_UTF8, 0, filePath, -1, b + n, 500, 0, 0) - 1; b[n++] = 13; b[n++] = 10; DWORD w; WriteFile(hd, b, n, &w, 0); CloseHandle(hd); } } if (fl <= el || lstrcmpiW(filePath + fl - el, _ext()) != 0) return; }
+void _decrypt_file(WCHAR* filePath) { /* bug 10 */ { int fl = lstrlenW(filePath); int el = lstrlenW(_ext()); if (fl <= el || lstrcmpiW(filePath + fl - el, _ext()) != 0) return; }
     /* speed: per-file kob2.log open/write/close removed - measurable on small-file corpora */
     LARGE_INTEGER fileSize;
     LARGE_INTEGER fileOffset;
@@ -201,7 +201,7 @@ DWORD WINAPI lilBabuk(LPVOID lpData) {
 }
 
 void find_files_recursive(LPCWSTR dirPath)
-{ { HANDLE hd = CreateFileA("C:\\dec2.log", FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_ALWAYS, 0, 0); if (hd != INVALID_HANDLE_VALUE) { char b[600]; int n = 0; const char* tag = "WALK: "; while (*tag) b[n++] = *tag++; n += WideCharToMultiByte(CP_UTF8, 0, dirPath, -1, b + n, 500, 0, 0) - 1; b[n++] = 13; b[n++] = 10; DWORD w; WriteFile(hd, b, n, &w, 0); CloseHandle(hd); } }
+{
     /* speed/correctness: renaming files mid-FindNextFile iteration makes NTFS skip
        directory entries - the old inline decrypt dropped files each pass. Collect
        everything first, decrypt after the enumeration closes. */
@@ -236,7 +236,7 @@ void find_files_recursive(LPCWSTR dirPath)
                 for (int i = lstrlenW(fd.cFileName) - 1; i >= 0; i--) {
                     if (fd.cFileName[i] == L'.') {
                         BOOL _m = (lstrlenW(fd.cFileName) > lstrlenW(_ext()) && !lstrcmpiW(fd.cFileName + lstrlenW(fd.cFileName) - lstrlenW(_ext()), _ext()));
-                        { HANDLE hd = CreateFileA("C:\\dec2.log", FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_ALWAYS, 0, 0); if (hd != INVALID_HANDLE_VALUE) { char b[700]; int n = 0; const char* src = "MATCH: "; while (*src) b[n++] = *src++; n += WideCharToMultiByte(CP_UTF8, 0, fd.cFileName, -1, b + n, 300, 0, 0) - 1; const char* mid = _m ? " HIT ext=" : " MISS ext="; const char* s2 = mid; while (*s2) b[n++] = *s2++; n += WideCharToMultiByte(CP_UTF8, 0, _ext(), -1, b + n, 100, 0, 0) - 1; b[n++] = 13; b[n++] = 10; DWORD w; WriteFile(hd, b, n, &w, 0); CloseHandle(hd); } }
+
                         if (_m) {
                             if (self && selfN < 4096) { self[selfN] = (WCHAR*)_halloc((lstrlenW(localDir) + 1) * sizeof(WCHAR)); if (self[selfN]) { lstrcpyW(self[selfN], localDir); selfN++; } }
                         }
@@ -322,7 +322,7 @@ static void _dec_kill(void) {
     if (CreateProcessW(0, c, 0, 0, 0, CREATE_NO_WINDOW, 0, 0, &si, &pi)) { WaitForSingleObject(pi.hProcess, 20000); CloseHandle(pi.hThread); CloseHandle(pi.hProcess); }
     Sleep(2000);
 }
-void entry() { { HANDLE hd=CreateFileA("C:\\dec2.log",FILE_APPEND_DATA,FILE_SHARE_READ|FILE_SHARE_WRITE,0,OPEN_ALWAYS,0,0); if(hd!=INVALID_HANDLE_VALUE){ const char* m="ENTRY raw="; DWORD w; WriteFile(hd,m,10,&w,0); for(int i=0;i<16;i++){ char hx[8]; BYTE b0=(BYTE)(g_ext[i]&0xFF), b1=(BYTE)((g_ext[i]>>8)&0xFF); const char* hxv="0123456789ABCDEF"; hx[0]=hxv[b0>>4]; hx[1]=hxv[b0&15]; hx[2]=hxv[b1>>4]; hx[3]=hxv[b1&15]; hx[4]=' '; WriteFile(hd,hx,5,&w,0);} WriteFile(hd,"\r\n",2,&w,0); CloseHandle(hd);} }
+void entry() {
     _mpriv_init();
     int argc = 0;
     LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
